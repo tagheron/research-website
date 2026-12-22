@@ -25,8 +25,8 @@ export function getArchiveEntries(): ArchiveEntry[] {
     slug: "battery-dashboard",
     title: "Battery Dashboard",
     category: "Software",
-    summary: "A Streamlit app for exploring battery economics.",
-    url: "https://battery-finance-dashboard-avem6lv3pgksnpkenlugeq.streamlit.app/",
+    summary: "Compare material prices, supply chain stocks and battery costs.",
+    url: "/battery-dashboard",
     photos: [],
   };
   return [

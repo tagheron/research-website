@@ -44,7 +44,11 @@ function Project({ entry }: { entry: ArchiveEntry }) {
     <>
       <div>
         <h2>
-          {direct ? (
+          {direct && entry.url?.startsWith("/") ? (
+            <Link className="archive-item" style={titleStyle} prefetch={false} href={entry.url}>
+              {entry.title}
+            </Link>
+          ) : direct ? (
             <a className="archive-item" style={titleStyle} href={entry.url} target="_blank" rel="noopener noreferrer">
               {entry.title}
               <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
