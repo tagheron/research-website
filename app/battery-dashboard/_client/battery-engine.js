@@ -51,12 +51,12 @@ function read(k,def){try{return JSON.parse(localStorage.getItem(key+k))||def}cat
 let ephemeral=false;
 function save(k,x){try{localStorage.setItem(key+k,JSON.stringify(x))}catch{ephemeral=true}}
 let checks=read('.checks',{}),quoteNotes=read('.quoteNotes',{});
-const init={yieldPct:100,shock:20,shockMaterial:'All inputs',targetGM:20,asOf:'',size:'110%',tab:'Materials',profile:profiles[0],materials:['Lithium carbonate','Copper','Aluminum','Iron ore'],sector:sectors[0],stocks:['ALB','LAC','MP','SLI'],mr:'1Y',sr:'3M',mm:'Indexed',sm:'Indexed',cost:'LFP',sell:95,mfg:25,delivery:4,prices:{},weights:{},samples:false,us:55,world:115,researchKind:'All',search:'',topic:'All topics',query:'lithium sulfur battery',all:false};
+const init={yieldPct:100,shock:20,shockMaterial:'All inputs',targetGM:20,asOf:'',size:'100%',tab:'Materials',profile:profiles[0],materials:['Lithium carbonate','Copper','Aluminum','Iron ore'],sector:sectors[0],stocks:['ALB','LAC','MP','SLI'],mr:'1Y',sr:'3M',mm:'Indexed',sm:'Indexed',cost:'LFP',sell:95,mfg:25,delivery:4,prices:{},weights:{},samples:false,us:55,world:115,researchKind:'All',search:'',topic:'All topics',query:'lithium sulfur battery',all:false};
 let S={...init,...read('.view',{})},extra=read('.updates',{stocks:{},materials:{},caps:{},research:[]}),manual=read('.manual',{}),busy=false,notice=null,observer,plotData=null,hidden=[];
 // Migrate the prior default once. Future display choices remain user-controlled.
-if(!read('.zoom110',false)){
- if(S.size==='80%')S.size=init.size;
- save('.zoom110',true);
+if(!read('.zoom100',false)){
+ if(S.size==='110%')S.size=init.size;
+ save('.zoom100',true);
 }
 if(S.tab==='Intelligence')S.tab='News';
 // Open on the comparison when entering the dashboard. A reload resumes work.
@@ -897,7 +897,7 @@ async function refresh(kind,period='1y'){
 
 function render(){
  observer?.disconnect();save('.view',S);plotData=null;
- root.style.setProperty('--size',resolution.includes(S.size)?parseInt(S.size)/100:1.1);
+ root.style.setProperty('--size',resolution.includes(S.size)?parseInt(S.size)/100:1);
  const navPosition=$('.nav')?.scrollLeft||0,sc=$$('.scroll').map(e=>e.scrollLeft);
  root.innerHTML=`<header><div class="top wrap"><div class="brand">Battery Finance</div><nav class="nav">${tabNames.map(t=>`<button data-a="tab" data-v="${t}" ${S.tab===t?'aria-current="page"':''}>${t}</button>`).join('')}</nav><div class="tools"><a class="bf-return" href="/archive" aria-label="Back to the project archive">Archive</a>${scaleControl()}<button class="btn" aria-label="Refresh" data-a="refresh" ${busy?'disabled':''}>${icon('sync',14,busy?'spinning':'')}${busy?'Checking':'Refresh'}</button><button class="btn icon" data-a="exports" aria-label="Export data" title="Export data">${icon('down',15)}<span>CSV</span></button></div></div></header>
  <main class="wrap">${ephemeral?'<div class="note toast warn">Browser storage is unavailable or full. Export changes before closing.</div>':''}

@@ -1,5 +1,5 @@
 #bf,#bf *{box-sizing:border-box}
-#bf{--ink:#131313;--gray:#565656;--line:#c8c8c5;--pale:#e5e5e2;--face:"Helvetica Neue",Helvetica,Arial,sans-serif;--normal:clamp(13px,calc(17px * var(--size,1.1)),18.7px);--small:clamp(12px,calc(15.8px * var(--size,1.1)),17.38px);--note:clamp(11.5px,calc(15px * var(--size,1.1)),16.5px);color:var(--ink);background:#fff;color-scheme:light;isolation:isolate;min-height:100vh;font:400 var(--normal)/1.36 "Helvetica Neue",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";letter-spacing:-.008em;-webkit-font-smoothing:antialiased}
+#bf{--ink:#131313;--gray:#565656;--line:#c8c8c5;--pale:#e5e5e2;--face:"Helvetica Neue",Helvetica,Arial,sans-serif;--normal:clamp(13px,calc(17px * var(--size,1)),18.7px);--small:clamp(12px,calc(15.8px * var(--size,1)),17.38px);--note:clamp(11.5px,calc(15px * var(--size,1)),16.5px);color:var(--ink);background:#fff;color-scheme:light;isolation:isolate;min-height:100vh;font:400 var(--normal)/1.36 "Helvetica Neue",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";letter-spacing:-.008em;-webkit-font-smoothing:antialiased}
 #bf :where(h1,h2,h3,p,button,ul){margin:0}
 #bf :where(a,button,input,select){font:inherit;letter-spacing:inherit;color:inherit}
 #bf button,#bf select,#bf summary{cursor:pointer}
@@ -25,7 +25,7 @@
 #bf .flex,#bf .between,#bf .top,#bf .nav,#bf .tools,#bf .control,#bf .pills,#bf .head,#bf .chart-bottom{display:flex;align-items:center;gap:.65em}
 #bf .flex,#bf .between,#bf .tools,#bf .head,#bf .chart-bottom{flex-wrap:wrap}
 #bf .between,#bf .head,#bf .chart-bottom{justify-content:space-between}
-#bf .wrap{max-width:calc(1280px * var(--size,1.1));margin:auto;width:calc(100% - 56px)}
+#bf .wrap{max-width:calc(1280px * var(--size,1));margin:auto;width:calc(100% - 56px)}
 #bf .top{border-bottom:1px solid #222;gap:2.6em;height:3.75em}
 #bf .brand{font:650 1.24em/1 var(--face);white-space:nowrap;letter-spacing:-.038em}
 #bf .nav{flex:1;gap:1.65em;align-self:stretch}
@@ -74,7 +74,7 @@
 #bf .pills button:hover{text-decoration:underline}
 #bf .pills [aria-pressed=true]{color:#000;font-weight:650;text-decoration:underline;text-decoration-thickness:1.6px}
 #bf .sep{height:1em;width:1px;background:#bcbcbc;margin:0 .5em}
-#bf .plot{position:relative;flex:1;min-height:calc(var(--size,1.1) * 245px);touch-action:pan-y;margin:.7em 0 .42em;max-height:23em}
+#bf .plot{position:relative;flex:1;min-height:calc(var(--size,1) * 245px);touch-action:pan-y;margin:.7em 0 .42em;max-height:23em}
 #bf .plot>svg{position:absolute;inset:0;overflow:visible;cursor:crosshair;max-width:100%}
 #bf .tooltip{position:absolute;z-index:2;background:white;padding:.7em .85em;border:1px solid #222;font-size:var(--small);pointer-events:none;min-width:125px;line-height:1.6}
 #bf .tooltip .between{gap:1.4em}
