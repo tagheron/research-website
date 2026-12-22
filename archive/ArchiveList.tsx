@@ -1,17 +1,18 @@
 import Link from "next/link";
 import { lstatSync } from "node:fs";
 import { join } from "node:path";
-import ArchiveFilters from "./ArchiveFilters";
+import ArchiveFilters from "@/archive/ArchiveFilters";
 import type { ArchiveEntry } from "@/app/archive/entries";
 
 const downloadPath = "/downloads/Arc-Hive.dmg";
+const titleStyle = { textDecoration: "none" };
 
 function ArcHive({ size }: { size: number }) {
   return (
     <div style={{ width: "100%" }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
         <h2>
-          <a className="archive-item" href={downloadPath} download="Arc-Hive.dmg" title="Download Arc Hive for Mac">
+          <a className="archive-item" style={titleStyle} href={downloadPath} download="Arc-Hive.dmg" title="Download Arc Hive for Mac">
             Arc Hive
           </a>
         </h2>
@@ -44,14 +45,14 @@ function Project({ entry }: { entry: ArchiveEntry }) {
       <div>
         <h2>
           {direct ? (
-            <a className="archive-item" href={entry.url} target="_blank" rel="noopener noreferrer">
+            <a className="archive-item" style={titleStyle} href={entry.url} target="_blank" rel="noopener noreferrer">
               {entry.title}
               <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
                 <path d="M2 14 14 2M3 2h11v11" />
               </svg>
             </a>
           ) : (
-            <Link className="archive-item" href={"/archive/" + encodeURIComponent(entry.slug)}>{entry.title}</Link>
+            <Link className="archive-item" style={titleStyle} href={"/archive/" + encodeURIComponent(entry.slug)}>{entry.title}</Link>
           )}
         </h2>
         {summary && <p className="archive-item-info">{summary}</p>}
@@ -69,7 +70,7 @@ export default function ArchiveList({ entries }: { entries: ArchiveEntry[] }) {
   }));
   const diskImage = lstatSync(join(process.cwd(), "public", downloadPath), { throwIfNoEntry: false });
   if (diskImage?.isFile() && diskImage.size > 0) {
-    projects.unshift({
+    projects.push({
       id: "arc-hive",
       subject: "Photography",
       content: <ArcHive size={diskImage.size} />,
