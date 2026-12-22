@@ -2,7 +2,7 @@ import Link from "next/link";
 import { lstatSync } from "node:fs";
 import { join } from "node:path";
 import ArchiveFilters from "./ArchiveFilters";
-import type { ArchiveEntry } from "./entries";
+import type { ArchiveEntry } from "@/app/archive/entries";
 
 const downloadPath = "/downloads/Arc-Hive.dmg";
 
