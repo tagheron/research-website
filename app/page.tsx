@@ -1,238 +1,143 @@
+import Image from "next/image";
+import Link from "next/link";
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-[#37352f]">
-      <div className="mx-auto max-w-4xl px-6 py-14 md:px-10">
-        {/* HERO */}
-        <section className="mb-12">
-          {/* Mobile */}
-          <div className="md:hidden">
-            <div className="flex items-center justify-center gap-4">
-              <img
-                src="/theo-headshot.jpg"
-                alt="Theo Heron headshot"
-                className="h-20 w-20 rounded-full object-cover grayscale"
+    <main className="site-page academic-home">
+      <header className="profile">
+        <Image
+          src="/theo-headshot.jpg"
+          alt="Theo Heron"
+          width={128}
+          height={128}
+          className="profile-photo"
+          priority
+          unoptimized
+        />
+        <div className="profile-info">
+          <h1>Theo Heron</h1>
+          <p className="profile-affiliation">
+            M.S. Chemical Engineering Student,{" "}
+            <span className="columbia">Columbia University</span>
+          </p>
+          <nav className="profile-links" aria-label="Contact and profiles">
+            <a href="mailto:th3251@columbia.edu">Email</a>
+            <a href="/cv.pdf">CV</a>
+            <a href="https://www.linkedin.com/in/theo-heron/" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <a href="https://github.com/tagheron" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <section className="content-section">
+        <h2>About</h2>
+        <p>
+          I&apos;m a master&apos;s student in Chemical Engineering at Columbia University, where I work
+          in the Steingart Lab. Before moving to New York, I studied Materials Physics at UC San
+          Diego, where I worked on solid electrolytes in the Shpyrko Group.
+        </p>
+      </section>
+
+      <section className="content-section research-section">
+        <h2>Research</h2>
+        <article className="research-entry">
+
+          <h3>Solid-State Sulfur Electrolytes</h3>
+          <p className="research-question">
+            How much stack pressure does a solid-state battery need?
+          </p>
+          <p>
+            Many solid-state batteries require high stack pressure to keep the electrodes in
+            contact with the solid electrolyte so ions can move between them. In the Steingart
+            Lab, I’m studying how much we can lower that pressure during cycling by improving
+            adhesion at the electrode–electrolyte interface.
+          </p>
+        </article>
+
+        <article className="research-entry">
+          <h3>Pressure and Ionic Conductivity</h3>
+          <p className="research-question">
+            Does pressing a solid electrolyte into a pellet permanently change its ionic conductivity?
+          </p>
+          <p>
+            At UC San Diego, I studied how the crystal lattice responds to compression. I used Rietveld
+            refinement to track changes in lattice dimensions from powder X-ray diffraction data
+            collected between 0 and 400 MPa.
+          </p>
+        </article>
+
+        <article className="research-entry research-columns">
+          <div className="research-copy">
+            <h3>Ion Dynamics in Solid Electrolytes</h3>
+            <p className="research-question">
+              Do sodium ions hop independently between lattice sites, or do they move in correlated
+              groups?
+            </p>
+            <p>
+              In the Shpyrko Group at UC San Diego, we studied solid electrolytes for sodium batteries. We
+              used X-ray photon correlation spectroscopy (XPCS) at Argonne’s Advanced Photon Source to see
+              how the dynamics changed as we heated the samples.
+            </p>
+          </div>
+          <figure className="research-figure">
+            <a href="/xpcs-diagram.png" target="_blank" rel="noopener noreferrer" aria-label="View full-size XPCS schematic">
+              <Image
+                src="/xpcs-diagram.png"
+                alt="XPCS experimental schematic"
+                width={777}
+                height={376}
+                unoptimized
               />
+            </a>
+            <figcaption>XPCS schematic</figcaption>
+          </figure>
+        </article>
 
-              <h1 className="text-[2rem] font-semibold tracking-tight">
-                Theo Heron
-              </h1>
-            </div>
-
-            <div className="mt-7 text-center">
-              <p className="mt-4 text-lg leading-7">
-                M.S. Chemical Engineering Student,{" "}
-                <span className="font-normal" style={{ color: "#5B8FB9" }}>
-                  Columbia University
-                </span>
-              </p>
-
-              <p className="mx-auto mt-3 max-w-sm text-base leading-8">
-                Battery Materials · Solid Electrolytes · X-ray Scattering ·
-                Electrochemical Energy Storage
-              </p>
-
-              <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-                <a
-                  className="underline underline-offset-4 hover:opacity-70"
-                  href="mailto:th3251@columbia.edu"
-                >
-                  Email
-                </a>
-                <a
-                  className="underline underline-offset-4 hover:opacity-70"
-                  href="/cv.pdf"
-                >
-                  CV
-                </a>
-                <a
-                  className="underline underline-offset-4 hover:opacity-70"
-                  href="https://www.linkedin.com/in/theo-heron/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn
-                </a>
-                <a
-                  className="underline underline-offset-4 hover:opacity-70"
-                  href="https://github.com/tagheron"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub
-                </a>
-              </div>
-            </div>
-</div>
-
-          {/* Desktop */}
-          <div className="hidden md:flex md:items-start md:gap-8">
-            <img
-              src="/theo-headshot.jpg"
-              alt="Theo Heron headshot"
-              className="h-32 w-32 rounded-full object-cover grayscale"
-            />
-
-            <div className="min-w-0">
-              <h1 className="text-4xl font-semibold tracking-tight">
-                Theo Heron
-              </h1>
-
-              <p className="mt-4 text-lg leading-7">
-                M.S. Chemical Engineering Student,{" "}
-                <span className="font-normal" style={{color: "#5B8FB9" }}>
-                  Columbia University
-                </span>
-              </p>
-
-              <p className="mt-2 text-base leading-7">
-                Battery Materials · Solid Electrolytes · X-ray Scattering ·
-                Electrochemical Energy Storage
-              </p>
-
-              <div className="mt-5 flex flex-wrap gap-4 text-sm">
-                <a
-                  className="underline underline-offset-4 hover:opacity-70"
-                  href="mailto:th3251@columbia.edu"
-                >
-                  Email
-                </a>
-                <a
-                  className="underline underline-offset-4 hover:opacity-70"
-                  href="/cv.pdf"
-                >
-                  CV
-                </a>
-                <a
-                  className="underline underline-offset-4 hover:opacity-70"
-                  href="https://www.linkedin.com/in/theo-heron/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn
-                </a>
-                <a
-                  className="underline underline-offset-4 hover:opacity-70"
-                  href="https://github.com/tagheron"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub
-                </a>
-
-                <div className="projectDropdown">
-                  <input id="projects-toggle" className="projectToggle" type="checkbox" />
-
-                  <label htmlFor="projects-toggle" className="projectButton">
-                    <span className="projectText">Projects</span>
-                    <span className="projectArrow"></span>
-                  </label>
-
-                  <div className="projectMenu">
-                    <a href="https://battery-finance-dashboard-avem6lv3pgksnpkenlugeq.streamlit.app/">
-                      Battery Dashboard
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <article className="research-entry research-columns">
+          <div className="research-copy">
+            <h3>Cathode Thickness and Areal Capacity</h3>
+            <p className="research-question">
+              If we double the thickness of a cathode, do we get twice the capacity?
+            </p>
+            <p>
+              At the University of Chicago, I cast LMFP cathodes of varying
+              thicknesses and cycled 40 coin cells. By adjusting the thickness, I increased the capacity
+              per unit area by <strong>33%</strong>.
+            </p>
           </div>
-        </section>
+          <figure className="research-figure">
+            <a href="/cathode-capacity.png" target="_blank" rel="noopener noreferrer" aria-label="View full-size cathode capacity figure">
+              <Image
+                src="/cathode-capacity.png"
+                alt="Cathode thickness versus areal capacity"
+                width={1834}
+                height={1374}
+                unoptimized
+              />
+            </a>
+            <figcaption>Cathode thickness vs. capacity</figcaption>
+          </figure>
+        </article>
 
-        <section className="mb-12">
-          <h2 className="text-2xl font-semibold">About</h2>
-          <p className="mt-4 leading-8 md:leading-7">
-            I am an incoming M.S. student in Chemical Engineering at Columbia University interested in
-            battery materials, solid electrolytes, and electrochemical energy storage. My research
-            background includes X-ray scattering studies of sodium closo-borate solid electrolytes, with
-            a focus on structure, ion dynamics, and pressure-dependent behavior.
-          </p>
-        </section>
+      </section>
 
-        <section className="mb-12">
-          <h2 className="text-2xl font-semibold">Research</h2>
+      <section className="content-section">
+        <h2>To What End?</h2>
+        <p>
+          I hope to develop technologies that improve people&apos;s lives. My interest lies in making
+          batteries safer, faster to charge, and longer lasting while exploring lower-cost materials
+          and more sustainable cathodes and binders for civilian applications, from grid-scale energy
+          storage and electric vehicles to hybrid-electric airplanes.
+        </p>
+      </section>
 
-          <div className="mt-6 space-y-6">
-            <div>
-              <h3 className="text-lg font-medium">
-                Pressure-Dependent Diffraction of Solid Electrolytes
-              </h3>
-              <p className="mt-2 leading-8 md:leading-7">
-                I study pressure-dependent powder diffraction data from sodium-based solid
-                electrolytes to understand how lattice structure, distortion, and phase behavior may
-                relate to ion transport.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-medium">X-ray Scattering and Ion Dynamics</h3>
-
-              <div className="mt-2 grid gap-4 md:grid-cols-[1fr_220px] md:items-start">
-                <p className="leading-8 md:leading-7">
-                  My undergraduate research in the Shpyrko Group at UC San Diego involved synchrotron
-                  X-ray scattering methods, including XPCS, to study dynamic behavior in solid electrolyte
-                  materials.
-                </p>
-
-                <figure className="mx-auto w-full max-w-xs md:w-full">
-                  <img
-                    src="/xpcs-diagram.png"
-                    alt="XPCS experimental schematic"
-                    className="w-full rounded-md"
-                  />
-
-                  <figcaption className="mt-2 text-center text-xs font-medium text-[#6f6a63]">
-                    XPCS schematic
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
-            <div>
-              <h3 className="text-lg font-medium">
-                Renewable Cathodes for Electric Vehicles
-              </h3>
-
-              <div className="mt-2 grid gap-4 md:grid-cols-[1fr_220px] md:items-start">
-                <p className="leading-8 md:leading-7">
-                  I worked on slurry preparation and cathode casting for electric vehicle
-                  battery materials at the University of Chicago. This work helped shape my interest in
-                  dry-process electrode fabrication and battery degradation mechanisms.
-                </p>
-
-                <figure className="mx-auto w-full max-w-4xl md:max-w-6xl">
-                  <img
-                    src="/cathode-capacity.png"
-                    alt="Cathode thickness versus areal capacity"
-                    className="w-full"
-                  />
-
-                  <figcaption className="mt-2 text-center text-xs font-medium text-[#6f6a63]">
-                    Cathode Thickness vs. Capacity
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-2xl font-semibold">Research Interests</h2>
-          <ul className="mt-4 list-disc space-y-2 pl-6 leading-8 md:leading-7">
-            <li>Solid-state batteries and fast-ion conductors</li>
-            <li>Dry-process electrode fabrication</li>
-            <li>Battery degradation mechanisms</li>
-            <li>X-ray scattering and diffraction methods</li>
-            <li>Electrolyte materials for next-generation energy storage</li>
-          </ul>
-        </section>
-
-        <section className="mb-0">
-          <h2 className="text-2xl font-semibold">To What End?</h2>
-          <p className="mt-4 leading-8 md:leading-7">
-            My long-term goal is to understand and improve battery materials for safer, faster-charging,
-            and more durable energy storage systems.
-          </p>
-        </section>
-      </div>
+      <section className="content-section archive-teaser">
+        <h2><Link href="/archive">Project Archive <span aria-hidden="true">→</span></Link></h2>
+      </section>
     </main>
   );
 }
