@@ -253,3 +253,43 @@ a:focus-visible, button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .photo-thumbnail img { transition: none; }
 }
+
+/* Project Archive: a visual catalogue using the academic site's existing type and palette. */
+.archive-index, .archive-detail {
+  width: min(100%, 1050px);
+  max-width: 1050px;
+  padding: 72px 28px 90px;
+}
+.archive-index .archive-header, .archive-detail .archive-detail-brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.archive-index .archive-header h1, .archive-brand-title {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -1.7px;
+  line-height: 1.2;
+}
+.archive-brand-title { text-decoration: none; }
+.archive-detail .archive-detail-brand .back-link { margin-bottom: 0; }
+.archive-detail-back { color: var(--accent); font-size: 14px; text-decoration: none; }
+.archive-detail-category { color: var(--muted); font-size: 12px; margin-top: 30px; margin-bottom: 8px; }
+.archive-detail > h1 { font-size: 34px; letter-spacing: -1px; margin-bottom: 8px; }
+.archive-detail .archive-description { font-size: 16px; line-height: 1.55; margin-bottom: 16px; }
+.archive-detail-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
+.archive-detail-actions a { color: var(--accent); text-decoration: none; }
+.archive-detail-actions a:hover, .archive-detail-back:hover { text-decoration: underline; }
+.archive-detail-preview { background: #f4f4f1; border: 1px solid #dedfdd; border-radius: 5px; padding: 14px; max-width: 900px; margin: 26px 0 20px; }
+.archive-detail-preview img { display: block; width: 100%; height: auto; border: 1px solid #d8d8d4; }
+@media (max-width: 650px) {
+  .archive-index, .archive-detail { padding: 42px 20px 60px; }
+  .archive-index .archive-header, .archive-detail .archive-detail-brand { gap: 12px; margin-bottom: 24px; }
+  .archive-index .archive-header h1, .archive-brand-title { font-size: 31px; letter-spacing: -1px; }
+  .archive-index .archive-header .back-link, .archive-detail .archive-detail-brand .back-link { font-size: 13px; }
+  .archive-detail-preview { padding: 10px; }
+}

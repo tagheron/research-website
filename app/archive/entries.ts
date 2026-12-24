@@ -1,4 +1,6 @@
 import "server-only";
+import { statSync } from "node:fs";
+import { join } from "node:path";
 import { readAlbums, type Photo } from "../projects/travel";
 
 export type ArchiveEntry = {
@@ -10,6 +12,10 @@ export type ArchiveEntry = {
   date?: string;
   location?: string;
   url?: string;
+  platform?: string;
+  version?: string;
+  preview?: Photo & { width: number; height: number };
+  download?: { path: string; filename: string; size: number; requirements: string };
   photos: Photo[];
 };
 
@@ -24,16 +30,44 @@ export function getArchiveEntries(): ArchiveEntry[] {
   const dashboard: ArchiveEntry = {
     slug: "battery-dashboard",
     title: "Battery Dashboard",
-    category: "Software",
+    category: "Energy",
     summary: "Compare material prices, supply chain stocks and battery costs.",
+    date: "2026",
     url: "/battery-dashboard",
+    platform: "Web application",
+    preview: {
+      src: "/archive-previews/battery-dashboard.png",
+      alt: "Battery Dashboard showing the material cost comparison chart rendered from the application",
+      width: 1320, height: 825,
+    },
     photos: [],
   };
-  return [
-    dashboard,
-    ...readAlbums("archive").map(album => ({
-      ...album, slug: "entry-" + album.id, category: album.category || "Project", url: webUrl(album.url),
-    })),
-  ].filter(entry => entry.url || entry.description || entry.photos.length)
+  const diskImage = statSync(join(process.cwd(), "public", "downloads", "Arc-Hive.dmg"), { throwIfNoEntry: false });
+  const arcHive: ArchiveEntry = {
+    slug: "arc-hive",
+    title: "Arc Hive",
+    category: "Photography",
+    summary: "Browse photos by date and location, right on your Mac.",
+    description: "Browse photos by date and location, right on your Mac. A native macOS application that indexes local folders and connected drives without moving your originals.",
+    date: "2026",
+    platform: "macOS",
+    version: "0.5.3",
+    preview: {
+      src: "/archive-previews/arc-hive.png",
+      alt: "Arc Hive Places interface preview based on the Apple Maps screenshot with anonymous demonstration markers",
+      width: 1554, height: 1012,
+    },
+    download: {
+      path: "/downloads/Arc-Hive.dmg",
+      filename: "Arc-Hive.dmg",
+      size: diskImage?.size ?? 0,
+      requirements: "Apple silicon · macOS 13 or later",
+    },
+    photos: [],
+  };
+  const albums: ArchiveEntry[] = readAlbums("archive").map(album => ({
+    ...album, slug: "entry-" + album.id, category: album.category || "Project", url: webUrl(album.url),
+  })).filter(entry => entry.url || entry.description || entry.photos.length)
     .sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title));
+  return [dashboard, ...(diskImage?.isFile() && diskImage.size > 0 ? [arcHive] : []), ...albums];
 }

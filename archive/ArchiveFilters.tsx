@@ -6,37 +6,24 @@ import styles from "./archive-filters.module.css";
 type Project = { id: string; subject: string; content: ReactNode };
 
 export default function ArchiveFilters({ projects }: { projects: Project[] }) {
-  const [checked, setChecked] = useState<string[]>([]);
+  const [subject, setSubject] = useState<string | null>(null);
   const subjects = Array.from(new Set(projects.map(project => project.subject)));
-  const visible = projects.filter(project => !checked.length || checked.includes(project.subject));
+  const visible = projects.filter(project => !subject || subject === project.subject);
 
   return (
     <>
       {subjects.length > 1 && (
-        <fieldset className={styles.filters} aria-label="Filter projects by subject">
-          {subjects.map(subject => (
-            <label key={subject}>
-              <input
-                type="checkbox"
-                autoComplete="off"
-                value={subject}
-                checked={checked.includes(subject)}
-                onChange={event => {
-                  const selected = event.currentTarget.checked;
-                  setChecked(previous => selected
-                    ? [...previous, subject]
-                    : previous.filter(item => item !== subject));
-                }}
-              />
-              {subject}
-            </label>
+        <nav className={styles.filters} aria-label="Project disciplines">
+          <button type="button" aria-pressed={subject === null} onClick={() => setSubject(null)}>All</button>
+          {subjects.map(item => (
+            <button key={item} type="button" aria-pressed={subject === item} onClick={() => setSubject(item)}>
+              {item}
+            </button>
           ))}
-        </fieldset>
+        </nav>
       )}
-      <ul className="archive-list" aria-live="polite" aria-relevant="additions removals">
-        {visible.map(({ id, content }) => (
-          <li key={id} className="archive-row">{content}</li>
-        ))}
+      <ul className={styles.grid} aria-live="polite" aria-relevant="additions removals">
+        {visible.map(({ id, content }) => <li key={id}>{content}</li>)}
       </ul>
     </>
   );

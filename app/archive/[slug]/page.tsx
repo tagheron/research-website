@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import PhotoGallery from "../../projects/PhotoGallery";
 import { getArchiveEntries } from "../entries";
+
+/* eslint-disable @next/next/no-img-element */
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
@@ -20,16 +22,39 @@ export default async function ArchiveEntryPage({ params }: Props) {
   const { slug } = await params;
   const entry = getArchiveEntries().find(item => item.slug === slug);
   if (!entry) notFound();
-  if (entry.slug === "battery-dashboard") redirect("/battery-dashboard");
+  const download = entry.download;
+  const action = entry.slug === "battery-dashboard" ? "Open dashboard" : "Open website";
   return (
     <main className="site-page archive-detail">
-      <header className="archive-header">
-        <Link className="back-link" href="/archive">← Project Archive</Link>
-        <h1>{entry.title}</h1>
-        <p className="archive-entry-meta">{[entry.category, entry.location, entry.date].filter(Boolean).join(" · ")}</p>
+      <header className="archive-header archive-detail-brand">
+        <Link className="archive-brand-title" href="/archive">Project Archive</Link>
+        <Link className="back-link" href="/">← Theo Heron</Link>
       </header>
+      <Link className="archive-detail-back" href="/archive">← All projects</Link>
+      <p className="archive-detail-category">{entry.category}</p>
+      <h1>{entry.title}</h1>
       {(entry.description || entry.summary) && <p className="archive-description">{entry.description || entry.summary}</p>}
-      {entry.url && <a href={entry.url} target="_blank" rel="noopener noreferrer">Open website <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M2 14 14 2M3 2h11v11"/></svg></a>}
+      {(entry.url || download) && (
+        <div className="archive-detail-actions">
+          {entry.url && (entry.url.startsWith("/") ? (
+            <Link href={entry.url} prefetch={false}>{action} ↗</Link>
+          ) : (
+            <a href={entry.url} target="_blank" rel="noopener noreferrer">{action} ↗</a>
+          ))}
+          {download && (
+            <>
+              <a href={download.path} download={download.filename}>Download for Mac ↓</a>
+              <span className="archive-entry-meta">DMG · {(download.size / 1_000_000).toFixed(1)} MB</span>
+            </>
+          )}
+        </div>
+      )}
+      {download && <p className="archive-entry-meta">{download.requirements}{entry.version && " · v" + entry.version}</p>}
+      {entry.preview && (
+        <figure className="archive-detail-preview">
+          <img src={entry.preview.src} alt={entry.preview.alt} width={entry.preview.width} height={entry.preview.height} />
+        </figure>
+      )}
       <PhotoGallery title={entry.title} photos={entry.photos} />
     </main>
   );
