@@ -14,7 +14,7 @@ export type ArchiveEntry = {
   url?: string;
   platform?: string;
   version?: string;
-  preview?: Photo & { width: number; height: number };
+  preview?: Photo & { width: number; height: number; cardSrcSet?: string };
   download?: { path: string; filename: string; size: number; requirements: string };
   photos: Photo[];
 };
@@ -37,8 +37,9 @@ export function getArchiveEntries(): ArchiveEntry[] {
     platform: "Web application",
     preview: {
       src: "/archive-previews/battery-dashboard.png",
+      cardSrcSet: "/archive-previews/battery-dashboard-480.png 480w, /archive-previews/battery-dashboard-960.png 960w, /archive-previews/battery-dashboard.png 2640w",
       alt: "Battery Dashboard showing the material cost comparison chart rendered from the application",
-      width: 1320, height: 825,
+      width: 2640, height: 1650,
     },
     photos: [],
   };
@@ -54,8 +55,9 @@ export function getArchiveEntries(): ArchiveEntry[] {
     version: "0.5.3",
     preview: {
       src: "/archive-previews/arc-hive.png",
-      alt: "Arc Hive Places interface preview based on the Apple Maps screenshot with anonymous demonstration markers",
-      width: 1554, height: 1012,
+      cardSrcSet: "/archive-previews/arc-hive-480.png 480w, /archive-previews/arc-hive-960.png 960w, /archive-previews/arc-hive.png 2048w",
+      alt: "Arc Hive Places interface screenshot using Apple Maps with anonymous demonstration markers",
+      width: 2048, height: 1333,
     },
     download: {
       path: "/downloads/Arc-Hive.dmg",

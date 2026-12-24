@@ -14,7 +14,7 @@ function ProjectCard({ entry }: { entry: ArchiveEntry }) {
     <article className={styles.card}>
       {preview && (
         <div className={styles.scene}>
-          <img className={styles.preview} src={preview.src} alt={preview.alt} loading="lazy" decoding="async" />
+          <img className={styles.preview} src={preview.src} srcSet={entry.preview?.cardSrcSet} sizes={entry.preview?.cardSrcSet ? "(min-width: 1000px) 250px, (min-width: 760px) 31vw, (min-width: 480px) 46vw, 92vw" : undefined} alt={preview.alt} loading="lazy" decoding="async" />
         </div>
       )}
       <div className={styles.details}>
