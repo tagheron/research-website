@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Cabinet 0.22.1 · Interactive demo</title>
+<title>Cabinet 0.22.2 · Interactive demo</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--bg:#fff;--ink:#202127;--sub:#686b74;--soft:#777b85;--line:#e8e9ed;--strip:#edeef2;--hover:#f5f6f8;--blue:#3d5fc7;--tint:#ebf0ff;--danger:#b9342d;--btn:#23252c;--reverse:#fff;--veil:#16192545;--glassEdge:#10122122;--pad:clamp(30px,4.6vw,74px);--rowH:clamp(41px,7.6vh,62px);--height:clamp(55px,9.4vh,76px);--footer:clamp(44px,7.2vh,60px)}
@@ -1167,7 +1167,8 @@ function releaseActions(){
  if(a.row){
   const next=lookup.get(a.row.p);
   if(!next||next.mark!==a.row.mark||next.kind!==a.row.kind||next.gone){
-   say('This item changed. Check the updated list.');return
+   if(/^(uninstall|inspectApp):/.test(a.action))removalIssue('Storage results changed. Choose the app again. Nothing moved.');
+   else say('This item changed. Check the updated list.');return
   }
   a.action=a.action.split(':')[0]+':'+next.id;
  }
@@ -3640,6 +3641,18 @@ function inspectRemoval(x){
  show(`<h2 id="progressName" class="ellipsis">Checking ${esc(x.name)}…</h2><div class="track"><i></i></div><div class="row"><span class="sub grow">Checking installations, related files and ownership</span>${button('cancel','','Stop','line')}</div>`);
  post('inspectApp',{ids:[x.id]});
 }
+function removalIssue(text){
+ inspecting=false;removalPreview=null;
+ if(section==='leftovers')render();
+ show('<h2>Removal unavailable</h2><p role="status">'+esc(text)+'</p><div class="dialogFoot">'+button('close','','Done','primary')+'</div>');
+}
+function removalGuidance(data){
+ if(!inspecting)return;
+ const x=data?.generation===generation&&Number.isInteger(data.id)?items[data.id]:null;
+ inspecting=false;removalPreview=null;
+ if(!x||x.gone||x.kind!=='app'){removalIssue('The app list changed. Choose the app again. Nothing moved.');return}
+ show('<h2 class="ellipsis">'+esc(x.name)+'</h2><p>'+esc(data.message)+'</p><div class="dialogFoot">'+button('close','','Cancel','line')+button('reveal:'+x.id,'finder','Show in Finder','primary')+'</div>');
+}
 function scanLeftovers(){
  if(inspecting||previewRequest||section!=='leftovers')return;
  if(removalPreview)forgetCleanup();
@@ -4553,7 +4566,8 @@ function receive(kind,data){
    }
    break;
   case 'cleanupResults':cleanupResults(data);break;
-  case 'uninstallIssue':inspecting=false;dismiss();if(section==='leftovers')render();say(data);break;
+  case 'uninstallIssue':removalIssue(data);break;
+  case 'uninstallGuidance':removalGuidance(data);break;
   case 'init':
    setGuards(data.guards);
    if(Array.isArray(data.defaults))selected=new Set(data.defaults.filter(k=>data.locations[k]));

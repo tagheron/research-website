@@ -91,7 +91,7 @@ export function getArchiveEntries(): ArchiveEntry[] {
     description: "Find duplicate files and uninstall apps on your Mac. Review related files before moving them to the Trash. Optional automatic sync repair watches for stalled iCloud transfers on your Desktop.",
     date: "2026",
     platform: "macOS",
-    version: "0.22.1",
+    version: "0.22.2",
     download: {
       path: "/downloads/" + cabinetFile,
       filename: cabinetFile,
