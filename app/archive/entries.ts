@@ -17,7 +17,7 @@ export type ArchiveEntry = {
   platform?: string;
   version?: string;
   preview?: Photo & { width: number; height: number; cardSrcSet?: string };
-  download?: { path: string; filename: string; size: number; requirements: string };
+  download?: { path: string; filename: string; format: "DMG" | "ZIP"; size: number; requirements: string };
   photos: Photo[];
 };
 
@@ -69,11 +69,15 @@ export function getArchiveEntries(): ArchiveEntry[] {
     download: {
       path: "/downloads/Memories.dmg",
       filename: "Memories.dmg",
+      format: "DMG",
       size: diskImage?.size ?? 0,
       requirements: "Apple silicon · macOS 13 or later · Preview build · Not notarized by Apple",
     },
     photos: [],
   };
+  const perchFile = "Perch-1.3.zip";
+  const perchPackage = statSync(join(process.cwd(), "public", "downloads", perchFile));
+  if (!perchPackage.isFile() || !perchPackage.size) throw new Error("Missing Perch download");
   const perch: ArchiveEntry = {
     slug: "perch",
     title: "Perch",
@@ -84,6 +88,13 @@ export function getArchiveEntries(): ArchiveEntry[] {
     date: "2026",
     platform: "macOS",
     version: "1.3",
+    download: {
+      path: "/downloads/" + perchFile,
+      filename: perchFile,
+      format: "ZIP",
+      size: perchPackage.size,
+      requirements: "Apple silicon and Intel · macOS 13 or later · Preview build · Untested on macOS · Not notarized by Apple",
+    },
     demo: "/demos/perch.html",
     preview: {
       src: "/archive-previews/perch.webp",

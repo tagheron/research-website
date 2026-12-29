@@ -45,7 +45,7 @@ export default async function ArchiveEntryPage({ params }: Props) {
           {download && (
             <>
               <a href={download.path} download={download.filename}>Download for Mac ↓</a>
-              <span className="archive-entry-meta">DMG · {(download.size / 1_000_000).toFixed(1)} MB</span>
+              <span className="archive-entry-meta">{download.format} · {(download.size / 1_000_000).toFixed(1)} MB</span>
             </>
           )}
         </div>
