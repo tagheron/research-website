@@ -56,7 +56,7 @@ export default async function ArchiveEntryPage({ params }: Props) {
         <figure className="archive-detail-preview">
           <div className={entry.slug === "memories" ? "archive-demo archive-places" : "archive-demo"}>
             <iframe
-              title={entry.title + " interactive demo"}
+              {...(entry.slug === "memories" ? { "aria-label": "Memories interactive demo" } : { title: entry.title + " interactive demo" })}
               src={entry.demo}
               sandbox="allow-scripts"
               referrerPolicy="no-referrer"
