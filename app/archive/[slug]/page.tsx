@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PhotoGallery from "../../projects/PhotoGallery";
-import { getArchiveEntries } from "../entries";
+import { archiveSubjects, getArchiveEntries } from "../entries";
+import "@/archive/project-media.css";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -31,7 +32,7 @@ export default async function ArchiveEntryPage({ params }: Props) {
         <Link className="back-link" href="/">← Theo Heron</Link>
       </header>
       <Link className="archive-detail-back" href="/archive">← All projects</Link>
-      <p className="archive-detail-category">{entry.category}</p>
+      <p className="archive-detail-category">{archiveSubjects(entry).join(" · ")}</p>
       <h1>{entry.title}</h1>
       {(entry.description || entry.summary) && <p className="archive-description">{entry.description || entry.summary}</p>}
       {(entry.url || download) && (
@@ -50,7 +51,22 @@ export default async function ArchiveEntryPage({ params }: Props) {
         </div>
       )}
       {download && <p className="archive-entry-meta">{download.requirements}{entry.version && " · v" + entry.version}</p>}
-      {entry.preview && (
+      {entry.demo ? (
+        <figure className="archive-detail-preview">
+          <div className="archive-demo">
+            <iframe
+              title={entry.title + " interactive demo"}
+              src={entry.demo}
+              sandbox="allow-scripts"
+              referrerPolicy="no-referrer"
+              aria-describedby="archive-demo-note"
+            />
+          </div>
+          <figcaption id="archive-demo-note" className="archive-demo-note">
+            Interactive demo · App launches are simulated.
+          </figcaption>
+        </figure>
+      ) : entry.preview && (
         <figure className="archive-detail-preview">
           <img src={entry.preview.src} alt={entry.preview.alt} width={entry.preview.width} height={entry.preview.height} />
         </figure>

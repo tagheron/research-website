@@ -7,17 +7,23 @@ export type ArchiveEntry = {
   slug: string;
   title: string;
   category: string;
+  subcategory?: string;
   summary?: string;
   description?: string;
   date?: string;
   location?: string;
   url?: string;
+  demo?: string;
   platform?: string;
   version?: string;
   preview?: Photo & { width: number; height: number; cardSrcSet?: string };
   download?: { path: string; filename: string; size: number; requirements: string };
   photos: Photo[];
 };
+
+export function archiveSubjects(entry: ArchiveEntry): string[] {
+  return entry.subcategory ? [entry.category, entry.subcategory] : [entry.category];
+}
 
 function webUrl(value?: string) {
   try {
@@ -43,27 +49,47 @@ export function getArchiveEntries(): ArchiveEntry[] {
     },
     photos: [],
   };
-  const diskImage = statSync(join(process.cwd(), "public", "downloads", "Arc-Hive.dmg"), { throwIfNoEntry: false });
-  const arcHive: ArchiveEntry = {
-    slug: "arc-hive",
-    title: "Arc Hive",
-    category: "Photography",
+  const diskImage = statSync(join(process.cwd(), "public", "downloads", "Memories.dmg"), { throwIfNoEntry: false });
+  const memories: ArchiveEntry = {
+    slug: "memories",
+    title: "Memories",
+    category: "Software",
+    subcategory: "Photography",
     summary: "Browse photos by date and location, right on your Mac.",
     description: "Browse photos by date and location, right on your Mac. A native macOS application that indexes local folders and connected drives without moving your originals.",
     date: "2026",
     platform: "macOS",
-    version: "0.5.3",
+    version: "0.5.4",
     preview: {
-      src: "/archive-previews/arc-hive.png",
-      cardSrcSet: "/archive-previews/arc-hive-480.png 480w, /archive-previews/arc-hive-960.png 960w, /archive-previews/arc-hive.png 2048w",
-      alt: "Arc Hive Places interface screenshot using Apple Maps with anonymous demonstration markers",
+      src: "/archive-previews/memories.svg",
+      cardSrcSet: "/archive-previews/memories-480.svg 480w, /archive-previews/memories-960.svg 960w, /archive-previews/memories.svg 2048w",
+      alt: "Memories showing sample photo locations on Apple Maps",
       width: 2048, height: 1333,
     },
     download: {
-      path: "/downloads/Arc-Hive.dmg",
-      filename: "Arc-Hive.dmg",
+      path: "/downloads/Memories.dmg",
+      filename: "Memories.dmg",
       size: diskImage?.size ?? 0,
-      requirements: "Apple silicon · macOS 13 or later",
+      requirements: "Apple silicon · macOS 13 or later · Preview build · Not notarized by Apple",
+    },
+    photos: [],
+  };
+  const perch: ArchiveEntry = {
+    slug: "perch",
+    title: "Perch",
+    category: "Software",
+    subcategory: "Productivity",
+    summary: "Organize everyday Mac apps without crowding your Dock.",
+    description: "Perch is a Mac menu bar launcher. Group your apps by task, from planning your day to recording music. Keep four favorites in view and click a group to see the full list.",
+    date: "2026",
+    platform: "macOS",
+    version: "1.3",
+    demo: "/demos/perch.html",
+    preview: {
+      src: "/archive-previews/perch.webp",
+      cardSrcSet: "/archive-previews/perch-480.webp 480w, /archive-previews/perch-960.webp 960w, /archive-previews/perch.webp 2048w",
+      alt: "Perch in the Mac menu bar with Productivity, Music, Science and Design groups",
+      width: 2048, height: 1333,
     },
     photos: [],
   };
@@ -71,5 +97,5 @@ export function getArchiveEntries(): ArchiveEntry[] {
     ...album, slug: "entry-" + album.id, category: album.category || "Project", url: webUrl(album.url),
   })).filter(entry => entry.url || entry.description || entry.photos.length)
     .sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title));
-  return [dashboard, ...(diskImage?.isFile() && diskImage.size > 0 ? [arcHive] : []), ...albums];
+  return [dashboard, ...(diskImage?.isFile() && diskImage.size > 0 ? [memories] : []), perch, ...albums];
 }

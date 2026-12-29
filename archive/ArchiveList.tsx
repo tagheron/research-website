@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ArchiveFilters from "@/archive/ArchiveFilters";
-import type { ArchiveEntry } from "@/app/archive/entries";
+import { archiveSubjects, type ArchiveEntry } from "@/app/archive/entries";
 import styles from "./archive-filters.module.css";
 
 /* Screenshots are already rendered and sized for the archive rather than optimized at request time. */
@@ -18,7 +18,7 @@ function ProjectCard({ entry }: { entry: ArchiveEntry }) {
         </div>
       )}
       <div className={styles.details}>
-        <div className={styles.category}>{entry.category}</div>
+        <div className={styles.category}>{archiveSubjects(entry).join(" · ")}</div>
         <h2 className={styles.title}>
           <Link className={styles.projectLink} href={"/archive/" + encodeURIComponent(entry.slug)}>
             {entry.title}
@@ -39,7 +39,7 @@ function ProjectCard({ entry }: { entry: ArchiveEntry }) {
 export default function ArchiveList({ entries }: { entries: ArchiveEntry[] }) {
   return <ArchiveFilters projects={entries.map(entry => ({
     id: entry.slug,
-    subject: entry.category,
+    subjects: archiveSubjects(entry),
     content: <ProjectCard entry={entry} />,
   }))} />;
 }

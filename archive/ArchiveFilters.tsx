@@ -3,12 +3,12 @@
 import { useState, type ReactNode } from "react";
 import styles from "./archive-filters.module.css";
 
-type Project = { id: string; subject: string; content: ReactNode };
+type Project = { id: string; subjects: string[]; content: ReactNode };
 
 export default function ArchiveFilters({ projects }: { projects: Project[] }) {
   const [subject, setSubject] = useState<string | null>(null);
-  const subjects = Array.from(new Set(projects.map(project => project.subject)));
-  const visible = projects.filter(project => !subject || subject === project.subject);
+  const subjects = Array.from(new Set(projects.flatMap(project => project.subjects)));
+  const visible = projects.filter(project => !subject || project.subjects.includes(subject));
 
   return (
     <>
