@@ -79,6 +79,36 @@ export function getArchiveEntries(): ArchiveEntry[] {
   const perchFile = "Perch.dmg";
   const perchPackage = statSync(join(process.cwd(), "public", "downloads", perchFile));
   if (!perchPackage.isFile() || !perchPackage.size) throw new Error("Missing Perch download");
+  const cabinetFile = "Cabinet.dmg";
+  const cabinetPackage = statSync(join(process.cwd(), "public", "downloads", cabinetFile));
+  if (!cabinetPackage.isFile() || !cabinetPackage.size) throw new Error("Missing Cabinet download");
+  const cabinet: ArchiveEntry = {
+    slug: "cabinet",
+    title: "Cabinet",
+    category: "Software",
+    subcategory: "Productivity",
+    summary: "See what’s taking up space on your Mac.",
+    description: "Find duplicate files and uninstall apps on your Mac. Review related files before moving them to the Trash. Optional automatic sync repair watches for stalled iCloud transfers on your Desktop.",
+    date: "2026",
+    platform: "macOS",
+    version: "0.22.1",
+    download: {
+      path: "/downloads/" + cabinetFile,
+      filename: cabinetFile,
+      format: "DMG",
+      size: cabinetPackage.size,
+      requirements: "Apple silicon and Intel · macOS 13 or later · Preview · Not notarized by Apple",
+      installation: "Open Cabinet.dmg and drag Cabinet into Applications. Quit Cabinet first if you’re updating. macOS may block the first launch.",
+    },
+    demo: "/demos/cabinet.html",
+    preview: {
+      src: "/archive-previews/cabinet.webp",
+      cardSrcSet: "/archive-previews/cabinet-480.webp 480w, /archive-previews/cabinet-960.webp 960w, /archive-previews/cabinet.webp 2400w",
+      alt: "Cabinet’s storage chart and folder list on a sample Mac",
+      width: 2400, height: 1600,
+    },
+    photos: [],
+  };
   const perch: ArchiveEntry = {
     slug: "perch",
     title: "Perch",
@@ -110,5 +140,5 @@ export function getArchiveEntries(): ArchiveEntry[] {
     ...album, slug: "entry-" + album.id, category: album.category || "Project", url: webUrl(album.url),
   })).filter(entry => entry.url || entry.description || entry.photos.length)
     .sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title));
-  return [dashboard, ...(diskImage?.isFile() && diskImage.size > 0 ? [memories] : []), perch, ...albums];
+  return [dashboard, ...(diskImage?.isFile() && diskImage.size > 0 ? [memories] : []), perch, cabinet, ...albums];
 }
