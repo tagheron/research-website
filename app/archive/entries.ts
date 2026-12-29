@@ -88,10 +88,10 @@ export function getArchiveEntries(): ArchiveEntry[] {
     category: "Software",
     subcategory: "Productivity",
     summary: "See what’s taking up space on your Mac.",
-    description: "Find duplicate files and uninstall apps on your Mac. Review related files before moving them to the Trash. Optional automatic sync repair watches for stalled iCloud transfers on your Desktop.",
+    description: "Find duplicate files and uninstall apps on your Mac. Check system extensions and services, review leftovers and verify the removal. Optional automatic sync repair watches for stalled iCloud transfers on your Desktop.",
     date: "2026",
     platform: "macOS",
-    version: "0.22.2",
+    version: "0.23",
     download: {
       path: "/downloads/" + cabinetFile,
       filename: cabinetFile,

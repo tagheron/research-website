@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Cabinet 0.22.2 · Interactive demo</title>
+<title>Cabinet 0.23 · Interactive demo</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--bg:#fff;--ink:#202127;--sub:#686b74;--soft:#777b85;--line:#e8e9ed;--strip:#edeef2;--hover:#f5f6f8;--blue:#3d5fc7;--tint:#ebf0ff;--danger:#b9342d;--btn:#23252c;--reverse:#fff;--veil:#16192545;--glassEdge:#10122122;--pad:clamp(30px,4.6vw,74px);--rowH:clamp(41px,7.6vh,62px);--height:clamp(55px,9.4vh,76px);--footer:clamp(44px,7.2vh,60px)}
@@ -769,6 +769,16 @@ dialog:has(.cleanDialog){overflow:hidden}
 .cleanStats strong{display:block;font-size:18px;font-weight:530;margin-top:4px}
 @media(max-width:950px){.cleanGroups button{font-size:11.5px}.cleanPage .cleanControls{gap:1px}.cleanPage .cleanRow{gap:6px}.cleanPage .cleanGroup .link{font-size:11px}}
 @media(max-height:650px){.cleanGroups button{padding:7px 3px}.cleanDialog .packageRow{padding:8px;margin-top:8px}.cleanDialog .cleanScroll{margin-top:9px}.cleanDialog .dialogFoot{padding-top:8px}}
+
+.managedDialog h3{margin:5px 0;font-size:15px;font-weight:550}
+.managedDialog .unChecks{margin:12px 0;border-block:1px solid var(--line)}
+.managedDialog .unStatus{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.managedDialog .unStatus:last-child{border-bottom:0}
+.managedDialog .unOkay{font-weight:550;color:var(--ink)}
+.managedDialog .unActions{flex-wrap:wrap;gap:6px;margin:10px 0}
+.managedDialog .cleanIssues{max-height:120px;overflow:auto}
+.cleanComplete{gap:8px;margin:4px 0 7px}
+.cleanComplete .sub{line-height:1.25}
 
 #fileNav .crumb[data-op="versions:back"]{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .tabletitle:has([data-op="versions:scan"]) .filters{flex-wrap:wrap;row-gap:4px}
@@ -3011,11 +3021,41 @@ function syncIntro(){
 
 // All records below refer to the bundled fixtures, including the undo log.
 // Neither the removal review nor its confirmation talks to a host process.
+// Simulated incomplete removal. There is no bridge, OS setting or extension access.
+function demoManagedStart(){
+ inspecting=true;
+ managedStatus({token:'demo-managed',name:'Little Snitch (example)',managed:true,absent:true,verified:false,ready:false,
+ message:'Demo only. The sample app is gone, but its simulated network extension remains registered.',
+ status:{registryOK:true,extensions:[{id:'com.studio.example.networkextension',state:'[activated enabled]'}],services:[],serviceIssues:[],active:false}});
+}
+function demoManagedAction(verb){
+ if(!managedCheck)return;
+ if(verb==='close'){managedStop(false);inspecting=false;dismiss();return}
+ if(verb==='finder'){const m=managedCheck;managedStatus({...m,absent:true,verified:!m.status.extensions.length,canReveal:false,message:'Simulation: the app was removed, but the extension is still registered.'});return}
+ if(verb==='settings'){
+  const m=managedCheck;
+  managedStatus({...m,verified:m.absent,message:'Simulation: macOS approved removal. The sample extension is no longer registered.',status:{...m.status,extensions:[]}});
+  return;
+ }
+ if(verb==='check'){say('Demo status checked. No system access.');return}
+ if(verb==='leftovers'){
+  displayRemoval({token:'demo-managed-data',externalRemovedPath:'/Applications/Example Network App.app',items:[
+    {path:home+'/Library/Preferences/com.studio.example.plist',label:'Preferences',appName:'Example Network App',bundle:'com.studio.example',bytes:8192,category:'review',reason:'Settings require explicit review',eligible:true,parent:-1},
+    {path:home+'/Library/Caches/com.studio.example',label:'Caches',appName:'Example Network App',bundle:'com.studio.example',bytes:12000000,category:'verified',reason:'Rebuildable sample data',eligible:true,parent:-1}
+  ],issues:[]});return;
+ }
+}
+
 const demoRemoved=new Map();
 let demoCaches=[];
 function demoAppInspect(id){
  const x=items[id];
  if(section!=='apps'||panel.open||!x?.allow||x.gone||x.kind!=='app'||!activeRows.includes(x))return;
+ if(x.name==='Weather Glass'){
+  inspecting=true;managedStatus({token:'demo-managed',name:'Weather Glass (example)',managed:true,absent:false,verified:false,ready:false,canReveal:true,
+    message:'Demo only. This sample app has a network extension. Simulate the supported removal and verify the result.',
+    status:{registryOK:true,extensions:[{id:'com.studio.weatherglass.networkextension',state:'[activated enabled]'}],services:[],serviceIssues:[],active:false}});return;
+ }
  const name=x.name,bundle='com.studio.'+name.toLowerCase().replaceAll(' ','');
  const cache=demoCaches.find(c=>c.path===home+'/Library/Caches/'+name);
  const paths=[
@@ -3631,18 +3671,19 @@ function deskReceive(kind,data){
 // The native scan owns all paths. Only token-bound, non-overlapping indices
 // enter an exact preview. A user selection never grants permission by itself.
 let inspecting=false, removalPreview=null, cleanupReport=null;
+let managedCheck=null,managedTimer=null;
 const cleanupLabels={verified:'Verified leftovers',review:'Review required',protected:'Protected'};
 const cleanupPageLength=80;
 const cleanupOrphans=()=>removalPreview?.orphan?removalPreview:null;
 const cleanupConfidence=d=>[d.confidence?String(d.confidence)+' confidence':'',Array.isArray(d.evidence)?d.evidence.join(' · '):d.evidence].filter(Boolean).join(' · ');
 function inspectRemoval(x){
  if(!x?.allow||x.gone||x.kind!=='app'||inspecting||previewRequest)return;
- inspecting=true;removalPreview=null;
+ managedStop();inspecting=true;removalPreview=null;
  show(`<h2 id="progressName" class="ellipsis">Checking ${esc(x.name)}…</h2><div class="track"><i></i></div><div class="row"><span class="sub grow">Checking installations, related files and ownership</span>${button('cancel','','Stop','line')}</div>`);
  post('inspectApp',{ids:[x.id]});
 }
 function removalIssue(text){
- inspecting=false;removalPreview=null;
+ managedStop(false);inspecting=false;removalPreview=null;
  if(section==='leftovers')render();
  show('<h2>Removal unavailable</h2><p role="status">'+esc(text)+'</p><div class="dialogFoot">'+button('close','','Done','primary')+'</div>');
 }
@@ -3653,8 +3694,71 @@ function removalGuidance(data){
  if(!x||x.gone||x.kind!=='app'){removalIssue('The app list changed. Choose the app again. Nothing moved.');return}
  show('<h2 class="ellipsis">'+esc(x.name)+'</h2><p>'+esc(data.message)+'</p><div class="dialogFoot">'+button('close','','Cancel','line')+button('reveal:'+x.id,'finder','Show in Finder','primary')+'</div>');
 }
+function managedStop(send=true){
+ clearTimeout(managedTimer);managedTimer=null;
+ const old=managedCheck;managedCheck=null;
+ if(send&&old?.token)post('managedUninstall',{token:old.token,verb:'close'});
+}
+function managedSchedule(){
+ clearTimeout(managedTimer);
+ if(false&&managedCheck&&panel.open&&!managedCheck.verified&&!managedCheck.ready)managedTimer=setTimeout(()=>{
+  if(managedCheck&&panel.open)post('managedUninstall',{token:managedCheck.token,verb:'check'})
+ },4500);
+}
+function managedStatus(data){
+ if(!inspecting&&(!managedCheck||managedCheck.token!==data?.token))return;
+ if(!data?.token||!data.status)return;
+ if(managedCheck&&managedCheck.token!==data.token)return;
+ const same=managedCheck&&JSON.stringify(managedCheck)===JSON.stringify(data)&&panel.open;
+ inspecting=false;removalPreview=null;managedCheck=data;
+ if(same){if($('unFeedback'))$('unFeedback').textContent=data.verified?'Only reviewable files can move to Trash.':data.ready?'Continue to choose related files.':'Status checked. Waiting for the required removal steps.';managedSchedule();return}
+ const t=data.status,ext=t.extensions||[],services=t.services||[];
+ const row=(label,value,ok)=>'<div class="row unStatus"><span class="grow">'+label+'</span><strong class="'+(ok?'unOkay':'sub')+'">'+esc(value)+'</strong></div>';
+ const details=(title,values)=>values.length?'<details class="cleanIssues"><summary>'+title+'</summary>'+values.map(x=>'<p class="path">'+esc(x)+'</p>').join('')+'</details>':'';
+ const title=data.verified?'App removal checked':data.absent?'Uninstall incomplete':data.ready?'Ready to review':data.managed?'Managed uninstall':'Prepare to uninstall';
+ show('<section class="managedDialog"><div class="row"><h2 class="grow">'+title+'</h2>'+button('managed:close','x','','icon','Close')+'</div>'+
+ '<h3 class="ellipsis">'+esc(data.name)+'</h3><p>'+esc(data.message)+'</p>'+
+ '<div class="unChecks">'+row('Application',data.absent?'Not found':'Installed',data.absent)+
+ row('System extensions',!t.registryOK?'Check unavailable':ext.length?one(ext.length,'registered'):'None matched',t.registryOK&&!ext.length)+
+ row('Background services',services.length?one(services.length,'matched'):t.serviceIssues?.length?'Check incomplete':'None matched',!services.length&&!t.serviceIssues?.length)+
+ row('Related processes',t.active?'Active or unknown':'None matched',!t.active)+
+ (data.other?row('Other copies','Found',false):'')+'</div>'+
+ details('Registered extensions',ext.map(x=>x.id+' '+x.state))+details('Matched services',services)+details('Check notices',t.serviceIssues||[])+
+ (!data.verified&&!data.ready?'<p class="sub">Cabinet checks the result automatically. In System Settings, use General → Login Items &amp; Extensions. On macOS 26 choose By Category.</p>':'')+
+ '<div class="row unActions">'+(data.canOpen?button('managed:open','','Open app','line'):'')+
+ (data.canReveal?button('managed:finder','finder','Simulate Finder removal','line'):'')+
+ ((!t.registryOK||ext.length||services.length||data.managed&&!data.verified)?button('managed:settings','settings','Simulate extension removal','line'):'')+
+ (data.canQuit?button('managed:quit','','Quit app','line'):'')+(data.vendorData?button('managed:vendorData','finder','Show vendor settings','line'):'')+'</div>'+
+ '<p id="unFeedback" class="sub" role="status">'+(data.verified?'Only reviewable files can move to Trash. The vendor’s removal is not recorded in Cabinet Undo history.':data.ready?'Continue to choose related files.':'Waiting for the required removal steps.')+'</p>'+
+ '<div class="dialogFoot">'+button('managed:close','','Close','line')+'<span class="grow"></span>'+
+ (data.verified?button('managed:leftovers','layers','Review leftovers','primary'):data.ready?button('managed:continue','','Review files','primary'):button('managed:check','reload','Check again','primary'))+'</div></section>');
+ managedSchedule();
+}
+function managedAction(verb){
+ const m=managedCheck;
+ if(!m)return;
+ if(verb==='close'){managedStop();inspecting=false;dismiss();return}
+ clearTimeout(managedTimer);
+ if(verb==='continue'||verb==='leftovers')inspecting=true;
+ if($('unFeedback'))$('unFeedback').textContent=verb==='settings'?'Open Login Items & Extensions, then Network Extensions. Cabinet will recheck.':'Checking the result…';
+ post('managedUninstall',{token:m.token,verb});
+ if(['open','finder','settings','vendorData'].includes(verb))managedSchedule();
+}
+function managedIssue(text){
+ inspecting=false;
+ if(!managedCheck){removalIssue(text);return}
+ if($('unFeedback'))$('unFeedback').textContent=text;
+ managedSchedule();
+}
+function recoverUninstall(){
+ if(inspecting||previewRequest)return;
+ managedStop();if(removalPreview)forgetCleanup();inspecting=true;
+ show('<h2 id="progressName">Checking Little Snitch…</h2><div class="track"><i></i></div><div class="dialogFoot">'+button('cancel','','Stop','line')+'</div>');
+ post('recoverUninstall');
+}
 function scanLeftovers(){
  if(inspecting||previewRequest||section!=='leftovers')return;
+ managedStop();
  if(removalPreview)forgetCleanup();
  inspecting=true;cleanupReport=null;q.value='';render(true);
  show(`<h2 id="progressName">Checking for leftovers…</h2><div class="track"><i></i></div><div class="row"><span class="sub grow">Comparing application data with installed apps</span>${button('cancel','','Stop','line')}</div>`);
@@ -3662,7 +3766,7 @@ function scanLeftovers(){
 }
 function cleanupModel(plan){
  const orphan=!Number.isInteger(plan.id)||plan.id<0;
- const m={orphan,token:plan.token,id:plan.id,groups:[],items:[],issues:plan.issues||[],chosen:new Set(),expanded:new Set(),openGroups:new Set(),info:new Set(),page:0,filter:'',term:'',max:orphan?200:199};
+ const m={orphan,externalRemovedPath:plan.externalRemovedPath||null,token:plan.token,id:plan.id,groups:[],items:[],issues:plan.issues||[],chosen:new Set(),expanded:new Set(),openGroups:new Set(),info:new Set(),page:0,filter:'',term:'',max:orphan?200:199};
  const byKey=new Map();
  for(const [i,input] of plan.items.entries()){
   const parentRow=Number.isInteger(input.parent)&&input.parent>=0?m.items[input.parent]:null;
@@ -3700,7 +3804,11 @@ function cleanupModel(plan){
  return m;
 }
 function displayRemoval(plan){
- inspecting=false;
+ managedStop(false);inspecting=false;
+ if(plan.externalRemovedPath){
+  const x=lookup.get(plan.externalRemovedPath);
+  if(x&&!x.gone){x.gone=true;review.delete(x.p);updated=true;for(let a=parent(x.p);lookup.has(a)&&a!=='/';a=parent(a)){const row=lookup.get(a);row.bytes=Math.max(0,row.bytes-x.bytes);row.logical=Math.max(0,row.logical-x.logical)}refreshIndex()}
+ }
  const m=cleanupModel(plan);removalPreview=m;
  if(m.orphan){dismiss();if(section!=='leftovers')jump('leftovers');else render(true);return}
  const x=items[m.id];
@@ -3722,8 +3830,9 @@ function cleanupFooter(){
 }
 function cleanupPage(){
  const m=cleanupOrphans();
- const heading=`<div class="row"><h1 class="grow">Leftovers</h1>${m?button('cleanup:scan','reload','Scan again','line'):''}</div>`;
+ const heading=`<div class="row"><h1 class="grow">Leftovers</h1>${button('cleanup:recover','shield','Little Snitch recovery','line')}${m?button('cleanup:scan','reload','Scan again','line'):''}</div>`;
  return `<section class="audit cleanPage">${heading}
+ ${m?.externalRemovedPath?'<div class="notice">Application removal checked. Review remaining app data below. System-managed and shared items stay protected.</div>':''}
  ${m?`<p class="copyline">${one(m.groups.length,'app')} · ${size(sum(m.groups))} identified${m.groups.some(g=>g.partial)?' · Partial sizes':''}</p>${cleanupWorkspace(m)}`:
  empty('layers','Check for files left behind','Compare your Library with installed apps. Connect external drives that contain apps before scanning.',button('cleanup:scan','scan','Scan for leftovers','primary'))}</section>`;
 }
@@ -3731,6 +3840,7 @@ function cleanupWorkspace(m){
  const issues=m.issues.length?`<details class="cleanIssues"><summary>${one(m.issues.length,'scan notice')}</summary>${m.issues.map(s=>`<p class="path">${esc(s)}</p>`).join('')}</details>`:'';
  if(!m.items.length)return issues+`<p class="copyline">${m.issues.length?'No related files were identified in the locations Cabinet could check.':'No related files found in the locations checked.'}</p>`;
  return `<div id="cleanSummary">${cleanupSummary(m)}</div>${issues}
+ ${!m.orphan||m.externalRemovedPath?`<div class="row cleanComplete"><span class="sub grow">Include settings and app data only after reviewing them.</span>${button('cleanup:all','','Select all eligible','line')}</div>`:''}
  <div class="row cleanControls">${m.orphan?'':`<label class="row grow">${icon('search',15)}<input id="cleanSearch" aria-label="Search related files" type="search" placeholder="Search related files" value="${esc(m.term)}"></label>`}
  ${m.orphan?'<span class="grow sub">Expand an app to inspect its files.</span>':''}
  ${button('cleanup:verified','','Select verified','link')}${button('cleanup:clear','','Clear selection','link')}</div>
@@ -3846,6 +3956,7 @@ function cleanupWarn(m){
 function cleanupAction(op,value){
  if(op==='guide'){message('How Leftovers works','<p>Cabinet compares related files with installed applications and checks ownership evidence. Expand an app or folder to inspect its files.</p><p>Attach external drives that hold apps before scanning. Offline volumes, unavailable locations and shared storage can make ownership uncertain.</p><p>Check each file in the preview. Items moved to Trash still occupy storage until Trash is emptied. Restore from Undo history while the files are available.</p>');return}
  if(op==='scan'){scanLeftovers();return}
+ if(op==='recover'){recoverUninstall();return}
  if(op==='report'){reviewRemaining();return}
  if(op==='history'){cleanupReport=null;dismiss();jump('undo');return}
  if(op==='more'){cleanupReport.shown+=50;showCleanupReport();return}
@@ -3858,6 +3969,15 @@ function cleanupAction(op,value){
   case 'group':flip(m.openGroups,id);break;
   case 'filter':m.filter=value;m.page=0;break;
   case 'clear':m.chosen.clear();break;
+  case 'all':{
+   const eligible=new Set();
+   for(const d of m.items)if(d.enabled&&!cleanupCover(d,eligible))eligible.add(d.i);
+   if(eligible.size>m.max){
+    m.chosen=new Set([...eligible].slice(0,m.max));cleanupRefresh();
+    $('removalNote').textContent='First '+m.max+' locations selected. Review the remaining locations in a later batch.';return
+   }
+   m.chosen=eligible;break;
+  }
   case 'batch':case 'verified':{
    const ids=op==='verified'?m.verified:m.groups.find(g=>g.ix===id)?.verified||[];
    const remove=op==='batch'&&ids.every(i=>cleanupCover(m.items[i],m.chosen));
@@ -3934,6 +4054,7 @@ function showCleanupReport(){
  show(`<section class="cleanReport"><div class="row"><h2 class="grow">${r.moved.length?r.versions?'Old versions results':'Cleanup results':'No items moved'}</h2>${closeIcon()}</div>
  <div class="cleanStats">${[['Moved to Trash',r.bytes],['Freed now',0],['After emptying Trash',r.estimated]].map(([label,bytes],i)=>`<div><span class="sub">${label}</span><strong class="num">${Number.isFinite(bytes)?(i===2&&bytes?'Up to ':'')+size(bytes):'Unknown'}</strong></div>`).join('')}</div>
  <p>Shared disk blocks and snapshots can reduce the actual space recovered. Emptying Trash prevents restoration.</p>
+ ${(r.componentReports||[]).map(c=>`<div class="notice">${icon(c.clear?'check':'info')}<span>${esc(tail(c.path))} · ${c.clear?'App absent; no matching registered components found':c.absent?'Uninstall incomplete or verification unavailable':'Application still present'}</span></div>`).join('')}
  ${(r.errors||[]).map(t=>`<p class="path">${esc(t)}</p>`).join('')}
  ${list('Moved',r.moved,true)}${list('Still present',r.remaining,false)}
  ${r.remainingPlan?.issues?.length?`<details class="cleanIssues"><summary>Scan notices</summary>${r.remainingPlan.issues.map(t=>`<p class="path">${esc(t)}</p>`).join('')}</details>`:''}
@@ -4438,6 +4559,8 @@ function run(keys){
  dismiss();post('scan',{keys,footprint});
 }
 function handle(action,shift=false){
+ if(action==='cleanup:recover'){demoManagedStart();return}
+ if(action.startsWith('managed:')){demoManagedAction(action.split(':')[1]);return}
  if(action.startsWith('uninstall:')){demoAppInspect(Number(action.split(':')[1]));return}
  if(action.startsWith('demoApp:')){demoAppAction(...action.split(':').slice(1));return}
  if(action==='removeApp'&&removalPreview?.token==='demoRemove'){demoAppReview();return}
@@ -4659,8 +4782,8 @@ document.addEventListener('change',e=>{
  if(t.type==='checkbox'&&t.closest('.loc')){if(t.checked)selected.add(t.value);else selected.delete(t.value)}
  if(t.id==='min'||t.id==='filter'){if(t.id==='min')min=Number(t.value);else filter=t.value;limit=80;render(true)}
 });
-panel.addEventListener('close',requestIcons);
-panel.addEventListener('cancel',e=>{if(spaceWork){e.preventDefault();spaceAction('stop');return}if(spaceRecovery&&panel.querySelector('[data-op="space:end"]')){e.preventDefault();spaceAction('end');return}if(placeBusy){e.preventDefault();return}if(scanning||verifying||inspecting||previewBusy){e.preventDefault();post('cancel')}else if(previewRequest){e.preventDefault();backInventory()}else if(removalPreview&&panel.querySelector('.removal')){discardRemoval()}else if(panel.querySelector('.plan')){post('discard')}else if(!genTime){afterScan='overview';render()}});
+panel.addEventListener('close',()=>{if(managedCheck)managedStop(false);requestIcons()});
+panel.addEventListener('cancel',e=>{if(managedCheck){e.preventDefault();demoManagedAction('close');return}if(spaceWork){e.preventDefault();spaceAction('stop');return}if(spaceRecovery&&panel.querySelector('[data-op="space:end"]')){e.preventDefault();spaceAction('end');return}if(placeBusy){e.preventDefault();return}if(scanning||verifying||inspecting||previewBusy){e.preventDefault();post('cancel')}else if(previewRequest){e.preventDefault();backInventory()}else if(removalPreview&&panel.querySelector('.removal')){discardRemoval()}else if(panel.querySelector('.plan')){post('discard')}else if(!genTime){afterScan='overview';render()}});
 document.addEventListener('keydown',e=>{
  if(section!=='cloud'&&e.code==='Space'&&!e.metaKey&&!e.altKey&&!e.ctrlKey&&!e.target.closest('input,select,textarea')){
   const target=panel.open?panel.querySelector('.meta'):(e.target.closest('[data-op^="detail:"]')||document.querySelector('.item:hover .name,.pair:hover [data-op^="detail:"],.entry:hover .part'));
