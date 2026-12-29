@@ -51,6 +51,7 @@ export default async function ArchiveEntryPage({ params }: Props) {
         </div>
       )}
       {download && <p className="archive-entry-meta">{download.requirements}{entry.version && " · v" + entry.version}</p>}
+      {download?.installation && <p className="archive-entry-meta">{download.installation}</p>}
       {entry.demo ? (
         <figure className="archive-detail-preview">
           <div className="archive-demo">

@@ -17,7 +17,7 @@ export type ArchiveEntry = {
   platform?: string;
   version?: string;
   preview?: Photo & { width: number; height: number; cardSrcSet?: string };
-  download?: { path: string; filename: string; format: "DMG" | "ZIP"; size: number; requirements: string };
+  download?: { path: string; filename: string; format: "DMG"; size: number; requirements: string; installation?: string };
   photos: Photo[];
 };
 
@@ -75,7 +75,7 @@ export function getArchiveEntries(): ArchiveEntry[] {
     },
     photos: [],
   };
-  const perchFile = "Perch-1.3.zip";
+  const perchFile = "Perch.dmg";
   const perchPackage = statSync(join(process.cwd(), "public", "downloads", perchFile));
   if (!perchPackage.isFile() || !perchPackage.size) throw new Error("Missing Perch download");
   const perch: ArchiveEntry = {
@@ -91,9 +91,10 @@ export function getArchiveEntries(): ArchiveEntry[] {
     download: {
       path: "/downloads/" + perchFile,
       filename: perchFile,
-      format: "ZIP",
+      format: "DMG",
       size: perchPackage.size,
-      requirements: "Apple silicon and Intel · macOS 13 or later · Preview build · Untested on macOS · Not notarized by Apple",
+      requirements: "Apple silicon and Intel · macOS 13 or later · Untested preview · Not notarized by Apple",
+      installation: "Open Perch.dmg and drag Perch into Applications. Open Perch from there and click the bird in the menu bar.",
     },
     demo: "/demos/perch.html",
     preview: {
