@@ -32,3 +32,20 @@
   .archive-demo { aspect-ratio: auto; height: 730px; height: clamp(560px, 82svh, 740px); min-height: 0; }
   .archive-demo > iframe { width: 100%; height: 100%; transform: none; }
 }
+
+.archive-demo.archive-places {
+  aspect-ratio: 1.55;
+  min-height: 504px;
+  height: auto;
+  background: #1d1e21;
+  border: 0;
+  border-radius: 13px;
+}
+.archive-places > iframe { width: 100%; height: 100%; transform: none; }
+@media (max-width: 660px) {
+  .archive-demo.archive-places {
+    aspect-ratio: auto;
+    height: clamp(465px, 72svh, 620px);
+    min-height: 0;
+  }
+}

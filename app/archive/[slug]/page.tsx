@@ -54,7 +54,7 @@ export default async function ArchiveEntryPage({ params }: Props) {
       {download?.installation && <p className="archive-entry-meta">{download.installation}</p>}
       {entry.demo ? (
         <figure className="archive-detail-preview">
-          <div className="archive-demo">
+          <div className={entry.slug === "memories" ? "archive-demo archive-places" : "archive-demo"}>
             <iframe
               title={entry.title + " interactive demo"}
               src={entry.demo}
@@ -64,7 +64,9 @@ export default async function ArchiveEntryPage({ params }: Props) {
             />
           </div>
           <figcaption id="archive-demo-note" className="archive-demo-note">
-            Interactive demo · App launches are simulated.
+            {entry.slug === "memories"
+              ? "Interactive demo · Drag the map or open a photo stack. This sample library resets when you reload."
+              : "Interactive demo · App launches are simulated."}
           </figcaption>
         </figure>
       ) : entry.preview && (
