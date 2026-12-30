@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Cabinet 0.23 · Interactive demo</title>
+<title>Cabinet 0.24.1 · Interactive demo</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--bg:#fff;--ink:#202127;--sub:#686b74;--soft:#777b85;--line:#e8e9ed;--strip:#edeef2;--hover:#f5f6f8;--blue:#3d5fc7;--tint:#ebf0ff;--danger:#b9342d;--btn:#23252c;--reverse:#fff;--veil:#16192545;--glassEdge:#10122122;--pad:clamp(30px,4.6vw,74px);--rowH:clamp(41px,7.6vh,62px);--height:clamp(55px,9.4vh,76px);--footer:clamp(44px,7.2vh,60px)}
@@ -981,6 +981,163 @@ dialog:has(.cleanDialog){overflow:hidden}
  .demoAppConfirm .dialogFoot .grow{display:none}
 }
 
+.drPage .tabletitle{flex-wrap:wrap}
+.drPage .tabletitle button{white-space:nowrap;font-size:12.5px}
+dialog:has(.formatGuide){width:584px;max-width:94vw}
+.formatGuide{font-size:13.5px;line-height:1.5}
+.formatGuide .drContext{margin:3px 0 17px;overflow-wrap:anywhere}
+.formatGuide .drUse{border-top:1px solid var(--line);padding:16px 0 11px;gap:9px;flex-wrap:wrap}
+.formatGuide .drUse label{font-weight:550}
+.formatGuide select{max-width:100%}
+.formatGuide #formatAdvice{background:var(--side);border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+.formatGuide h3{font-size:18px;letter-spacing:-.35px;line-height:1.25}
+.formatGuide p{font-size:13px;margin:12px 0;line-height:1.5}
+.formatGuide #formatAdvice p{margin:5px 0 10px;color:var(--ink)}
+.formatGuide .drScheme{font-size:12.5px;color:var(--sub)}
+.formatGuide .drCaution{display:flex;align-items:flex-start;gap:9px;border-radius:9px;padding:11px 13px;background:#e4971717;font-size:13px}
+.formatGuide .drCaution svg{flex:none;margin-top:2px;color:#a96406}
+.formatGuide summary{font-size:13px;color:var(--blue);cursor:pointer;font-weight:530}
+.formatGuide ol{font-size:13px;list-style:decimal;padding-inline-start:20px;margin-top:8px}
+.formatGuide li{margin-bottom:7px}
+.formatGuide .dialogFoot{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+.formatGuide .dialogFoot .sub{font-size:12px}
+@media(min-width:0px){.formatGuide .drCaution svg{color:#fbc173}}
+@media(max-width:520px){.formatGuide .drUse select{width:100%}dialog:has(.formatGuide){padding:16px}.formatGuide .dialogFoot .sub{min-width:115px}}
+
+.drPage{max-width:980px;margin:auto}
+.drPage .tabletitle{gap:12px;padding-bottom:20px}
+.drPage .tabletitle select{max-width:52%;text-overflow:ellipsis}
+.drPage button:disabled{opacity:.45;cursor:default}
+.drHead{gap:14px;padding-block:17px 18px;border-top:1px solid var(--line)}
+.drHead h2{letter-spacing:-.42px;margin-bottom:3px}
+.drHead button,.drActions button{font-size:12.7px}
+.drHead button.line,.drActions button.line{padding:8px 13px}
+.drHead button.line:hover{background:var(--tint);color:var(--blue)}
+.drBadge{width:44px;height:44px;display:grid;place-items:center;background:var(--side);border:1px solid var(--line);border-radius:12px;flex-shrink:0}
+.drBadge svg{stroke-width:1.52}
+.drCapacity{padding:5px 0 23px;color:var(--sub);font-size:13px;border-bottom:1px solid var(--line)}
+.drCapacity strong{color:var(--ink);font-weight:580}
+.drActions .line{color:var(--ink)}
+.drActions button.primary{padding:9px 14px}
+.drMeter,.drBar{height:10px;background:var(--strip);border-radius:4px;overflow:hidden}
+.drMeter{margin:10px 0 17px}
+.drMeter div{display:flex;background:var(--soft);height:100%;border-radius:4px;overflow:hidden}
+.drMeter div:empty{background:var(--blue)}
+.drMeter i,.drBar i{display:block;height:100%}
+.drMeter i+i{border-left:1px solid var(--bg)}
+.drResults{padding-top:23px}
+.drResults .switch button{font-size:12px;padding:5px 12px}
+.drSummary{padding-bottom:15px;border-bottom:1px solid var(--line)}
+.drSummary h2,.drNoVolume h2{font-size:16px;letter-spacing:-.3px;font-weight:570;margin-bottom:4px}
+.drItem{gap:14px;padding:10px 0;border-bottom:1px solid var(--line);min-height:53px}
+.drItem strong,.drItem .sub{display:block;font-weight:490}
+.drItem .sub{font-weight:400;margin-top:2px}
+.drItem .ellipsis{user-select:text;-webkit-user-select:text}
+.drGlyph{margin-left:3px;color:var(--sub)}
+.drBar{width:24%;height:5px}
+.drBar i{border-radius:4px}
+.drBytes{font-weight:530;text-align:right;width:84px}
+.drTabs{overflow-x:auto;margin-bottom:15px}
+.drSkip{color:var(--sub);padding:12px 0}
+.drNoVolume{margin:45px 0 0;text-align:center}
+.drNoVolume .copyline{max-width:405px;margin:7px auto}
+.drBusy{padding:22px 0;font-size:14px}
+.drBusy .track{height:4px}
+.drBusy .track i{background:var(--blue)}
+.drBusy p{font-size:13px;margin-top:10px}
+.drNotice{display:flex;gap:10px;align-items:flex-start;border-radius:10px;background:var(--side);padding:15px 16px;font-size:13px;margin:0 0 18px;overflow-wrap:anywhere}
+.drNotice>svg{margin-top:1px}
+.drNotice .icon{margin:-5px -6px 0 0}
+.drNotice strong{font-size:14px;font-weight:575}
+.drNotice p{color:var(--sub);margin-top:4px}
+.drSafe{background:#15ac7313}.drSafe>svg{color:#118253}
+.drWarn{background:#e4971717}.drWarn>svg{color:#a96406}
+@media(min-width:0px){.drSafe>svg{color:#49d791}.drWarn>svg{color:#fbc173}}
+@media(max-width:990px){
+ .drHead,.drItem{gap:9px}
+ .drResults .switch button{font-size:11.8px;padding:5px 8px}
+ .drHead button.link svg{display:none}
+ .drSummary .sub{font-size:11.6px}
+ .drBar{width:18%}
+ .drHead .sub{font-size:11.7px}
+}
+@media(prefers-reduced-motion:reduce){.drBusy .track i{animation:none;width:100%}}
+
+.drSample{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding-bottom:14px}
+.drSample .sub{flex:1 1 180px}
+.drSample .link{font-size:12.5px;padding:4px 0}
+.drSampleFolder{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-block:20px}
+.drSampleFolder button{justify-content:flex-start}
+.drSampleFoot{flex-wrap:wrap}
+@media(max-width:870px){
+ nav#nav [data-op="nav:overview"]{order:-2}
+ nav#nav [data-op="nav:drives"]{order:-1}
+}
+@media(max-width:640px){
+ .drPage .tabletitle{gap:8px;padding-bottom:10px}
+ .drPage .tabletitle select{max-width:100%;min-width:0}
+ .drSample{gap:3px 16px;padding-bottom:8px}
+ .drSample .sub{flex-basis:100%}
+ .drHead,.drActions,.drSummary{flex-wrap:wrap;gap:8px}
+ .drHead{padding:12px 0}
+ .drHead .grow{flex-basis:calc(100% - 60px)}
+ .drHead button.link{margin-left:auto}
+ .drActions .grow,.drSummary .grow{flex-basis:100%}
+ .drActions button{flex:1 1 auto;justify-content:center;white-space:nowrap}
+ .drActions button.line,.drActions button.primary{padding:9px 6px}
+ .drItem{gap:6px}
+ .drBar{display:none}
+ .drBytes{width:auto}
+ .drNoVolume{margin-top:22px}
+ .drCapacity{padding-bottom:12px}
+ .drResults{padding-top:14px}
+ .drPage .drNotice{padding:12px 10px}
+}
+@media(max-width:420px){
+ .drPage .tabletitle h1{flex-basis:100%}
+ .drPage .tabletitle select{width:100%}
+ .drActions button svg,.drGlyph{display:none}
+ .drCapacity>.row:first-child{font-size:11.5px}
+}
+
+
+.sampleVersionBack{display:none}
+.versionsPage .versionRow .path{overflow-wrap:anywhere}
+.sampleVersionReview .sampleVersionFiles{border-top:1px solid var(--line);margin-block:16px}
+.sampleVersionReview article{padding:10px 0;border-bottom:1px solid var(--line)}
+.sampleVersionReview .path{overflow-wrap:anywhere;margin-top:4px}
+.sampleVersionReview .dialogFoot,.sampleVersionResult{flex-wrap:wrap;gap:10px}
+.sampleVersionResult .grow{min-width:150px}
+@media(max-width:870px){
+ .sampleVersionBack{display:inline-flex;margin:12px 0 0 -6px}
+}
+@media(max-width:640px){
+ #bottom:has([data-op="versions:review"]){justify-content:flex-end}
+ #bottom:has([data-op="versions:review"]) .grow{flex-basis:100%}
+ #bottom [data-op="versions:review"]{padding:8px 12px;font-size:12px}
+ .sampleVersionReview .dialogFoot button{padding:9px 12px;font-size:12px}
+ .versionsPage .versionHeader{flex-wrap:wrap}
+ .versionsPage .versionHeader .grow{min-width:122px}
+ .versionsPage .versionRow{gap:8px;padding-left:0}
+ .versionsPage .versionRow .path,.versionsPage .versionHeader .path{overflow-wrap:anywhere}
+ .versionsPage .versionSize{font-size:12px}
+ .versionsPage .versionControls{flex-wrap:wrap}
+}
+.appList .ops .appCompare{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;margin:0;color:var(--blue);font-size:12px;padding:6px 10px}
+.appList .ops .appCompare:enabled:hover,.appList .ops .appCompare:focus-visible{background:var(--tint);color:var(--blue)}
+.appList .ops .appCompare svg{width:15px;height:15px}
+.versionHeader{flex-wrap:wrap}
+.versionHeader .grow{min-width:140px}
+.versionHeader .selectOlder{padding:6px 10px;font-size:12.5px;white-space:nowrap}
+.versionRow.appKeep{background:#15ac730b}
+.versionRow.appKeep .versionCheck svg,.versionRow.appKeep .versionLabel .sub{color:#148259}
+.appCopies .name .sub{font-variant-numeric:tabular-nums}
+.versionsPage .copyFocus{gap:10px;flex-wrap:wrap;margin:12px 0}
+.versionsPage .copyFocus button{font-size:13px}
+@media(min-width:0px){.versionRow.appKeep .versionCheck svg,.versionRow.appKeep .versionLabel .sub{color:#62cc9b}}
+@media(max-width:860px){.appList .ops .appCompare svg{display:none}.appList .ops .appCompare{font-size:11.7px;padding-inline:6px}}
+@media(max-width:600px){.versionHeader{gap:7px}.versionRow .path{overflow-wrap:anywhere}.versionRow .versionSize{font-size:12px}.versionRow{gap:6px}.versionHeader .num{font-size:12px}.versionHeader .grow{min-width:130px}}
+
 </style>
 <aside id="rail">
   <button data-op="nav:overview" class="brand" title="Cabinet" aria-label="Cabinet home"><svg viewBox="0 0 1024 1024" fill="none" width="31" height="31" aria-hidden="true"><path d="M524.49 302.37L524.5 186.24A326 326 0 1 1 214.64 645.62L322.32 602.11A210 210 0 1 0 524.49 302.37Z" fill="#2754F5"/><path d="M312.96 578.95L205.28 622.45A326 326 0 0 1 211.48 385.65L316.73 434.73A210 210 0 0 0 312.96 578.95Z" fill="#00ADB2"/><path d="M327.29 412.09L222.04 363A326 326 0 0 1 348.03 230.24L402.56 332.77A210 210 0 0 0 327.29 412.09Z" fill="#19C976"/><path d="M424.62 321.04L370.1 218.5A326 326 0 0 1 432.05 195.96L456.2 309.55A210 210 0 0 0 424.62 321.04Z" fill="#FFB317"/><path d="M480.64 304.36L456.49 190.76A326 326 0 0 1 499.5 186.24L499.51 302.37A210 210 0 0 0 480.64 304.36Z" fill="#FF5769"/><path d="M524.5 158.22L524.5 47.17A465 465 0 0 1 960.18 635.95L853.97 603.48A354 354 0 0 0 524.5 158.22Z" fill="#6879FF"/><path d="M846.67 627.39L952.87 659.86A465 465 0 0 1 620.87 964.08L597.78 855.45A354 354 0 0 0 846.67 627.39Z" fill="#7D9BFF"/><path d="M573.33 860.65L596.42 969.27A465 465 0 0 1 262.43 904.35L324.53 812.28A354 354 0 0 0 573.33 860.65Z" fill="#69B6FF"/><path d="M303.81 798.31L241.71 890.37A465 465 0 0 1 85.7 697.72L188.66 656.12A354 354 0 0 0 303.81 798.31Z" fill="#0FC8EC"/><path d="M179.3 632.94L76.33 674.54A465 465 0 0 1 48.41 475.84L158.85 487.45A354 354 0 0 0 179.3 632.94Z" fill="#00DCCA"/><path d="M161.47 462.59L51.02 450.98A465 465 0 0 1 85.44 326.88L186.09 373.81A354 354 0 0 0 161.47 462.59Z" fill="#2CDDA8"/><path d="M196.65 351.16L96 304.23A465 465 0 0 1 185.84 180.57L261.58 261.79A354 354 0 0 0 196.65 351.16Z" fill="#47E773"/><path d="M279.86 244.74L204.13 163.52A465 465 0 0 1 282.74 107.45L334.88 205.5A354 354 0 0 0 279.86 244.74Z" fill="#A0DC36"/><path d="M356.95 193.76L304.81 95.71A465 465 0 0 1 403.13 59.92L426.22 168.55A354 354 0 0 0 356.95 193.76Z" fill="#FFCD22"/><path d="M450.67 163.35L427.58 54.73A465 465 0 0 1 499.5 47.17L499.5 158.22A354 354 0 0 0 450.67 163.35Z" fill="#FF7B44"/></svg>Cabinet</button>
@@ -1059,6 +1216,7 @@ const date=n=>n&&Number.isFinite(new Date(n*1000).getTime())?dateFormat.format(n
 const button=(op,symbol,label='',style='icon',hint='')=>`<button type="button" data-op="${op}" class="${style}" ${hint?'title="'+esc(hint)+'" aria-label="'+esc(hint)+'"':''}>${symbol?icon(symbol):''}${esc(label)}</button>`;
 const panel=$('dialog'), q=$('search');
 const post=(op,more={})=>{
+ if(op.startsWith('drive'))return sampleDrivePost(op,more);
  if(op==='ready')setTimeout(openSample,1);
  else if(op==='syncWatch')demoSyncSet(more.enabled);
  else if(op==='icons')setTimeout(()=>receive('icons',{generation,request:more.request,icons:more.ids.map(i=>[i,''])}),2);
@@ -1108,6 +1266,7 @@ function openSample(){
    }
    add(key,'','root',total);
  }
+ sampleBackupRows(home,locations,rows,add);
  const groups=[];
  for(const folder of ['Transfers','Exports']){
   const x=rows.find(x=>x[0].includes('/Downloads/'+folder+'/'));
@@ -1210,8 +1369,8 @@ function classify(kind,p) {
  const category=extensionKinds.get(ext);if(category)return category;
  return kind==='package'?'Packages':'Other';
 }
-function makeRow([p,tag,kind,bytes,logical,modified,depth,version,used,allow,data=[],mark=""],id){
- const x={id,p,tag,kind,bytes,logical,modified,depth,version,used,allow,baseAllow:allow,mark,data,footprint:bytes+sum(data),name:kind==='app'?tail(p).replace(/\.app$/i,''):tail(p),cat:classify(kind,p)};
+function makeRow([p,tag,kind,bytes,logical,modified,depth,version,used,allow,data=[],mark="",bundleID=""],id){
+ const x={id,p,tag,kind,bytes,logical,modified,depth,version,used,allow,baseAllow:allow,mark,data,bundleID:typeof bundleID==='string'?bundleID:'',footprint:bytes+sum(data),name:kind==='app'?tail(p).replace(/\.app$/i,''):tail(p),cat:classify(kind,p)};
  setPolicy(x);return x;
 }
 let incoming=null;
@@ -1279,16 +1438,109 @@ function initRows(data){
  }));
  genTime=new Date(data.measured?data.measured*1000:Date.now()).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 }
+// Grouping is for display. Only the native comparison plan can authorize a move.
+let appGroupFocus=null;
+function appBackupFolder(x){
+ const base=home+'/Library/Application Support/';
+ if(!x.p.startsWith(base))return '';
+ const parts=x.p.substring(base.length).split('/');
+ return parts.length===4&&parts[1]==='App Backups'?parts[0]:'';
+}
+function appInApplications(x){
+ const dir=parent(x.p);
+ return dir==='/Applications'||dir===home+'/Applications';
+}
+function appGrouped(rows){
+ if(filter==='individual')return rows;
+ const byKey=new Map(),result=[];
+ for(const x of rows){
+  if(x.gone)continue;
+  // Before the first new full scan, group unlabelled backups only within
+  // their own vendor folder. A filename never establishes app identity.
+  const vendor=x.bundleID?'':appBackupFolder(x);
+  const key=x.bundleID?'id:'+foldPath(x.bundleID):vendor?'backups:'+vendor+'/'+x.name:'';
+  if(!key){result.push(x);continue}
+  const index=byKey.get(key);
+  if(index===undefined){byKey.set(key,result.length);result.push(x);continue}
+  const prev=result[index];
+  if(Array.isArray(prev))prev.push(x);else result[index]=[prev,x];
+ }
+ for(let i=0;i<result.length;i++){
+  const copies=result[i];if(!Array.isArray(copies))continue;
+  const rep=copies.find(appInApplications)||copies.find(x=>!appBackupFolder(x))||copies[0];
+  let bytes=0,used=0,backups=0,installs=0;
+  for(const x of copies){
+   bytes+=x.bytes;used=Math.max(used,x.used||0);
+   if(appBackupFolder(x))backups++;
+   if(appInApplications(x))installs++;
+  }
+  // Do not add the same shared app data once per copy.
+  result[i]={...rep,copies,bytes,used,backups,installs,footprint:bytes,allow:false};
+ }
+ return result;
+}
+function appMatches(x,term){
+ if(x.copies)return filter==='copies'?x.copies.some(c=>appMatchesText(c,term)):x.copies.some(c=>appMatches(c,term));
+ if(filter==='copies'||!appMatchesText(x,term))return false;
+ return (filter!=='old'||x.used&&x.used<Date.now()/1000-90*86400)&&(filter!=='unknown'||!x.used)&&
+    (filter!=='cached'||!!appCacheLabel(x))&&(filter!=='notcached'||!appCacheLabel(x));
+}
+function appMatchesText(x,term){
+ return !term||normalize(x.p).includes(term)||normalize(x.version||'').includes(term)||normalize(x.bundleID||'').includes(term);
+}
+function appGroupMarkup(x,i){
+ const count=x.copies.length.toLocaleString()+' copies';
+ const info=[count,x.installs===1&&x.version?'v'+x.version+' installed':'',x.backups?one(x.backups,'backup'):''].filter(Boolean).join(' · ');
+ const op='appCopies:'+x.id;
+ return `<div class="item cols appCopies"${activeRows.length>60?' role="listitem" aria-posinset="'+(i+1)+'" aria-setsize="'+activeRows.length+'"':''}>
+ <button class="name" data-op="${op}" title="${esc(info)}"><span class="symbol" data-icon="${x.id}">${symbol(x)}</span>
+ <span class="grow"><strong class="ellipsis">${esc(x.name)}</strong><span class="sub ellipsis">${esc(info)}</span></span></button>
+ <span class="time">${date(x.used)}</span><span class="size num" title="Combined size of the app bundles. Shared data excluded.">${size(x.bytes)}</span>
+ <div class="ops">${button(op,'layers','Review copies','line appUninstall appCompare','Review copies of '+x.name)}</div></div>`;
+}
+function openAppCopies(id){
+ if(section!=='apps'||panel.open||versionScanning||inspecting||previewRequest)return;
+ const x=activeRows.find(r=>r.id===Number(id)&&r.copies);
+ if(!x||!x.copies.every(c=>items[c.id]===c&&!c.gone))return;
+ appGroupFocus={name:x.name,paths:new Set(x.copies.map(c=>c.p.normalize('NFC')))};
+ versionScan();
+}
+function appComparedGroups(groups){
+ if(!appGroupFocus)return groups;
+ // Never focus an unrelated group after an index change. A new native scan
+ // can legitimately find additional copies that weren't in the index.
+ return groups.filter(g=>g.items.some(d=>appGroupFocus.paths.has(d.path.normalize('NFC'))));
+}
+function appSortCopies(g){
+ // Ranking is for reading only. No version text is used for move eligibility.
+ g.items.sort((a,b)=>Number(b.role==='keep')-Number(a.role==='keep')||
+  String(b.version||'').localeCompare(String(a.version||''),'en',{numeric:true})||
+  String(b.build||'').localeCompare(String(a.build||''),'en',{numeric:true}));
+}
+function appCopyActions(g){
+ if(!g.eligible||!g.items.some(d=>d.role==='keep'))return '';
+ return button('versions:pickGroup:'+g.items[0].id,'','Select older','line selectOlder','Select eligible older copies of '+g.name);
+}
+function appSelectOlder(m,key){
+ const g=m.groups.find(group=>group.items[0]?.id===Number(key));
+ if(!g||!g.items.some(d=>d.role==='keep'))return;
+ const choices=g.items.filter(d=>versionEnabled(d)&&m.byId.get(d.id)===d&&!m.selected.has(d.id)).reverse();
+ const left=versionLimit-m.selected.size;
+ for(const d of choices.slice(0,Math.max(0,left)))m.selected.add(d.id);
+ render();
+ if(choices.length>left)say('Review up to 12 at a time. The oldest eligible copies were selected first.');
+}
+
 function getRows(){
  const needle=normalize(q.value.trim());
- const list=(section==='apps'?appRows:items).filter(x=>{
+ const list=(section==='apps'?appGrouped(appRows):items).filter(x=>{
    if(x.gone)return false;
+   if(section==='apps')return appMatches(x,needle);
    const leaf=x.kind!=='dir'&&x.kind!=='root'&&x.kind!=='link';
    if(needle&&!normalize(x.p).includes(needle))return false;
    switch(section){
     case 'files':return leaf&&x.kind!=='app'&&(!filter||filter===x.cat);
     case 'overview':return needle?x.depth>0:leaf;
-    case 'apps':return x.kind==='app'&&(filter!=='old'||x.used&&x.used<Date.now()/1000-90*86400)&&(filter!=='unknown'||!x.used)&&(filter!=='cached'||!!appCacheLabel(x))&&(filter!=='notcached'||!appCacheLabel(x));
     case 'folders':return subfolder?parent(x.p)===subfolder:x.kind==='root';
     case 'downloads':return x.tag==='Downloads'&&x.depth>0&&(x.depth===1||leaf)&&(!filter||filter===x.cat);
     case 'large':return leaf&&x.kind!=='app'&&x.bytes>=min*1e6&&(!filter||filter===x.cat);
@@ -1308,6 +1560,7 @@ function appCacheLabel(x){
  return /\.ShipIt\/update[^/]*\//i.test(x.p)?'Cached update':'Cached app';
 }
 function row(x,index){
+ if(x.copies&&section==='apps')return appGroupMarkup(x,index);
  const {p,id,name,kind,version}=x;
  const saved=review.has(p), dir=x.cat==='Folders',isApp=section==='apps',countData=isApp&&includedData,data=countData?size(x.bytes)+' app'+(x.data.length?'  ·  '+size(sum(x.data))+' related data':''):(isApp&&version?'v'+version+'  ·  ':'')+(x.depth===0?short(p):short(parent(p)));
  const select=dir?'open':'detail';
@@ -1496,7 +1749,7 @@ function select(id,selected,options,label){
 }
 function filters(){
  let h='';
- if(section==='apps')h=button('versions:scan','layers','Old versions','line')+button('appData','',includedData?'About estimates':'Include app data…','link')+select('filter',filter,[['','All applications'],['old','Not opened in 90 days'],['unknown','Last opened unknown'],['cached','Cached apps & updates'],['notcached','Exclude cached apps']],'Applications filter');
+ if(section==='apps')h=button('versions:scan','layers','Old versions','line')+button('appData','',includedData?'About estimates':'Include app data…','link')+select('filter',filter,[['','All applications'],['copies','Multiple copies'],['individual','Individual copies'],['old','Not opened in 90 days'],['unknown','Last opened unknown'],['cached','Cached apps & updates'],['notcached','Exclude cached apps']],'Applications filter');
  if(section==='large')h+=select('min',min,[[1,'1 MB and up'],[100,'100 MB and up'],[500,'500 MB and up'],[1000,'1 GB and up'],[5000,'5 GB and up']],'Minimum size');
  if(['files','large','downloads'].includes(section)){
    const cats=[...new Set(items.filter(x=>!x.gone&&x.depth&&(section==='downloads'?x.tag==='Downloads':!['Folders','Links','Applications'].includes(x.cat))).map(x=>x.cat))];
@@ -2018,7 +2271,7 @@ function locations(){
  return `<div class="locgrid">${[...presets,...extra].filter(k=>locs[k]).map(key=>{
  const desc=locs[key].map(short).join('  ·  ');
  return `<label class="loc" title="${esc(desc)}"> <input type="checkbox" aria-label="${esc(title(key))}" value="${esc(key)}" ${selected.has(key)?'checked':''}><span class="ellipsis">${esc(title(key))}</span></label>`;
- }).join('')}${button('pick','plus','Add folder','link add')}</div>`;
+ }).join('')}${button('pick','plus','Add folder','link add')}${button('nav:drives','drive','External drives','link add')}</div>`;
 }
 function showSuggestions(){
  if(suggestionPending)return empty('inspect','Checking files…','');
@@ -2065,11 +2318,12 @@ function render(reset=false,restore=null){
  nav();
  const isLens=section==='overview'&&!q.value;
  $('body').className=isLens?'lensBody':'';
- $('footer').hidden=section==='space'?!!spaceBar():section==='versions'?!!versions?.groups.length:section==='leftovers'?!!cleanupOrphans()?.items.length:!!review.size&&section!=='cloud';
+ $('footer').hidden=section==='space'?!!spaceBar():section==='versions'?!!versions?.groups.length:section==='leftovers'?!!cleanupOrphans()?.items.length:!!review.size&&!['cloud','drives'].includes(section);
  let html=section==='cloud'?'':notes();
  if(section==='apps'&&demoRemoved.size)html+=demoAppUndoRow([...demoRemoved.values()].at(-1));
- if(section==='space')html=spacePage();
- else if(section==='versions')html=versionPage();
+ if(section==='drives')html=drivesPage();
+ else if(section==='space')html=spacePage();
+ else if(section==='versions')html=button('versions:back','back','Applications','link sampleVersionBack')+(demoRemoved.has(-1)?sampleVersionResult(demoRemoved.get(-1)):'')+versionPage();
  else if(section==='leftovers')html=cleanupPage();
  else if(section==='cloud')html=cloudPage();
  else if(section==='undo')html+=undoPage();
@@ -2087,7 +2341,7 @@ function render(reset=false,restore=null){
  }
  $('body').innerHTML=html;
  if(section==='space')spaceMeter();
- $('bottom').innerHTML=section==='space'?spaceBar():section==='versions'?versionBar():section==='leftovers'?cleanupOrphans()?.items.length?cleanupBar(removalPreview):'':section==='cloud'?'':reviewBar();
+ $('bottom').innerHTML=section==='space'?spaceBar():section==='versions'?versionBar():section==='leftovers'?cleanupOrphans()?.items.length?cleanupBar(removalPreview):'':['cloud','drives'].includes(section)?'':reviewBar();
  if(section==='leftovers')cleanupSyncChecks();
  scroller.scrollTop=scroll;
  if(isLens&&genTime){
@@ -2116,8 +2370,8 @@ function jump(dest,folder=''){
  if(spaceWork)return;
  if(!genTime&&dest==='review'&&journal.length)dest='undo';
  if(dest!=='leftovers'&&cleanupOrphans())forgetCleanup();
- if(dest!=='versions'&&section==='versions'){versions=null;versionBack=null;versionError=''}
- if(!genTime&&!['overview','history','undo','cloud','leftovers','versions','space'].includes(dest)){
+ if(dest!=='versions'&&section==='versions'){versions=null;versionBack=null;versionError='';appGroupFocus=null}
+ if(!genTime&&!['overview','history','undo','cloud','leftovers','versions','space','drives'].includes(dest)){
    if(dest==='review'){message('Your review list is empty','<p>Scan a location, then click the + beside a result to add it here.</p>');return}
    afterScan=dest;
    if(dest==='apps')selected.add('apps');
@@ -2127,6 +2381,7 @@ function jump(dest,folder=''){
  auditKey='';lastMarked=null;at=null;countToShow=60;
  if(dest!=='space')spaceSelected.clear();
  section=dest;subfolder=folder;filter='';sort=dest==='apps'&&includedData?'footprint':'bytes';order=-1;limit=80;q.value='';
+ if(dest==='drives'&&!drives.busy&&!drives.loading)driveUpdate();
  render(true);
 }
 
@@ -2359,7 +2614,7 @@ Object.assign(paths,{
  dots:'M5 12h.2M12 12h.2M19 12h.2'
 });
 const navigation=[
- ['Lens',[['overview','Storage','ring'],['files','Files','rows'],['apps','Applications','apps'],['cloud','iCloud Drive','cloud'],['history','History','trend']]],
+ ['Lens',[['overview','Storage','ring'],['files','Files','rows'],['apps','Applications','apps'],['cloud','iCloud Drive','cloud'],['history','History','trend'],['drives','Drives','drive']]],
  ['Organize',[['audit','Suggestions','inspect'],['projects','Projects','folder'],['duplicates','Duplicates','copy'],['leftovers','Leftovers','layers']]],
  ['Review',[['review','Selection','review'],['undo','Undo history','history']]]
 ];
@@ -2403,7 +2658,7 @@ function nav(){
  $('nav').innerHTML=navigation.map(([heading,list],i)=>`<section aria-label="${heading}"><h3>${heading}</h3>
  ${list.map(([k,label,sym],j)=>{
   const active=k===route,c=k==='review'?review.size:k==='audit'?issuesList.length:k==='duplicates'?matches?.length:0;
-  const shortcut=k==='leftovers'?null:k==='cloud'?0:k==='history'?4:(i===0?0:i===1?4:7)+j+1;
+  const shortcut=['leftovers','drives'].includes(k)?null:k==='cloud'?0:k==='history'?4:(i===0?0:i===1?4:7)+j+1;
   if(active)trace=`<span>${heading}</span>${icon('next',13)}<strong>${label}</strong>`;
   return `<button data-op="nav:${k}" aria-label="${label}" ${shortcut==null?'title="'+label+'"':'aria-keyshortcuts="Meta+'+shortcut+'" title="'+label+'  ⌘'+shortcut+'"'} ${active?'aria-current="page"':''}>${icon(sym,17)}<span class="grow">${label}</span>${c?`<span class="badge num">${c}</span>`:''}</button>`
  }).join('')}</section>`).join('');
@@ -2421,8 +2676,8 @@ function nav(){
  if(section==='versions')trace=button('versions:back','back','Applications','crumb')+icon('next',13)+'<strong>Old versions</strong>';
  $('fileNav').innerHTML=trace;
  $('sidebarTool').innerHTML=button('toggleRail','sidebar','','icon',compact?'Expand sidebar':'Collapse sidebar');
- $('searchBox').hidden=section==='space'?true:section==='versions'?!versions?.groups.length:section==='leftovers'?!cleanupOrphans()?.items.length:section==='cloud'?!cloudResults()&&!deskResults():!genTime||['undo','history'].includes(section);
- $('tools').innerHTML=section==='space'?button('space:help','info','','icon','About storage checks'):section==='versions'?'':section==='leftovers'?button('cleanup:guide','info','','icon','How Leftovers works'):section==='cloud'?cloudTools():(genTime?button('locations','scan','','icon','Scan locations')+button('rescan','reload','','icon','Rescan (⌘R)'):'')+(!genTime?button('info','info','','icon','How Cabinet works'):'');
+ $('searchBox').hidden=['space','drives'].includes(section)?true:section==='versions'?!versions?.groups.length:section==='leftovers'?!cleanupOrphans()?.items.length:section==='cloud'?!cloudResults()&&!deskResults():!genTime||['undo','history'].includes(section);
+ $('tools').innerHTML=section==='drives'?button('drive:reload','reload','','icon','Refresh sample drives (⌘R)')+button('drive:help','info','','icon','About external drives'):section==='space'?button('space:help','info','','icon','About storage checks'):section==='versions'?'':section==='leftovers'?button('cleanup:guide','info','','icon','How Leftovers works'):section==='cloud'?cloudTools():(genTime?button('locations','scan','','icon','Scan locations')+button('rescan','reload','','icon','Rescan (⌘R)'):'')+(!genTime?button('info','info','','icon','How Cabinet works'):'');
  if(section==='overview')$('tools').innerHTML=button('space:open','drive','Free up space','line')+$('tools').innerHTML;
  refreshCapacity();
  $('sideActions').innerHTML=button('prefs','settings','Settings','sideButton','Settings (⌘,)')+button('guards','shield','','icon','Protected folders');
@@ -2434,6 +2689,7 @@ function refreshCapacity(){
  <div class="num">${size(disk.free)} free of ${size(disk.total)}</div>`:'';
 }
 function refreshFooter(){
+ if(section==='drives'){$('footer').innerHTML='<span>'+icon('shield',14)+' Read-only scans</span><span class="grow"></span><span>Demo · Sample drives only</span>';return}
  if(section==='space'){$('footer').innerHTML='<span>'+icon('shield',14)+' Originals stay in place during checks</span><span class="grow"></span>'+button('nav:undo','history','Undo history','link');return}
  if(section==='versions'){$('footer').innerHTML='<span>'+icon('shield',14)+' App data stays in place</span><span class="grow"></span>'+button('nav:undo','history','Undo history','link');return}
  if(section==='leftovers'){$('footer').innerHTML=cleanupFooter();return}
@@ -2454,7 +2710,7 @@ function toggleRail(){
 function markFile(x,range){
  const group=section==='overview'&&!q.value?branch.slice(0,countToShow):section==='duplicates'?null:section==='apps'?activeRows:activeRows.slice(0,limit);
  const start=group?group.indexOf(lastMarked):-1,end=group?group.indexOf(x):-1;
- const batch=range&&start!==-1&&end!==-1?group.slice(Math.min(start,end),Math.max(start,end)+1).filter(f=>f.depth&&!f.gone):[x];
+ const batch=range&&start!==-1&&end!==-1?group.slice(Math.min(start,end),Math.max(start,end)+1).filter(f=>f.depth&&!f.gone&&!f.copies):[x];
  const remove=review.has(x.p);
  if(!remove&&review.size+batch.filter(y=>!review.has(y.p)).length>200){say('Review up to 200 items at once.');return}
  for(const y of batch){if(remove)review.delete(y.p);else review.add(y.p)}
@@ -2497,7 +2753,7 @@ function manageKeyboard(e){
  if(e.metaKey&&!e.altKey&&!e.ctrlKey){
   if(e.key==='0'){e.preventDefault();jump('cloud');return}
   if(/^[1-9]$/.test(e.key)){
-   const key=navigation.flatMap(a=>a[1]).filter(n=>!['cloud','leftovers'].includes(n[0]))[Number(e.key)-1][0];
+   const key=navigation.flatMap(a=>a[1]).filter(n=>!['cloud','leftovers','drives'].includes(n[0]))[Number(e.key)-1][0];
    e.preventDefault();jump(key);return;
   }
   if(e.key.toLowerCase()==='b'){e.preventDefault();toggleRail();return}
@@ -2523,6 +2779,7 @@ function manageKeyboard(e){
    appFocusTarget(rows[dest],onUninstall).focus({preventScroll:true});rows[dest].scrollIntoView({block:'nearest'});
  }else if(!onUninstall&&section!=='cloud'&&i>=0&&(e.key==='+'||e.key==='='||e.key==='-')){
    e.preventDefault();
+   if(rows[i].dataset.op.startsWith('appCopies:'))return;
    const id=rows[i].dataset.op.split(':')[1],x=items[id];
    if(!x?.depth||review.has(x.p)===(e.key!=='-'))return;
    const absolute=appWindow?appWindow.start+i:-1;
@@ -3092,6 +3349,12 @@ function demoAppUpdate(){
  for(const x of roots.filter(r=>r.tag==='apps'||r.tag==='Caches')){
   x.bytes=x.logical=sum(items.filter(y=>!y.gone&&y.tag===x.tag&&y.depth===1));
  }
+ // Recompute each support directory from its direct children. A removed
+ // bundle changes the measured hierarchy but never the sample disk's free space.
+ const support=items.filter(x=>x.tag==='Support');
+ for(const x of support.filter(isFolder).sort((a,b)=>b.depth-a.depth)){
+  x.bytes=x.logical=x.footprint=sum(support.filter(child=>!child.gone&&parent(child.p)===x.p));
+ }
  spaceRows.items=demoCaches.filter(c=>!paths.has(c.path));
  spaceSelected.clear();
  spaceUsage.items=items.filter(x=>!x.gone&&x.depth===1&&!['Documents','Desktop'].includes(x.tag))
@@ -3114,6 +3377,7 @@ function demoAppAction(cmd,key){
  discardRemoval();demoAppUpdate();
 }
 function demoAppUndoRow(record){
+ if(record.id===-1)return sampleVersionResult(record);
  return `<div class="row demoAppUndo" role="status"><span class="grow">${esc(record.name)} uninstalled in the demo.<span class="sub">${one(record.paths.length,'sample item')} in simulated Trash</span></span>${button('demoApp:undo:'+record.id,'undo','Undo','line')}</div>`;
 }
 function demoAppHistory(){
@@ -4230,19 +4494,121 @@ const versionLimit=12,versionPageSize=32;
 function versionEnabled(d){
  return d?.role==='older'&&d.eligible===true&&!d.partial&&Number.isSafeInteger(d.id)&&d.id>=0;
 }
+
+// Fictional installer receipts, unchanged across simulation resets. One row
+// represents each app bundle, even when it appears in several parts of the UI.
+const sampleAppVersions=[
+ {name:'Orchard',vendor:'Orchard Works',bundle:'com.studio.orchard',backups:[
+  ['20261119-074052.b62YkA','2.11',4.4],
+  ['20261102-103355.hK8p52','2.10',4.1],
+  ['20261020-094717.vP8q41','2.9',3.9],
+  ['20260906-130144.bY5u92','2.8',3.6]
+ ]},
+ {name:'Crescent',vendor:'Crescent Studio',bundle:'com.studio.crescent',backups:[
+  ['20261011-104832.mL7n63','1.10',2.2]
+ ]}
+];
+function sampleBackupRows(user,locations,rows,add){
+ const base=user+'/Library/Application Support';
+ locations.Support=[base];
+ const sizes=new Map();
+ for(const group of sampleAppVersions){
+  const {name,vendor,bundle,backups}=group;
+  group.installed='/Applications/'+name+'.app';
+  const installed=rows.find(x=>x[0]===group.installed);
+  installed.push([],'',bundle);
+  group.copies=[];
+  for(const [stamp,version,gb] of backups){
+   const folder=vendor+'/App Backups/'+stamp;
+   add('Support',folder+'/'+name+'.app','app',gb,version);
+   const row=rows.at(-1);
+   // An old backup is reviewed through the version comparison only.
+   row[9]=false;row.push([],'',bundle);
+   group.copies.push({path:row[0],version});
+   for(const p of ['',vendor,vendor+'/App Backups',folder])sizes.set(p,(sizes.get(p)||0)+gb);
+  }
+ }
+ for(const [p,gb] of sizes)add('Support',p,p?'dir':'root',gb);
+}
+function sampleVersionGroups(){
+ const groups=[];
+ for(const group of sampleAppVersions){
+  const {name,bundle}=group,keep=lookup.get(group.installed);
+  if(!keep||keep.gone||keep.kind!=='app')continue;
+  const rows=[{id:keep.id,path:keep.p,bytes:keep.bytes,role:'keep',version:keep.version,reason:'Current installation. Kept in Applications.'}];
+  for(const copy of group.copies){
+   const x=lookup.get(copy.path);
+   if(!x||x.gone||x.protected||x.kind!=='app'||x.version!==copy.version)continue;
+   rows.push({id:x.id,path:x.p,bytes:x.bytes,version:x.version,backup:true,role:'older',eligible:true,
+    estimated:x.bytes,reason:'Sample updater backup. Same app and developer, earlier version.'});
+  }
+  if(rows.length>1)groups.push({name,bundle,items:rows});
+ }
+ return groups;
+}
 function versionScan(){
- if(section!=='apps')return;
- versionBack={query:q.value,filter,order,sort,scroll:scroller.scrollTop};
- versionScanning=true;jump('versions');
- const examples=[['Orchard','3.0','2.3',4.95,4.4],['Crescent','1.12','1.10',2.55,2.2]];
- versionReceive('versionsReady',{token:'demo',groups:examples.map(([name,a,b,x,y],i)=>({name,bundle:'com.studio.'+name.toLowerCase(),items:[{id:i*2,path:'/Applications/'+name+'.app',bytes:Math.round(x*1e9),role:'keep',version:a,reason:'Current installation.'},{id:i*2+1,path:home+'/Applications/'+name+'.app',bytes:Math.round(y*1e9),role:'older',version:b,reason:'Same bundle ID and developer. Earlier build.',estimated:Math.round(y*1e9),eligible:true}]}))});return;
- if(versionScanning||previewRequest||inspecting||!['apps','versions'].includes(section))return;
+ if(versionScanning||panel.open||!['apps','versions'].includes(section))return;
  if(section==='apps')versionBack={query:q.value,filter,order,sort,scroll:scroller.scrollTop};
- versionError='';versions=null;
- versionScanning=inspecting=true;
+ versionError='';versionScanning=true;
  jump('versions');
- show(`<h2 id="progressName">Comparing app versions…</h2><div class="track"><i></i></div><div class="row"><span class="sub grow">Checking app identities, builds and installation paths</span>${button('cancel','','Stop','line')}</div>`);
- post('scanVersions');
+ versionReceive('versionsReady',{token:'demo',groups:sampleVersionGroups()});
+}
+function sampleVersionSelection(){
+ const m=versions;
+ if(section!=='versions'||m?.token!=='demo'||!m.selected.size||m.selected.size>versionLimit)return;
+ // Revalidate against the live sample catalog, not names, folder substrings
+ // or incoming action IDs. The current installation is never eligible.
+ const live=sampleVersionGroups(),rows=[],keepers=new Set();
+ for(const id of m.selected){
+  const d=m.byId.get(id),g=live.find(group=>group.items.some(x=>x.id===id));
+  const row=g?.items.find(x=>x.id===id);
+  if(!versionEnabled(d)||!versionEnabled(row)||!row.backup||d.path!==row.path||d.version!==row.version)return;
+  rows.push({...row,name:g.name});keepers.add(g.items[0].path);
+ }
+ return {rows,keepers:[...keepers]};
+}
+let sampleVersionPending=null;
+function sampleVersionReview(){
+ if(panel.open)return;
+ const preview=sampleVersionSelection();
+ if(!preview)return;
+ sampleVersionPending=preview;
+ const files=preview.rows.map(d=>'<article><div class="row"><strong class="grow">'+esc(d.name+' '+d.version)+
+  '</strong><span class="num">'+size(d.bytes)+'</span></div><div class="sub path">'+esc(short(d.path))+'</div></article>').join('');
+ show('<section class="sampleVersionReview"><h2>Move older copies to Trash?</h2>'+
+  '<p>Demo only. Review the selected app bundles below. No real files will move.</p>'+
+  '<div class="sampleVersionFiles">'+files+'</div><strong>Keep installed</strong>'+
+  preview.keepers.map(p=>'<div class="path">'+esc(p)+'</div>').join('')+
+  '<p>Settings, projects and unselected copies stay in place. Only the selected bundles move to simulated Trash.</p>'+
+  '<p class="sub num">'+one(preview.rows.length,'app bundle')+' · '+size(sum(preview.rows))+'</p>'+
+  '<div class="dialogFoot">'+button('close','','Cancel','line')+
+  button('sampleVersion:confirm','trash','Simulate Move to Trash','primary')+'</div></section>');
+}
+function sampleVersionConfirm(){
+ const before=sampleVersionPending;
+ sampleVersionPending=null;
+ if(!before||!panel.open||!panel.querySelector('.sampleVersionReview'))return;
+ const after=sampleVersionSelection();
+ if(!after||JSON.stringify(after)!==JSON.stringify(before)){
+  message('Selection changed','<p>Nothing moved. Review the selected sample copies again.</p>');return;
+ }
+ const paths=[...(demoRemoved.get(-1)?.paths||[]),...after.rows.map(d=>d.path)];
+ demoRemoved.delete(-1);
+ demoRemoved.set(-1,{id:-1,name:'Older app copies',paths});
+ dismiss();versionAction('back');demoAppUpdate();
+}
+function sampleVersionResult(record){
+ const count=record.paths.length,bytes=sum(record.paths.map(p=>lookup.get(p)));
+ return '<div class="row demoAppUndo sampleVersionResult" role="status"><span class="grow">'+
+  count+(count===1?' older copy':' older copies')+' in simulated Trash · '+size(bytes)+
+  '<span class="sub">No real files changed. Current versions were kept.</span></span>'+
+  button('sampleVersion:reset','undo','Restore sample copies','line')+'</div>';
+}
+function sampleVersionReset(){
+ if(panel.open||!demoRemoved.has(-1)||!['apps','undo','versions'].includes(section))return;
+ demoRemoved.delete(-1);
+ if(section==='versions')versionAction('back');
+ demoAppUpdate();say('Sample app copies restored.');
 }
 function versionReceive(kind,data){
  if(kind==='versionsIssue'&&previewRequest?.versions){inventoryBlocked(data);return}
@@ -4252,9 +4618,9 @@ function versionReceive(kind,data){
   versionError=kind==='versionsIssue'?data:'This comparison expired. Scan again to review copies.';
   render(true);return;
  }
- const m={token:data.token,issues:data.issues||[],groups:data.groups||[],byId:new Map(),selected:new Set(),eligible:0,estimated:0,page:0,filter:''};
+ const m={token:data.token,issues:data.issues||[],groups:appComparedGroups(data.groups||[]),byId:new Map(),selected:new Set(),eligible:0,estimated:0,page:0,filter:''};
  for(const g of m.groups){
-  g.eligible=0;g.estimated=0;
+  appSortCopies(g);g.eligible=0;g.estimated=0;
   for(const d of g.items){
    m.byId.set(d.id,d);
    if(versionEnabled(d)){
@@ -4275,7 +4641,11 @@ function versionPick(el){
  else $('bottom').innerHTML=versionBar();
 }
 function versionAction(op,value){
- if(op==='scan'){versionScan();return}
+ if(op==='pickGroup'){
+  if(section==='versions'&&!versionScanning&&!previewRequest&&versions&&!panel.open)appSelectOlder(versions,value);
+  return;
+ }
+ if(op==='scan'){if(section==='apps')appGroupFocus=null;versionScan();return}
  if(section!=='versions'||versionScanning||previewRequest)return;
  if(op==='back'){
   const state=versionBack;
@@ -4318,9 +4688,9 @@ function versionRow(d){
  const enabled=versionEnabled(d);
  const version=d.version?'Version '+d.version:'Version unknown';
  const build=d.build&&d.build!==d.version?' · Build '+d.build:'';
- return `<div class="row versionRow" role="listitem">
+ return `<div class="row versionRow ${d.role==='keep'?'appKeep':''}" role="listitem">
  <span class="versionCheck">${enabled?`<input class="versionPick" value="${d.id}" type="checkbox" aria-label="Select ${esc(version+' at '+d.path)}" ${versions.selected.has(d.id)?'checked':''}>`:icon(d.role==='keep'?'check':'lock',15)}</span>
- <div class="grow"><div class="row versionLabel"><strong class="path">${esc(version+build)}</strong><span class="sub">${esc(versionRoles[d.role]||'Protected')}</span></div>
+ <div class="grow"><div class="row versionLabel"><strong class="path">${esc(version+build)}</strong><span class="sub">${esc((d.backup?'Backup · ':'')+(versionRoles[d.role]||'Protected')+(d.localBuild?' · Local build':''))}</span></div>
  <div class="path sub">${esc(d.path)}</div>
  ${d.reason?`<div class="path sub">${esc(d.reason)}</div>`:''}</div>
  <div class="num versionSize">${d.partial?'Partial · ':''}${Number.isFinite(d.bytes)?size(d.bytes):'Unknown'}
@@ -4330,14 +4700,14 @@ function versionRow(d){
 function versionGroup(g){
  return `<section class="versionGroup"><div class="row versionHeader">
  ${icon('apps',18)}<div class="grow"><h2 class="path">${esc(g.name)}</h2><span class="sub path">${esc(g.bundle)}</span></div>
- <span class="num">${g.eligible?'Up to '+size(g.estimated):'Review only'}</span></div>
+ <span class="num">${g.eligible?'Up to '+size(g.estimated):'Review only'}</span>${appCopyActions(g)}</div>
  <div role="list" aria-label="${esc(g.name)} copies">${g.items.map(versionRow).join('')}</div></section>`;
 }
 function versionPage(){
- const m=versions,heading=`<div class="row"><h1 class="grow">Old versions</h1>${button('versions:scan','reload','Scan again','line')}</div>`;
+ const m=versions,heading=`<div class="row"><h1 class="grow ellipsis">${appGroupFocus?esc(appGroupFocus.name)+' · Copies':'Old versions'}</h1>${button('versions:scan','reload','Scan again','line')}</div>`;
  if(!m)return `<section class="audit versionsPage">${heading}<p class="copyline">${esc(versionScanning?'Checking your applications…':versionError||'Run a fresh comparison before selecting more copies.')}</p></section>`;
  const notices=m.issues.length?`<details class="cleanIssues"><summary>${one(m.issues.length,'scan notice')}</summary>${m.issues.map(s=>`<p class="path">${esc(s)}</p>`).join('')}</details>`:'';
- if(!m.groups.length)return `<section class="audit versionsPage">${heading}${notices}${empty('check','No matching copies found','Cabinet found no groups of app copies in the locations it could check.')}</section>`;
+ if(!m.groups.length)return `<section class="audit versionsPage">${heading}${notices}${empty('check','No matching copies found','No matching group could be verified in the checked locations. No files were selected. Rescan Applications if your copies have changed.')}</section>`;
  const needle=normalize(q.value.trim());
  // Search and filters retain comparison context, including the keeper.
  const groups=m.groups.filter(g=>{
@@ -4352,7 +4722,7 @@ function versionPage(){
  const pager=pages>1?`<div class="row versionPager"><span class="sub num">Page ${m.page+1} of ${pages}</span><button data-op="versions:prev" class="icon" aria-label="Previous page" ${m.page?'':'disabled'}>${icon('back')}</button><button data-op="versions:next" class="icon" aria-label="Next page" ${m.page<pages-1?'':'disabled'}>${icon('next')}</button></div>`:'';
  return `<section class="audit versionsPage">${heading}
  <div class="cleanStats">${[['Apps with multiple copies',m.groups.length.toLocaleString()],['Eligible older copies',m.eligible.toLocaleString()],['After emptying Trash','Up to '+size(m.estimated)]].map(([label,v])=>`<div><span class="sub">${label}</span><strong class="num">${v}</strong></div>`).join('')}</div>
- <p class="sub">Only selected older app bundles move to Trash. Settings, projects, shared files and cached updates stay in place. Shared disk blocks can reduce the space recovered.</p>
+ <p class="sub">Only selected older app bundles move to Trash. Settings, projects, shared files and cached updates stay in place. Quit the app before comparing. Shared disk blocks can reduce the space recovered.</p>
  ${notices}
  <div class="row versionControls">${select('versionFilter',m.filter,[['','All groups'],['older','Eligible older copies'],['cached','Cached updates'],['selected','Selected groups']],'Filter app versions')}
  <span class="sub grow num">${groups.length} of ${one(m.groups.length,'app')}</span>${pager}</div>
@@ -4554,6 +4924,364 @@ function spaceReceive(kind,d){
 }
 
 
+// Offline reference only. This guide has no bridge to disk operations.
+const drFormatUses=[
+ ['mac','Mac only','APFS','A good default for modern Macs, especially SSDs. It also works on hard drives. Leave case sensitivity off unless a particular workflow requires it.','GUID Partition Map (GPT)'],
+ ['private','Private files on a Mac','APFS (Encrypted)','Protects data if the drive is lost. Keep the password somewhere separate and safe. Losing it can mean losing access to your files.','GUID Partition Map (GPT)'],
+ ['share','Mac and Windows','exFAT','Read and write files on both systems, including videos over 4 GB. exFAT lacks journaling, so finish transfers and eject before unplugging.','GUID Partition Map (GPT) for modern computers'],
+ ['backup','Time Machine','APFS or APFS (Encrypted)','Use a dedicated backup volume. Encryption protects the backup. Keep a working older Time Machine disk as it is unless you have another verified backup.','GUID Partition Map (GPT)'],
+ ['windows','Windows only','NTFS','Use Windows to format it. Macs can usually read NTFS but cannot write to it by default. Choose exFAT if you also need to edit files on a Mac.','GPT for modern Windows systems'],
+ ['legacy','Older Mac or other device','Check the device manual','A Mac running macOS Sierra or earlier may need Mac OS Extended (Journaled). Some cameras and consoles require FAT32 or their own formatter. FAT32 files must be smaller than 4 GiB.','Follow the device requirements. Use MBR only if required and supported by the drive size.']
+];
+function drFormatAdvice(key){
+ const [,,format,why,scheme]=drFormatUses.find(row=>row[0]===key)||drFormatUses[0];
+ return `<h3>${esc(format)}</h3><p>${esc(why)}</p><div class="drScheme"><strong>Scheme</strong> · ${esc(scheme)}</div>`;
+}
+function driveFormats(demo=false){
+ const d=driveCurrent(),v=d?.volumes?.find(x=>x.id===drives.volume);
+ const fs=v?.fs||'',pretty=({exfat:'exFAT',apfs:'APFS',hfs:'HFS family',msdos:'FAT family',ntfs:'NTFS'})[fs.toLowerCase()]||fs.toUpperCase();
+ const context=[demo?'Sample volume':'Selected volume',v?.name,pretty,d?.size?size(d.size)+' drive':''].filter(Boolean).map(x=>'<bdi>'+esc(x)+'</bdi>').join(' · ');
+ show(`<section class="formatGuide"><div class="row"><h2 class="grow">Drive formats</h2>${closeIcon()}</div>
+ <div class="sub drContext">${v?context:demo?'Sample guide · No device access':'Compare formats for an external drive'}</div>
+ <div class="row drUse"><label for="formatUse" class="grow">How will you use it?</label>
+ <select id="formatUse">${drFormatUses.map(([code,text])=>`<option value="${code}">${esc(text)}</option>`).join('')}</select></div>
+ <div id="formatAdvice" aria-live="polite" aria-atomic="true">${drFormatAdvice('mac')}</div>
+ <p>The format controls how files are stored. The scheme organizes the disk. For drives over 2 TB, such as a 4 TB drive, use GPT to access the full capacity on modern computers.</p>
+ <div class="drCaution">${icon('info',17)}<div><strong>Reformatting erases data.</strong> Erasing a whole device deletes every volume on it. Back up to a different physical drive and verify the copies first.</div></div>
+ <p>Keep a format that already works. If a drive hangs, disconnects or won’t eject, don’t reformat it as a fix. Protect your files first.</p>
+ <details><summary>Reformatting in macOS Disk Utility</summary>
+ <ol><li>After verifying your backup, open Disk Utility and choose <strong>View → Show All Devices</strong>.</li>
+ <li>Match the external drive by model and capacity. Select a volume to erase just that volume. Select the top-level device only if you intend to erase the entire disk and set its scheme. If unsure, stop.</li>
+ <li>Choose <strong>Erase</strong> in Disk Utility. Check the name, format and, for a whole disk, scheme. For NTFS, use Windows instead.</li>
+ <li>Check the target once more before confirming. Keep the drive connected until Disk Utility finishes. Restore your files, verify them and eject before disconnecting.</li></ol></details>
+ <div class="dialogFoot"><span class="sub grow">${demo?'Demo only · No access to your drives.':'Cabinet cannot erase or reformat drives.'}</span>${button('close','','Done','primary')}</div></section>`);
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='formatUse')$('formatAdvice').innerHTML=drFormatAdvice(e.target.value);
+});
+
+// External results live in this view only. References to Mac index rows,
+// cleanup controls and move or removal operations are intentionally absent.
+paths.eject='M3 14 12 4l9 10H3ZM3 18h18v2H3Z';
+paths.activity='M2 12h5l3-8 4 16 3-8h5';
+const drives={devices:[],id:'',volume:'',report:null,tab:'top',notice:null,job:null,
+ busy:false,loading:false,failed:false,slow:false,expired:false,pending:false};
+function driveCurrent(){return drives.devices.find(d=>d.id===drives.id)}
+function driveUpdate(){
+ if(drives.busy||drives.loading){drives.pending=true;return}
+ drives.loading=true;drives.pending=false;
+ if(section==='drives')render();
+ post('driveList');
+}
+function driveNotice(){
+ const a=drives.notice;
+ if(!a)return '';
+ const name=(a.name||'Drive')+(a.bsd?' ('+a.bsd+')':'');
+ const holders=a.holders||[],spot=holders.some(h=>/^(mds|mdworker|mdimport|corespotlight)/i.test(h));
+ const status={
+  occupied:['Another task is in progress','Wait for Cabinet to finish, then try again.'],
+  wrongFolder:['Choose a folder on '+name,'The selected folder is outside this volume.'],
+  unreadable:['Couldn’t read this location','Check the connection and macOS access to removable volumes. If this drive keeps dropping out, stop scanning it.'],
+  changed:['The connection changed','The operation stopped. Keep the drive connected. Select it again after checking the list.'],
+  stopped:['Scan stopped','No partial results were saved.'],
+  blocked:['Simulated eject blocked · '+name,'Preview has a sample document open. Retry eject to simulate closing it and waiting for indexing to finish.'],
+  uncertain:['Eject not confirmed','Keep '+name+' connected. If eject still fails, shut down your Mac fully before disconnecting.'],
+  holders:['Sample processes on '+name,'Finish transfers and close open documents before you eject.'],
+  safe:['Simulated eject confirmed · '+name,'No real drive was ejected. Use Reconnect drives to try again.'],
+  unavailable:['Drive no longer available','Cabinet didn’t confirm an eject. Disappearing from this list alone doesn’t confirm safe removal.']
+ }[a.phase];
+ if(!status)return '';
+ const safe=a.phase==='safe',neutral=['stopped','holders'].includes(a.phase);
+ return `<div class="drNotice ${safe?'drSafe':neutral?'':'drWarn'}" role="status">
+ ${icon(safe?'check':'info',18)}<div class="grow"><strong>${esc(status[0])}</strong><p>${esc(status[1])}</p>
+ ${a.text?`<p>${esc(a.text)}</p>`:''}
+ ${holders.length?`<p>Processes with open files · ${esc(holders.join(', '))}</p>`:''}
+ ${spot?'<p>Spotlight may be indexing files. Give it time to finish before trying again.</p>':''}
+ </div>${button('drive:clear','x','','icon','Dismiss status')}</div>`;
+}
+function driveWorking(){
+ const j=drives.job||{},phase=j.phase||'preparing',scan=phase==='scanning';
+ const s={preparing:'Checking the drive…',scanning:'Scanning '+(j.name||'drive')+'…',stopping:'Stopping the scan…',
+  locating:'Locating item…',finding:'Checking for open files…',unmounting:'Unmounting volumes…',ejecting:'Ejecting the drive…',checking:'Confirming the drive is offline…'}[phase]||'Waiting for macOS…';
+ const text=scan&&j.checked?j.checked.toLocaleString()+' entries checked':'Keep the drive connected.';
+ return `<section class="drBusy" role="status"><div class="row"><strong class="grow ellipsis">${esc(s)}</strong>
+ ${scan?button('drive:stop','','Stop','line'):''}</div><div class="track"><i></i></div><div id="driveCount" class="sub num">${esc(text)}</div>
+ ${drives.slow&&!scan?'<p>macOS is taking longer than usual. Keep the drive connected and wait for a response.</p>':''}</section>`;
+}
+function driveResults(r){
+ const rows=r[drives.tab]||[];
+ const t=new Date(r.time*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+ const root=driveCurrent()?.volumes.find(v=>v.id===r.volume);
+ const whole=root?.path?.normalize('NFC')===r.root.normalize('NFC');
+ const info=[(r.checked||0).toLocaleString()+' entries checked',size(r.bytes)+' measured',t];
+ const scale=rows[0]?.bytes||1;
+ return `<section class="drResults"><div class="row drSummary"><div class="grow">
+  <h2 class="ellipsis" title="${esc(r.root)}">${whole?'Storage breakdown':esc(tail(r.root))}</h2>
+  <div class="sub num">${esc(info.join('  ·  '))}${r.skipped?'  ·  '+r.skipped.toLocaleString()+' skipped':''}</div></div>
+  <div class="switch" role="group" aria-label="Rank by size">${[['top','Top level'],['folders','Folders'],['files','Files']].map(([k,label])=>
+    `<button data-op="drive:${k}" aria-pressed="${drives.tab===k}">${label}</button>`).join('')}</div></div>
+  ${r.skipped?'<p class="sub drSkip">Some items were skipped. Folder sizes may be incomplete.</p>':''}
+  ${rows.map((x,i)=>{
+   const leaf=tail(x.path),where=parent(x.path);
+   const c=drives.tab==='top'?color(i):'var(--blue)';
+   const glyph=x.kind==='app'?'apps':x.kind==='file'?'file':x.kind==='package'?'box':'folder';
+   return `<div class="drItem row"><span class="drGlyph">${icon(glyph,18)}</span>
+    <div class="grow" title="${esc(x.path)}"><strong class="ellipsis"><bdi>${esc(leaf)}</bdi></strong>
+    ${drives.tab==='top'?'':`<span class="sub ellipsis"><bdi>${esc(where)}</bdi></span>`}</div>
+    <div class="drBar" aria-hidden="true"><i style="background:${c};width:${Math.min(100,x.bytes/scale*100)}%"></i></div>
+    <span class="num drBytes">${size(x.bytes)}</span>${button('drive:show:'+i,'finder','','icon','View sample path for '+leaf)}</div>`;
+  }).join('')||'<p class="sub drSkip">No visible items in this group.</p>'}
+  <p class="sub drSkip">Up to 100 largest items per view. Nested files under 1 MB may appear only in totals.</p></section>`;
+}
+function drivesPage(){
+ const a=drives,d=driveCurrent();
+ const wait=a.listSlow?'<p class="sub drSkip" role="status">Waiting for macOS to identify the disks. Leave them connected. You can use other sections while you wait.</p>':'';
+ const title=`<section class="drPage"><div class="tabletitle"><h1 class="grow">External drives</h1>
+ ${a.devices.length>1?`<select id="driveSelect" aria-label="External drive" ${a.busy?'disabled':''}>${a.devices.map((e,i)=>`<option value="${i}" ${e.id===a.id?'selected':''}>${esc(e.name)} · ${esc(e.bsd)}</option>`).join('')}</select>`:''}
+ </div><div class="drSample"><span class="sub">Simulation · No access to your devices</span>
+ ${button('drive:formats','info','Drive formats','link')}
+ ${button('sampleDrive:reset','reload',sampleOffline.size?'Reconnect drives':'Reset demo','link')}</div>${driveNotice()}${wait}`;
+ const lock=a.busy||a.loading||a.expired;
+ const action=(op,symbol,label,cls)=>`<button type="button" class="${cls}" data-op="drive:${op}" ${lock?'disabled':''}>${icon(symbol,16)}${label}</button>`;
+ if(!d){
+  const emptyTitle=a.failed?'Couldn’t verify connected drives':a.loading?'Checking connected drives…':'No sample drives connected';
+  const help=a.failed?'Leave your drives connected. Check again when macOS is responsive.':'Choose Reconnect drives to start another simulation.';
+  return title+(a.busy?driveWorking():a.notice?.phase==='safe'?'':empty('drive',emptyTitle,a.loading?'':help,a.loading?'':button('sampleDrive:reset','reload','Reconnect drives','line')))+'</section>';
+ }
+ const v=d.volumes.find(x=>x.id===a.volume);
+ const diskInfo=[d.name===d.model?'':d.model,d.bus,d.size?size(d.size):'',d.bsd].filter(Boolean).join('  ·  ');
+ const head=`<div class="drHead row"><div class="drBadge">${icon('drive',26)}</div>
+   <div class="grow"><h2 title="${esc(d.name)}" class="ellipsis"><bdi>${esc(d.name)}</bdi></h2><div class="sub ellipsis">${esc(diskInfo)}</div></div>
+   ${!d.blocked&&v?action('holders','activity','What’s using it?','link'):''}
+   ${!d.blocked?action('eject','eject',sampleRetry.has(d.id)?'Retry eject':'Eject','line'):''}</div>`;
+ if(d.blocked)return title+head+'<p class="drSkip">This device includes a system, shared or unsupported volume. Scanning and ejecting are unavailable.</p></section>';
+ if(!v)return title+head+(a.busy?driveWorking():'<div class="drNoVolume"><h2>Detected without a mounted volume</h2><p class="copyline">Cabinet can’t scan this drive. Keep it connected until macOS confirms an eject.</p></div>')+'</section>';
+ const report=a.report?.id===d.id&&a.report.volume===v.id?a.report:null;
+ const total=v.total||0,used=Math.max(0,total-v.free);
+ const usage=total?Math.min(100,used/total*100):0;
+ const atRoot=report?.root?.normalize('NFC')===v.path.normalize('NFC');
+ const top=atRoot&&sum(report.top)<=used?report.top.slice(0,8):[];
+ const base=Math.max(used,sum(top),1);
+ const bars=top.map((x,i)=>`<i title="${esc(tail(x.path)+' · '+size(x.bytes))}" style="background:${color(i)};width:${100*x.bytes/base}%"></i>`).join('');
+ const pick=d.volumes.length>1?`<div class="spaceTabs row drTabs">${d.volumes.map((vol,i)=>`<button data-op="drive:volume:${i}" aria-pressed="${vol===v}" ${lock?'disabled':''}>${esc(vol.name)}</button>`).join('')}</div>`:'';
+ return title+head+pick+`<div class="drCapacity">
+  <div class="row"><span class="grow num">${total?`<strong>${size(used)}</strong> used of ${size(total)}`:'Capacity unavailable'}</span>
+  <span class="num">${total?size(v.free)+' free':''}</span></div>
+  <div class="drMeter" aria-hidden="true"><div style="width:${usage}%">${bars}</div></div>
+  <div class="row drActions"><span class="sub grow ellipsis" title="${esc(v.path)}">${esc(v.fs.toUpperCase())} · ${v.readOnly?'Read-only volume':'Mounted'}${a.loading?' · Checking…':''}</span>
+  ${action('folder','folder','Choose folder…','line')}${action('scan','scan',atRoot?'Scan again':'Scan volume','primary')}</div></div>
+  ${a.busy?driveWorking():report?driveResults(report):'<div class="drNoVolume"><h2>Choose what to scan</h2><p class="copyline">Scan this volume or pick a folder to see the largest files and folders. Cabinet reads sizes without changing your files.</p></div>'}</section>`;
+}
+function driveAction(cmd,i){
+ if(cmd==='formats'){driveFormats(true);return}
+ const a=drives,d=driveCurrent();
+ if(cmd==='help'){
+  message('External drives',`<p>This interactive preview uses fictional drives. No files or devices are accessed.</p><p>Choose a connected device, then select a mounted volume. A scan reads sizes only and keeps the latest result in memory. The Mac storage index stays separate.</p>
+   <p>Capacity comes from macOS. The colored sections show the largest top-level items. Shared blocks, snapshots, hidden files and permissions can affect totals. Folder rows can overlap. The bars compare items with the largest in this view.</p>
+   <p>What’s using it? lists processes macOS lets Cabinet see. Finish transfers and close documents. Eject applies to the entire drive, including its other volumes. Wait for confirmation before unplugging.</p>
+   <p>If a drive keeps disappearing or hangs, stop scanning. If macOS can’t eject it, shut down your Mac fully before disconnecting.</p>`);return;
+ }
+ if(cmd==='clear'){a.notice=null;render();return}
+ if(cmd==='reload'){if(!a.busy&&!a.loading){if(a.notice?.phase==='safe')a.notice=null;driveUpdate()}return}
+ if(cmd==='stop'&&a.job?.phase==='scanning'){a.job.phase='stopping';post('driveStop');render();return}
+ if(!d||a.busy||a.loading||a.expired||d.blocked)return;
+ if(cmd==='volume'&&d.volumes[i]){a.volume=d.volumes[i].id;a.tab='top';render();return}
+ if(['folders','files','top'].includes(cmd)){a.tab=cmd;render();return}
+ const v=d.volumes.find(x=>x.id===a.volume);
+ const op={eject:'driveEject',holders:'driveHolders',scan:'driveScan',folder:'driveFolder',show:'driveReveal'}[cmd];
+ if(!op || (!v && cmd!=='eject'))return;
+ if(cmd==='folder'&&i===undefined){sampleFolderPicker(v);return}
+ if(cmd==='eject'&&i!=='confirmed'){sampleEjectPrompt(d);return}
+ const m={id:d.id};
+ if(cmd==='folder'){if(!v.sample[i])return;m.folder=Number(i)}
+ if(cmd==='scan'||cmd==='folder'||cmd==='show')m.volume=v.id;
+ if(cmd==='show'){
+  if(a.report?.volume!==v.id||!a.report[a.tab]?.[i])return;
+  a.busy=true;a.job={phase:'locating',name:d.name};render();post(op,{...m,token:a.report.token,group:a.tab,index:Number(i)});return;
+ }
+ a.notice=null;a.busy=true;a.slow=false;
+ a.job={phase:cmd==='holders'?'finding':'preparing',name:d.name};
+ render(true);post(op,m);
+}
+function driveSelect(i){
+ if(drives.busy||!drives.devices[i])return;
+ const d=drives.devices[i];
+ drives.id=d.id;drives.volume=d.volumes[0]?.id||'';drives.tab='top';drives.notice=null;render(true);
+}
+function driveReceive(kind,data){
+ const a=drives;
+ if(kind==='driveListSlow'){a.listSlow=true;if(section==='drives')render();return}
+ if(kind==='driveChange'){
+  a.expired=true;
+  if(a.notice?.phase==='safe')a.notice=null;
+  if(section==='drives'&&!a.busy)driveUpdate();
+  else a.pending=true;
+  return;
+ }
+ if(kind==='driveList'){
+  const previous=a.id,oldVolume=a.volume;
+  a.devices=data.devices;a.failed=data.error;a.listSlow=false;a.loading=false;a.expired=false;
+  const d=driveCurrent()||a.devices[0];
+  a.id=d?.id||'';
+  a.volume=d?.volumes.find(v=>v.id===a.volume)?.id||d?.volumes[0]?.id||'';
+  if(a.report&&!a.devices.some(d=>!d.blocked&&d.id===a.report.id&&d.volumes.some(v=>v.id===a.report.volume)))a.report=null;
+  if(a.notice?.phase==='safe'&&(a.failed||a.devices.some(x=>x.id===a.notice.id||x.name===a.notice.name||x.bsd===a.notice.bsd)))a.notice={phase:'uncertain',name:a.notice.name,bsd:a.notice.bsd};
+  if(!a.busy&&!a.failed&&previous&&(a.id!==previous||oldVolume!==a.volume)&&(!a.notice||['holders','stopped'].includes(a.notice.phase)))a.notice={phase:'unavailable'};
+  if(a.pending&&!a.busy&&section==='drives'){driveUpdate();return}
+ }else if(kind==='driveProgress'){
+  a.busy=true;
+  const current=a.job?.phase;
+  if(current==='stopping'&&data.phase==='scanning')return;
+  a.job=data;
+  if(current==='scanning'&&data.phase==='scanning'&&$('driveCount')&&data.checked){
+   $('driveCount').textContent=data.checked.toLocaleString()+' entries checked';return;
+  }
+ }else if(kind==='driveSlow')a.slow=true;
+ else if(kind==='driveDone'){
+  a.busy=false;a.job=null;a.slow=false;
+  if(data.phase==='result'){a.report=data;a.tab='top';a.notice=null}
+  else if(data.phase!=='cancel')a.notice=data;
+  if(['changed','uncertain','safe','unreadable','blocked'].includes(data.phase)){
+    a.report=null;a.expired=true;a.loading=true;a.pending=false;
+  }
+  if(data.phase==='safe'){
+   a.devices=a.devices.filter(d=>d.id!==data.id);
+   if(a.devices.some(d=>d.name===data.name||d.bsd===data.bsd))a.notice={...data,phase:'uncertain'};
+   setTimeout(()=>{if(a.notice===data){a.notice=null;if(section==='drives')render()}},30000);
+  }
+  if(section!=='drives'&&data.phase!=='cancel')say('Open Drives to check the result.');
+  if(a.pending&&!a.loading&&section==='drives'){driveUpdate();return}
+ }
+ if(section==='drives')render(kind==='driveDone');
+}
+
+
+// No native bridge, file APIs or persistent storage. All data and actions below
+// are local to this page. Each sample folder has two subfolders with ranked files.
+function sampleVolume(id,name,fs,total,readOnly,sample){
+ const used=sample.reduce((s,f)=>s+f[1],0);
+ return {id,name,path:'/Volumes/'+name,fs,readOnly,total:total*1e9,free:(total-used)*1e9,sample};
+}
+const sampleDevices=[
+ {id:'studio',name:'Studio RAID',model:'Media array',bus:'USB',size:4e12,bsd:'disk4',volumes:[
+  sampleVolume('edit','Projects','apfs',3000,false,[
+   ['Camera originals',1180,'Dunes','Tidal pools','mov'],['Edit sessions',485,'Portlight','Dawn','mov'],
+   ['Exports',278,'Screeners','Final cuts','mp4'],['Photo library',164,'Coast','Mountains','dng'],
+   ['Field recordings',39,'Harbor','Wind','wav']]),
+  sampleVolume('vault','Archive','apfs',1000,true,[
+   ['Past seasons',360,'Winter','Autumn','mov'],['Scans',188,'Slides','Negatives','tif'],
+   ['Delivery masters',142,'Broadcast','Cinema','mov'],['Layouts',17,'Print','Web','pdf']])
+ ]},
+ {id:'travel',name:'Travel SSD',model:'Portable SSD',bus:'USB',size:1e12,bsd:'disk6',volumes:[
+  sampleVolume('travel-data','Travel','exfat',1000,false,[
+   ['Rushes',381,'Take one','Take two','mov'],['Sound',106,'Interviews','Ambience','wav'],
+   ['Stills',49,'Locations','Portraits','dng'],['Documents',2,'Permits','Schedules','pdf']])
+ ]}
+];
+const sampleOffline=new Set(),sampleRetry=new Set();
+let sampleDriveTimer;
+function sampleDriveList(){
+ receive('driveList',{devices:sampleDevices.filter(d=>!sampleOffline.has(d.id)),error:false});
+}
+function sampleFolderPicker(v){
+ const choices=v.sample.map(([name],i)=>button('sampleDrive:folder:'+i,'folder',name,'line')).join('');
+ show('<h2>Choose a sample folder</h2><p>'+esc(v.path)+' · Read-only scan</p><div class="drSampleFolder">'+choices+
+  '</div><div class="dialogFoot">'+button('close','','Cancel','line')+'</div>');
+}
+function sampleEjectPrompt(d){
+ const retry=sampleRetry.has(d.id);
+ show('<h2>Simulate ejecting '+esc(d.name)+'?</h2><p>This ejects the entire sample device, including '+
+  esc(d.volumes.map(v=>v.name).join(' and '))+'. No real drive is affected.</p>'+
+  (retry?'<p>The demo will close the sample document and wait for Spotlight to finish indexing.</p>':'')+
+  '<div class="dialogFoot drSampleFoot">'+button('close','','Cancel','line')+
+  button('sampleDrive:eject','eject',retry?'Retry eject':'Simulate eject','primary')+'</div>');
+}
+function sampleDriveAction(cmd,i){
+ if(cmd==='reset'){
+  clearTimeout(sampleDriveTimer);
+  sampleOffline.clear();sampleRetry.clear();
+  Object.assign(drives,{id:'',volume:'',notice:null,job:null,report:null,tab:'top',busy:false,pending:false,expired:false,loading:false});
+  sampleDriveList();$('body').scrollTop=0;return;
+ }
+ if(!panel.open||drives.busy)return;
+ dismiss();
+ if(cmd==='folder')driveAction('folder',i);
+ if(cmd==='eject')driveAction('eject','confirmed');
+}
+function sampleReport(d,v,folder){
+ const sub=folder!==undefined;
+ const root=v.path+(sub?'/'+v.sample[folder][0]:'');
+ const top=[],folders=[],files=[];
+ const dir=(path,bytes)=>({path,bytes,kind:'dir'});
+ let checked=0;
+ for(const [label,gb,first,second,ext] of sub?[v.sample[folder]]:v.sample){
+  const base=v.path+'/'+label,bytes=gb*1e9;
+  if(!sub){const row=dir(base,bytes);top.push(row);folders.push(row);checked++}
+  for(const [name,pct] of [[first,64],[second,36]]){
+   const path=base+'/'+name,n=bytes*pct/100,child=dir(path,n);
+   folders.push(child);if(sub)top.push(child);
+   const count=Math.ceil(n/({mov:8,mp4:2,dng:.06,tif:.14,wav:.35,pdf:.012}[ext]*1e9));
+   checked+=count+1;
+   for(let k=1;k<=Math.min(count,12);k++){
+    files.push({path:path+'/'+name+' '+String(k).padStart(3,'0')+'.'+ext,kind:'file',
+      bytes:Math.round(n/count*(1+.32*(count+1-2*k)/count))});
+   }
+  }
+ }
+ const ranked=arr=>arr.sort((a,b)=>b.bytes-a.bytes).slice(0,12);
+ return {id:d.id,volume:v.id,name:d.name,phase:'result',root,checked,token:'sample',bytes:sum(top),
+  top,folders:ranked(folders),files:ranked(files),time:Date.now()/1000};
+}
+function sampleDrivePost(op,m){
+ const later=(fn,ms)=>{sampleDriveTimer=setTimeout(fn,ms)};
+ if(op==='driveList'){later(sampleDriveList,150);return}
+ const finish=data=>receive('driveDone',data);
+ if(op==='driveStop'){
+  clearTimeout(sampleDriveTimer);
+  later(()=>finish({phase:'stopped'}),120);return;
+ }
+ const d=driveCurrent();
+ if(!d||m.id!==d.id){finish({phase:'cancel'});return}
+ const v=d.volumes.find(v=>v.id===m.volume);
+ const info={id:d.id,bsd:d.bsd,name:d.name};
+ const progress=(phase,extra={})=>receive('driveProgress',{...info,phase,...extra});
+ const holders=['Preview','mds_stores (Spotlight)'];
+ if(op==='driveHolders'){later(()=>finish({...info,phase:'holders',holders}),420);return}
+ if(op==='driveReveal'){
+  const row=drives.report?.[m.group]?.[m.index];
+  finish({phase:'cancel'});
+  if(row)message('Sample location','<p class="path">'+esc(row.path)+'</p><p>Cabinet for Mac can reveal this item in Finder. The demo only shows its fictional path.</p>');
+  return;
+ }
+ if(op==='driveScan'||op==='driveFolder'){
+  const result=sampleReport(d,v,m.folder);
+  let step=0;
+  function tick(){
+   if(++step>10){result.time=Date.now()/1000;finish(result);return}
+   progress('scanning',{name:tail(result.root),checked:Math.ceil(result.checked*step/10)});
+   later(tick,260);
+  }
+  later(tick,120);return;
+ }
+ if(op==='driveEject'){
+  const retry=sampleRetry.has(d.id);
+  const steps=retry?['finding','unmounting','ejecting','checking']:['unmounting'];
+  function next(){
+   if(steps.length){progress(steps.shift());later(next,490);return}
+   if(!retry){
+    sampleRetry.add(d.id);
+    finish({...info,phase:'blocked',holders});
+   }else{
+    sampleOffline.add(d.id);
+    finish({...info,phase:'safe'});
+   }
+   sampleDriveList();
+  }
+  later(next,200);return;
+ }
+ finish({phase:'cancel'});
+}
+
 function run(keys){
  if(!keys.length){if(panel.open)dismiss();say('Select at least one location to scan.');return}
  dismiss();post('scan',{keys,footprint});
@@ -4565,9 +5293,12 @@ function handle(action,shift=false){
  if(action.startsWith('demoApp:')){demoAppAction(...action.split(':').slice(1));return}
  if(action==='removeApp'&&removalPreview?.token==='demoRemove'){demoAppReview();return}
  if(/^(start|scan|trash|rescan|locations|peek|inspectApp|protect|verify|reveal|revealAll|copy|moveReview|trashAll|addGuard|removeGuard|appData|space:scan|space:usageScan|space:trash|space:preview|space:copy|discard|commit|pick|clearHistory|clearJournal)(:|$)/.test(action)){sampleInfo();return}
- if(action==='aboutDemo'){message('Cabinet demo','<p>Explore sample data from a fictional Mac. Choose a ring to open a folder, search by name or add items to Selection with the + button.</p><p>Open Applications to try a simulated uninstall and Undo. In iCloud Drive, open Sync help to simulate a stalled upload. This preview cannot access your files or iCloud account. Reload to reset it.</p>');return}
- if(action==='versions:review'||action==='removeApp'){
-  const choices=action==='versions:review'?[...versions.selected].map(i=>versions.byId.get(i)):[...removalPreview.chosen].map(i=>removalPreview.items[i]);
+ if(action==='aboutDemo'){message('Cabinet demo','<p>Explore sample data from a fictional Mac. Choose a ring to open a folder, search by name or add items to Selection with the + button.</p><p>In Applications, compare Orchard’s older copies or try a simulated uninstall and Undo. In iCloud Drive, open Sync help to simulate a stalled upload. </p><p>Open Drives to scan a sample volume or folder, see what’s using it and retry a blocked eject. This preview cannot access your files, devices or iCloud account. Reload to reset it.</p>');return}
+ if(action==='versions:review'){sampleVersionReview();return}
+ if(action==='sampleVersion:confirm'){sampleVersionConfirm();return}
+ if(action==='sampleVersion:reset'){sampleVersionReset();return}
+ if(action==='removeApp'){
+  const choices=[...removalPreview.chosen].map(i=>removalPreview.items[i]);
   message('Review sample files','<p>'+one(choices.length,'item')+' · '+size(sum(choices))+'</p>'+choices.map(x=>'<p class="path">'+esc(x.path)+'</p>').join('')+'<p>This demo cannot move files to Trash.</p>');return
  }
  if(action.startsWith('place:menu:')){cloudAction('detail',action.split(':')[2]);return}
@@ -4582,15 +5313,18 @@ function handle(action,shift=false){
  if(action.startsWith('cloud:')){cloudAction(...action.split(':').slice(1));return}
  const [op,v]=action.split(':'),x=items[Number(v)];
  if(adopting){
-   const row=['detail','mark','reveal','focus','open','peek','protect','trash','copy','inspectApp','uninstall'].includes(op)?x:null;
+   const row=['appCopies','detail','mark','reveal','focus','open','peek','protect','trash','copy','inspectApp','uninstall'].includes(op)?x:null;
    waitingAction={action,shift,row};return;
  }
+ if(op==='drive'){driveAction(...action.split(':').slice(1));return}
+ if(op==='sampleDrive'){sampleDriveAction(...action.split(':').slice(1));return}
  if(op==='space'){spaceAction(v,action.split(':')[2]);return}
+ if(op==='appCopies'){openAppCopies(v);return}
  if(op==='versions'){versionAction(...action.split(':').slice(1));return}
  if(op==='cleanup'){cleanupAction(...action.split(':').slice(1));return}
  if(op.startsWith('inventory')){inventoryAction(op);return}
  switch(op){
-  case 'nav':jump(v);break;
+  case 'nav':if(v==='drives'&&panel.open){dismiss();afterScan='overview'}jump(v);break;
   case 'prefs':preferences();panel.querySelectorAll('input').forEach(i=>i.disabled=true);panel.querySelector('.row').insertAdjacentHTML('afterend','<p>Settings are read-only in this demo.</p>');break;
   case 'uninstall':if(section==='apps'&&!panel.open)inspectRemoval(x);break;
   case 'inspectApp':inspectRemoval(x);break;
@@ -4662,6 +5396,7 @@ function handle(action,shift=false){
  }
 }
 function receive(kind,data){
+ if(kind.startsWith('drive')){driveReceive(kind,data);return}
  if(kind==='syncWatch'){syncWatchReceive(data);return}
  if(kind==='desktopSync'){desktopSyncReceive(data);return}
  if(kind==='diagnosis'){diagnosisReceive(data);return}
@@ -4735,7 +5470,7 @@ function receive(kind,data){
    say('Could not load the index. Reopen Cabinet to try again.');break;
   case 'done':
    if(data.live){liveMode=true;if(!data.background){footprint=!!data.footprint;selected=new Set(data.keys)}liveStatus=data.cached?'Checking for changes…':'Up to date'}
-   if(data.background||(['cloud','leftovers','space'].includes(section)&&!scanning)){rememberView();afterScan=section;}
+   if(data.background||(['cloud','leftovers','space','drives'].includes(section)&&!scanning)){rememberView();afterScan=section;}
    finishScan(data);releaseActions();break;
   case 'cancelled':restoreFocus=null;scanning=false;afterScan='overview';dismiss();say('Scan stopped. Previous results kept.');render();reportChange();break;
   case 'icons':receiveIcons(data);break;
@@ -4769,6 +5504,7 @@ window.addEventListener('focus',()=>{if(section==='space')post('diskNow');if(liv
 document.addEventListener('click',e=>{const btn=e.target.closest('button[data-op]');if(btn)handle(btn.dataset.op,e.shiftKey)});
 document.addEventListener('change',e=>{
  const t=e.target;
+ if(t.id==='driveSelect'){driveSelect(Number(t.value));return}
  if(t.id==='syncRepairToggle'){syncWatchChange(t);return}
  if(t.classList.contains('spacePick')){spacePick(t);return}
  if(t.classList.contains('versionPick')){versionPick(t);return}
@@ -4795,6 +5531,7 @@ document.addEventListener('keydown',e=>{
  if(panel.open)return;
  if(e.metaKey&&e.key===','){e.preventDefault();handle('prefs');return}
  if(e.metaKey&&e.key==='f'&&!$('searchBox').hidden){e.preventDefault();q.focus();q.select()}
+ if(e.metaKey&&e.key==='r'&&section==='drives'){e.preventDefault();driveAction('reload');return}
  if(e.metaKey&&e.key==='r'){e.preventDefault();sampleInfo();return}
  if(e.metaKey&&e.key==='r'&&section==='space'){e.preventDefault();spaceAction(spaceTab==='usage'?'usageScan':'scan');return}
  if(e.metaKey&&e.key==='r'&&section==='versions'){e.preventDefault();handle('versions:scan');return}

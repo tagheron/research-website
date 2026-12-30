@@ -65,7 +65,7 @@ export default async function ArchiveEntryPage({ params }: Props) {
           </div>
           <figcaption id="archive-demo-note" className="archive-demo-note">
             {entry.slug === "cabinet" ? (
-              <>Interactive demo · Sample files only. Try Uninstall in Applications or open iCloud Drive → Sync help. <a href="/demos/cabinet.html" target="_blank" rel="noopener noreferrer">Open full demo</a></>
+              <>Interactive demo · Sample files only. Open Drives to scan a sample volume or compare drive formats. In Applications, try Review copies. <a href="/demos/cabinet.html" target="_blank" rel="noopener noreferrer">Open full demo</a></>
             ) : (
               <>{entry.slug === "memories"
               ? "Interactive demo · Drag the map or open a photo stack. This sample library resets when you reload."
