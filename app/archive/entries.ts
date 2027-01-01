@@ -175,24 +175,54 @@ export function getArchiveEntries(): ArchiveEntry[] {
     title: "Shelf",
     category: "Software",
     subcategory: "Productivity",
-    summary: "Collect files from different folders and drag them out together.",
-    description: "Shake a file as you drag it or press Option–Shift–S to open a floating tray. Gather files from different places, then drag the whole batch into another app. Pin the ones you reuse and undo accidental clears.",
+    summary: "Keep project summaries and reusable prompts in your Mac menu bar.",
+    description: "Save chat summaries in project folders and copy them into your next conversation. Keep reusable prompts in Formats. Shelf stores your text locally on your Mac.",
     date: "2026",
     platform: "macOS",
-    version: "1.0",
+    version: "2.0.3",
     download: {
       path: "/downloads/" + shelfFile,
       filename: shelfFile,
       format: "DMG",
       size: shelfPackage.size,
       requirements: "Apple silicon and Intel · macOS 13 or later · Preview · Not notarized by Apple",
-      installation: "Quit Shelf if it’s open. Open Shelf.dmg and drag Shelf into Applications. macOS may block the first launch.",
+      installation: "Previously Relay. Quit Relay before opening Shelf.dmg. If you use the old Shelf file tray, install Pad first and move the old Shelf app aside. Then drag the new Shelf into Applications. macOS may block the first launch.",
     },
     demo: "/demos/shelf.html",
     preview: {
       src: "/archive-previews/shelf.webp",
       cardSrcSet: "/archive-previews/shelf-480.webp 480w, /archive-previews/shelf-960.webp 960w, /archive-previews/shelf.webp 2400w",
-      alt: "A floating Shelf tray holding a document, a photo and an audio file",
+      alt: "Shelf showing four project folders and their latest summaries",
+      width: 2400, height: 1600,
+    },
+    photos: [],
+  };
+  const padFile = "Pad.dmg";
+  const padPackage = statSync(join(process.cwd(), "public", "downloads", padFile));
+  if (!padPackage.isFile() || !padPackage.size) throw new Error("Missing Pad download");
+  const pad: ArchiveEntry = {
+    slug: "pad",
+    title: "Pad",
+    category: "Software",
+    subcategory: "Productivity",
+    summary: "Collect files from different folders and drag them out together.",
+    description: "Click the couch icon in the menu bar, shake a file as you drag it or press Option–Shift–S to open Pad. Pin files you reuse, then drag the rest into another app as a group.",
+    date: "2026",
+    platform: "macOS",
+    version: "1.0.9",
+    download: {
+      path: "/downloads/" + padFile,
+      filename: padFile,
+      format: "DMG",
+      size: padPackage.size,
+      requirements: "Apple silicon and Intel · macOS 13 or later · Preview · Not notarized by Apple",
+      installation: "Previously Skip and the original Shelf file tray. Pin any files you want to keep before quitting the old tray. Open Pad.dmg and drag Pad into Applications. macOS may block the first launch.",
+    },
+    demo: "/demos/pad.html",
+    preview: {
+      src: "/archive-previews/pad.webp",
+      cardSrcSet: "/archive-previews/pad-480.webp 480w, /archive-previews/pad-960.webp 960w, /archive-previews/pad.webp 2400w",
+      alt: "Pad holding a document, a photo and an audio file",
       width: 2400, height: 1600,
     },
     photos: [],
@@ -201,5 +231,5 @@ export function getArchiveEntries(): ArchiveEntry[] {
     ...album, slug: "entry-" + album.id, category: album.category || "Project", url: webUrl(album.url),
   })).filter(entry => entry.url || entry.description || entry.photos.length)
     .sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title));
-  return [dashboard, ...(diskImage?.isFile() && diskImage.size > 0 ? [memories] : []), perch, cabinet, convert, shelf, ...albums];
+  return [dashboard, ...(diskImage?.isFile() && diskImage.size > 0 ? [memories] : []), perch, cabinet, convert, shelf, pad, ...albums];
 }
