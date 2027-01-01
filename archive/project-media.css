@@ -57,3 +57,20 @@
   height: clamp(430px, 61svh, 530px);
 }
 .archive-tally > iframe { width: 100%; height: 100%; transform: none; }
+
+/* Use the full project width so that text in the reader stays legible. */
+.archive-detail-preview:has(> .archive-dynamics) {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.archive-demo.archive-dynamics {
+  aspect-ratio: auto;
+  height: clamp(565px, 78vh, 830px);
+  height: clamp(540px, 78svh, 830px);
+  min-height: 0;
+  background: #f6f6f6;
+  border-radius: 8px;
+}
+.archive-dynamics > iframe { width: 100%; height: 100%; transform: none; }

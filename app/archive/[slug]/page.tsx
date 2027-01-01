@@ -35,8 +35,11 @@ export default async function ArchiveEntryPage({ params }: Props) {
       <p className="archive-detail-category">{archiveSubjects(entry).join(" · ")}</p>
       <h1>{entry.title}</h1>
       {(entry.description || entry.summary) && <p className="archive-description">{entry.description || entry.summary}</p>}
-      {(entry.url || download) && (
+      {(entry.url || download || (entry.slug === "dynamics" && entry.demo)) && (
         <div className="archive-detail-actions">
+          {entry.slug === "dynamics" && entry.demo && (
+            <a href={entry.demo} target="_blank" rel="noopener noreferrer">Open library ↗︎</a>
+          )}
           {entry.url && (entry.url.startsWith("/") ? (
             <Link href={entry.url} prefetch={false}>{action} ↗</Link>
           ) : (
@@ -54,18 +57,22 @@ export default async function ArchiveEntryPage({ params }: Props) {
       {download?.installation && <p className="archive-entry-meta">{download.installation}</p>}
       {entry.demo ? (
         <figure className="archive-detail-preview">
-          <div className={entry.slug === "memories" ? "archive-demo archive-places" : entry.slug === "tally" ? "archive-demo archive-tally" : "archive-demo"}>
+          <div className={entry.slug === "dynamics" ? "archive-demo archive-dynamics" : entry.slug === "memories" ? "archive-demo archive-places" : entry.slug === "tally" ? "archive-demo archive-tally" : "archive-demo"}>
             <iframe
               {...(entry.slug === "memories" ? { "aria-label": "Memories interactive demo" } : { title: entry.title + " interactive demo" })}
               src={entry.demo}
               allow={entry.slug === "tally" ? "clipboard-write" : undefined}
-              sandbox="allow-scripts"
+              sandbox={entry.slug === "dynamics" ? "allow-scripts allow-downloads allow-forms" : "allow-scripts"}
               referrerPolicy="no-referrer"
               aria-describedby="archive-demo-note"
             />
           </div>
           <figcaption id="archive-demo-note" className="archive-demo-note">
-            {entry.slug === "memories" ? (
+            {entry.slug === "dynamics" ? (
+              <>This preview uses sample papers and resets on reload.{" "}
+              <a href={entry.demo} target="_blank" rel="noopener noreferrer">Open your library in a new tab</a>
+              {" "}to keep your work in this browser. Your library starts empty.</>
+            ) : entry.slug === "memories" ? (
               <>Interactive demo · Drag the map or open a photo stack. This sample library resets when you reload.</>
             ) : entry.slug === "tally" ? (
               <>Interactive demo · Change 14.7, select a unit or click ƒx to see the equation.{" "}

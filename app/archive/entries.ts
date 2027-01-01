@@ -254,9 +254,27 @@ export function getArchiveEntries(): ArchiveEntry[] {
     demo: "/demos/tally.html",
     photos: [],
   };
+  // Dynamics Library 1.8.5 SHA-256 — library 7b0aa28df9e2d7f208592ed5bc2a3d51590ce7ae7c45d8e05070ec6e951cde4a · card 67cc90c051ad5069f4ccc3da0c0abbc4b85bd2ba10a581ae298634fd9f24feb0
+  const dynamics: ArchiveEntry = {
+    slug: "dynamics",
+    title: "Dynamics",
+    category: "Software",
+    summary: "Organize papers, annotate PDFs and study your notes.",
+    description: "Group papers into collections, annotate PDFs and turn passages into study cards. Your library stays on this device. DOI lookups and AI tools contact external services only on request.",
+    date: "2027",
+    platform: "Web application",
+    version: "1.8.5",
+    demo: "/demos/dynamics.html",
+    preview: {
+      src: "/archive-previews/dynamics.png",
+      alt: "The Literature library in Dynamics with papers grouped by collection",
+      width: 1320, height: 880,
+    },
+    photos: [],
+  };
   const albums: ArchiveEntry[] = readAlbums("archive").map(album => ({
     ...album, slug: "entry-" + album.id, category: album.category || "Project", url: webUrl(album.url),
   })).filter(entry => entry.url || entry.description || entry.photos.length)
     .sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title));
-  return [dashboard, ...(diskImage?.isFile() && diskImage.size > 0 ? [memories] : []), perch, cabinet, convert, shelf, pad, tally, ...albums];
+  return [dashboard, dynamics, ...(diskImage?.isFile() && diskImage.size > 0 ? [memories] : []), perch, cabinet, convert, shelf, pad, tally, ...albums];
 }
