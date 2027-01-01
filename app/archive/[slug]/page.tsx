@@ -67,6 +67,9 @@ export default async function ArchiveEntryPage({ params }: Props) {
             {entry.slug === "cabinet" ? (
               <>Interactive demo · Sample files only. Select a sample drive in the sidebar to explore its storage wheel. In Applications, try Review copies. <a href="/demos/cabinet.html" target="_blank" rel="noopener noreferrer">Open full demo</a></>
             ) : (
+              entry.slug === "convert" ? (
+                <>Interactive demo · Sample files only. Reorder the files and try Combine to PDF. <a href="/demos/convert.html" target="_blank" rel="noopener noreferrer">Open full demo</a></>
+              ) :
               <>{entry.slug === "memories"
               ? "Interactive demo · Drag the map or open a photo stack. This sample library resets when you reload."
               : "Interactive demo · App launches are simulated."}</>

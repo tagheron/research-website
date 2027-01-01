@@ -79,6 +79,37 @@ export function getArchiveEntries(): ArchiveEntry[] {
   const perchFile = "Perch.dmg";
   const perchPackage = statSync(join(process.cwd(), "public", "downloads", perchFile));
   if (!perchPackage.isFile() || !perchPackage.size) throw new Error("Missing Perch download");
+  const convertFile = "Convert.dmg";
+  const convertPackage = statSync(join(process.cwd(), "public", "downloads", convertFile));
+  if (!convertPackage.isFile() || !convertPackage.size) throw new Error("Missing Convert download");
+  const convert: ArchiveEntry = {
+    slug: "convert",
+    title: "Convert",
+    category: "Software",
+    subcategory: "Productivity",
+    summary: "Combine screenshots, documents and PDFs into one file on your Mac.",
+    description: "Drop screenshots, photos, text documents and existing PDFs into the same list. Arrange them in reading order and save a single PDF. Switch to Convert to change file formats individually or in batches. Your originals stay in place and your files stay on your Mac.",
+    date: "2026",
+    platform: "macOS",
+    version: "3.4",
+    download: {
+      path: "/downloads/" + convertFile,
+      filename: convertFile,
+      format: "DMG",
+      size: convertPackage.size,
+      requirements: "Apple silicon and Intel · macOS 12 or later · FFmpeg for media conversion · LibreOffice for Word to PDF · Not notarized by Apple",
+      installation: "Quit Convert if it’s open. Open Convert.dmg and drag Convert into Applications. macOS may block the first launch.",
+    },
+    demo: "/demos/convert.html",
+    preview: {
+      src: "/archive-previews/convert.webp",
+      cardSrcSet: "/archive-previews/convert-480.webp 480w, /archive-previews/convert-960.webp 960w, /archive-previews/convert.webp 2400w",
+      alt: "Sample files arranged in Convert’s Combine to PDF list",
+      width: 2400, height: 1600,
+    },
+    photos: [],
+  };
+
   const cabinetFile = "Cabinet.dmg";
   const cabinetPackage = statSync(join(process.cwd(), "public", "downloads", cabinetFile));
   if (!cabinetPackage.isFile() || !cabinetPackage.size) throw new Error("Missing Cabinet download");
@@ -140,5 +171,5 @@ export function getArchiveEntries(): ArchiveEntry[] {
     ...album, slug: "entry-" + album.id, category: album.category || "Project", url: webUrl(album.url),
   })).filter(entry => entry.url || entry.description || entry.photos.length)
     .sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title));
-  return [dashboard, ...(diskImage?.isFile() && diskImage.size > 0 ? [memories] : []), perch, cabinet, ...albums];
+  return [dashboard, ...(diskImage?.isFile() && diskImage.size > 0 ? [memories] : []), perch, cabinet, convert, ...albums];
 }
