@@ -23,25 +23,25 @@ type Project = {
 const utilities = [
   {
     slug: "perch",
-    description: "Groups of apps I often use together.",
+    description: "Open a group of apps at once.",
     hint: "Choose an app from a group, or search by name.",
     icon: "data:image/png;base64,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",
   },
   {
     slug: "convert",
-    description: "File conversion, compression and PDF merging.",
+    description: "Convert, compress or merge files.",
     hint: "Click the arrows for Convert. Drag a sample file onto them for Auto Drop.",
     icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDIwIDE4IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgYXJpYS1oaWRkZW49InRydWUiPjxwYXRoIGQ9Ik0yIDUuNUgxNy41TDE0IDJNMTggMTIuNUgyLjVMNiAxNiIvPjwvc3ZnPg==",
   },
   {
     slug: "shelf",
-    description: "Project summaries and reusable chat formats.",
+    description: "Save summaries and chat formats.",
     hint: "Open a project to read its summaries, or switch to Formats.",
     icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMHB0IiBoZWlnaHQ9IjE4cHQiIHZpZXdCb3g9IjAgMCAyMCAxOCIgZmlsbD0iYmxhY2siIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNNCAzLjJRNCAxIDYuMiAxaDcuNlExNiAxIDE2IDMuMnYxMi42NWMwIC45NS0uODggMS4zNi0xLjYxLjg1bC0zLjk0LTIuODNxLS40NS0uMzItLjkgMEw1LjYxIDE2LjdjLS43My41MS0xLjYxLjEwLTEuNjEtLjg1WiIvPjwvc3ZnPg==",
   },
   {
     slug: "pad",
-    description: "A temporary place for files from different folders.",
+    description: "Gather files to drag together.",
     hint: "Click a sample file to add it to Pad, then drag it into Project.",
     icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMHB0IiBoZWlnaHQ9IjE4cHQiIHZpZXdCb3g9IjAgMCAyMCAxOCIgZmlsbD0iYmxhY2siIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNMi41NSA2LjE1IFY1LjUgUTIuNTUgMy4yNSA0LjggMy4yNSBIOCBROS40IDMuMjUgOS40IDQuNyBWOC45IEg0LjgyIFE0LjcyIDYuNyAyLjU1IDYuMTUgWiBNMTcuNDUgNi4xNSBWNS41IFExNy40NSAzLjI1IDE1LjIgMy4yNSBIMTIgUTEwLjYgMy4yNSAxMC42IDQuNyBWOC45IEgxNS4xOCBRMTUuMjggNi43IDE3LjQ1IDYuMTUgWiBNLjUgOC44IEExLjU4IDEuNTggMCAwIDEgMy42NiA4LjggUTMuNjYgMTAuMTUgNC45NSAxMC4xNSBIMTUuMDUgUTE2LjM0IDEwLjE1IDE2LjM0IDguOCBBMS41OCAxLjU4IDAgMCAxIDE5LjUgOC44IFYxMC45IFExOS41IDEzLjE2IDE3LjMgMTMuNDggVjE0IFExNy4zIDE0LjggMTYuNSAxNC44IEgxNS40OCBRMTQuNjggMTQuOCAxNC42OCAxNCBWMTMuNSBINS4zMiBWMTQgUTUuMzIgMTQuOCA0LjUyIDE0LjggSDMuNSBRMi43IDE0LjggMi43IDE0IFYxMy40OCBRLjUgMTMuMTYgLjUgMTAuOSBaIi8+PC9zdmc+",
   },
@@ -107,7 +107,7 @@ export default function ArchiveList({ entries }: { entries: Project[] }) {
       {tools.length > 0 && (
         <section className={s.utilities} aria-labelledby="toolsTitle">
           <h2 id="toolsTitle">Menu bar tools</h2>
-          <ul className={s.tools}>
+          <ul className={s.tools} data-menu-tools="row">
             {tools.map(tool => (
               <li key={tool.slug} data-tool={tool.slug}>
                 <a href={tool.href} className={s.tool} aria-haspopup="dialog"
