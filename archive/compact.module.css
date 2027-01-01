@@ -33,25 +33,34 @@
 .utilities {margin-top:clamp(36px,5.8vh,66px)}
 .utilities h2 {font-size:18px; font-weight:600; line-height:1.36; letter-spacing:-.023em; margin-bottom:17px; scroll-margin-top:24px}
 .tools {grid-template-columns:repeat(3,minmax(0,1fr))}
-.tools li {border-top:1px solid var(--edge)}
-.tool {display:flex; gap:13px; align-items:flex-start; height:100%; padding:19px 0 14px}
+.tool {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  height:100%;
+  padding:17px 18px 18px;
+  border-radius:10px;
+  background:#f4f4f5;
+}
+.tool:is(:hover,:focus-visible) {background:#ededee}
+.tool:active {background:#e8e8ea}
+.tool .version {color:#626765}
 .icon {display:block; flex:none; width:22px; height:22px; object-fit:contain; opacity:.84}
 .text {min-width:0}
 .tool .name {font-size:16px; line-height:1.4; letter-spacing:-.018em}
 .tool .summary {margin-top:4px}
-.tool:is(:hover,:focus-visible) .name {text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px}
 @media (max-width:1019px) {
   .index {width:min(90%,760px); padding-top:44px}
   .projects {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tool {gap:10px}
+  .tool {gap:10px; padding:15px 14px}
   .tool .summary {text-wrap:balance}
 }
 @media (max-width:759px) {
   .index {width:min(90%,650px)}
   .header h1 {font-size:26px}
   .header {margin-bottom:22px}
-  .tools {grid-template-columns:1fr; gap:0}
-  .tool {gap:13px; padding:16px 0}
+  .tools {grid-template-columns:1fr; gap:12px}
+  .tool {gap:11px; padding:15px 16px 16px}
   .tool .summary {margin-top:2px; text-wrap:pretty}
   .utilities h2 {margin-bottom:14px}
 }
