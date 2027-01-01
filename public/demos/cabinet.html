@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Cabinet 0.24.2 · Interactive demo</title>
+<title>Cabinet 0.25 · Interactive demo</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--bg:#fff;--ink:#202127;--sub:#686b74;--soft:#777b85;--line:#e8e9ed;--strip:#edeef2;--hover:#f5f6f8;--blue:#3d5fc7;--tint:#ebf0ff;--danger:#b9342d;--btn:#23252c;--reverse:#fff;--veil:#16192545;--glassEdge:#10122122;--pad:clamp(30px,4.6vw,74px);--rowH:clamp(41px,7.6vh,62px);--height:clamp(55px,9.4vh,76px);--footer:clamp(44px,7.2vh,60px)}
@@ -838,8 +838,8 @@ dialog:has(.cleanDialog){overflow:hidden}
 }
 
 #demoTag{font-size:12px;letter-spacing:.01em;color:var(--sub);font-weight:530;border-radius:6px;padding:3px 8px;background:var(--strip)}
-[data-op="locations"],[data-op="rescan"],[data-op^="trash"],[data-op^="reveal"],[data-op="start"],[data-op^="move"],[data-op^="protect"],[data-op^="copy:"],[data-op="space:copy"],[data-op^="space:reveal"],[data-op^="space:locate"],[data-op="space:scan"],[data-op="space:usageScan"],[data-op^="peek:"],[data-op^="inspectApp"]{display:none !important}
-[data-op="appData"],[data-op="addGuard"],[data-op="verify"],[data-op^="desk:"],[data-op^="sync:"]:not([data-op="sync:open"]):not([data-op="sync:about"]),[data-op="cloud:change"],[data-op="cloud:refresh"],[data-op^="cloud:reveal:"],[data-op^="versions:reveal:"],.versionsPage [data-op="versions:scan"],[data-op="cleanup:scan"],[data-op^="residue:"],[data-op="space:trash"],[data-op="clearHistory"],[data-op="clearJournal"]{display:none!important}
+[data-op="locations"],[data-op="rescan"],[data-op^="trash"],[data-op^="reveal"],[data-op="start"],[data-op^="move"],[data-op^="protect"],[data-op^="copy:"],[data-op^="peek:"],[data-op^="inspectApp"]{display:none !important}
+[data-op="appData"],[data-op="addGuard"],[data-op="verify"],[data-op^="desk:"],[data-op^="sync:"]:not([data-op="sync:open"]):not([data-op="sync:about"]),[data-op="cloud:change"],[data-op="cloud:refresh"],[data-op^="cloud:reveal:"],[data-op^="versions:reveal:"],.versionsPage [data-op="versions:scan"],[data-op="cleanup:scan"],[data-op^="residue:"],[data-op="clearHistory"],[data-op="clearJournal"]{display:none!important}
 .cloudCols{grid-template-columns:minmax(0,1fr) 13% 15% 16% 65px}
 #demoTag{cursor:help}
 @media(max-width:870px) {
@@ -1249,6 +1249,95 @@ dialog:has(.driveOptions){width:420px}
  .driveOptions .drivePair .line{font-size:12px;padding-inline:8px}
 }
 
+
+/* Offline result rows deliberately have selectable text and no live actions. */
+.drLibrary{padding:26px 0 16px}
+.drLibrary h2{font-size:17px;letter-spacing:-.35px;margin-bottom:9px}
+.drLibrary p,.drSaved .sub{line-height:1.5;font-size:12.5px}
+.drSearch{gap:10px;margin:13px 0 7px}
+.drSearch label{padding:7px 10px;gap:7px;background:var(--side);border:1px solid var(--line);border-radius:8px;color:var(--sub)}
+.drSearch label:focus-within{outline:2px solid var(--blue);outline-offset:1px}
+.drSearch input{background:transparent;border:0;outline:none;color:var(--ink);width:100%;min-width:0;font:inherit}
+.drSearch select{max-width:39%;text-overflow:ellipsis}
+.drSavedList{margin-top:14px}
+.drSaved{padding:12px 2px;gap:14px;border-top:1px solid var(--line)}
+.drLibrary .grow{min-width:0}
+.drSaved strong{font-size:13.5px;font-weight:550;display:block}
+.drSaved .sub,.drHit .grow{overflow-wrap:anywhere}
+.drSaved button,.driveCard .drSave{font-size:12.5px;white-space:nowrap}
+.drHit .grow,.drHolders{-webkit-user-select:text;user-select:text}
+.drHit>.num,.drSaved>.num{white-space:nowrap}
+.drHolders>div{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;line-height:1.4}
+.drHolders bdi{overflow-wrap:anywhere}
+button.drSaveInline{padding:0 0 10px;justify-content:flex-start;align-self:flex-start;font-size:12.5px}
+@media(max-width:740px){.driveCard .driveSize{display:none}.drSaved{gap:8px}.drSaved>.num{display:none}}
+.externalLens .lensLinks button:last-child{margin-right:0}
+.externalLens .entries{margin-right:0;padding-right:0}
+.spacePlan h2{font-size:16px;font-weight:570;letter-spacing:-.3px}
+.spacePlan p{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.spacePlan .row{gap:14px}
+.spacePlan .grow{min-width:0}
+.spacePlan select{margin-left:6px;max-width:58%;text-overflow:ellipsis}
+.spacePlan .planHeading{margin:20px 0 10px}
+#spacePlanSummary{padding-top:22px;border-bottom:1px solid var(--line)}
+#spacePlanSummary h2{font-size:21px;margin-top:4px}
+#spacePlanSummary label{font-size:12px;color:var(--sub)}
+.spacePlan .planNote{padding:15px 0 20px}
+.spacePlan .planNote p{color:var(--sub)}
+.spacePlan .planNote button,.spacePlan .spaceRow .num{white-space:nowrap}
+.spacePlan .spaceRow .num{font-weight:530}
+.drSearch input{appearance:none;min-width:0;padding:1px}
+.drSearch input::placeholder{color:var(--sub)}
+.drLibrary .drSaved .sub,.drLibrary .drHit .sub{font-weight:400}
+.sampleCopyControl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.sampleCopyControl select{max-width:70%}
+.drSaved .link{white-space:nowrap}
+.drSavedList .drSaved .grow{min-width:80px}
+.drHit .grow{line-height:1.45}
+.drSaved{flex-wrap:wrap}
+.drSaved .grow{flex:1 1 155px}
+.drLibrary .drSaved strong{white-space:normal;overflow-wrap:anywhere}
+.drLibrary .drSearch input{outline:none;background:transparent;border:0}
+@media(max-width:690px){
+ .spacePlan .planHeading,.spacePlan .planNote,#spacePlanSummary>.row{flex-wrap:wrap;align-items:flex-start;gap:8px}
+ .spacePlan .planHeading select{max-width:100%;margin:0;width:100%}
+ #spacePlanSummary label{display:flex;align-items:center;justify-content:space-between;flex:1 0 100%}
+ .spacePlan .planNote p{flex-basis:100%}
+ .spacePlan .spaceRow{gap:8px}
+ .spaceTabs{gap:14px;overflow-x:auto}
+ .spaceTabs button{font-size:12px;white-space:nowrap}
+ .drSavedList .drSaved>.grow{flex-basis:70%}
+ .drSavedList .drSaved{column-gap:8px;row-gap:5px}
+ .drSearch{flex-wrap:wrap}
+ .drSearch label{flex-basis:100%}
+ .drSearch select{max-width:100%}
+ .driveCard .drSave{padding-inline:4px;font-size:12px}
+ .drSaved button{font-size:12.5px}
+ .driveCard .drivePick,.drSaved .grow{min-width:0}
+ .sampleCopyControl{flex-wrap:wrap}
+ .sampleCopyControl select{max-width:100%}
+ .spacePlan .spaceRow>.num{font-size:12px}
+ .spacePlan .spaceRow .grow>.path{font-size:13px}
+}
+@media(max-width:480px){
+ .drSavedList .drSaved>svg,.driveCard .drivePick>svg,.spacePlan .spaceRow>svg{display:none}
+ .drSavedList .drSaved .grow,.spacePlan .planNote .grow{flex:1 0 100%}
+ .drivePick .driveBadge{width:30px;height:30px}
+ .driveCard .drivePick{grid-template-columns:32px minmax(0,1fr);align-content:center;gap:2px 6px;padding-right:0}
+ .driveCard .drivePick>span:nth-child(2){grid-row:1/3}
+ .driveCard .drivePick strong{font-size:13px}
+ .driveShelf .driveCard{gap:4px}
+ .spacePage .tabletitle h1{font-size:20px}
+ .spacePage .tabletitle .line{font-size:11.5px;padding:7px}
+ .spacePage .tabletitle .line svg{display:none}
+ .spacePage .tabletitle{gap:4px}
+}
+@media(min-width:871px){
+ #body.lensBody .lensLayout:not(.externalLens) .entry{height:clamp(41px,6.72vh,60px)}
+ nav#nav section button{height:clamp(28px,4.25vh,38px)}
+ nav#nav section{margin:clamp(9px,1.55vh,16px) 0}
+}
+
 </style>
 <aside id="rail">
   <button data-op="nav:overview" class="brand" title="Cabinet" aria-label="Cabinet home"><svg viewBox="0 0 1024 1024" fill="none" width="31" height="31" aria-hidden="true"><path d="M524.49 302.37L524.5 186.24A326 326 0 1 1 214.64 645.62L322.32 602.11A210 210 0 1 0 524.49 302.37Z" fill="#2754F5"/><path d="M312.96 578.95L205.28 622.45A326 326 0 0 1 211.48 385.65L316.73 434.73A210 210 0 0 0 312.96 578.95Z" fill="#00ADB2"/><path d="M327.29 412.09L222.04 363A326 326 0 0 1 348.03 230.24L402.56 332.77A210 210 0 0 0 327.29 412.09Z" fill="#19C976"/><path d="M424.62 321.04L370.1 218.5A326 326 0 0 1 432.05 195.96L456.2 309.55A210 210 0 0 0 424.62 321.04Z" fill="#FFB317"/><path d="M480.64 304.36L456.49 190.76A326 326 0 0 1 499.5 186.24L499.51 302.37A210 210 0 0 0 480.64 304.36Z" fill="#FF5769"/><path d="M524.5 158.22L524.5 47.17A465 465 0 0 1 960.18 635.95L853.97 603.48A354 354 0 0 0 524.5 158.22Z" fill="#6879FF"/><path d="M846.67 627.39L952.87 659.86A465 465 0 0 1 620.87 964.08L597.78 855.45A354 354 0 0 0 846.67 627.39Z" fill="#7D9BFF"/><path d="M573.33 860.65L596.42 969.27A465 465 0 0 1 262.43 904.35L324.53 812.28A354 354 0 0 0 573.33 860.65Z" fill="#69B6FF"/><path d="M303.81 798.31L241.71 890.37A465 465 0 0 1 85.7 697.72L188.66 656.12A354 354 0 0 0 303.81 798.31Z" fill="#0FC8EC"/><path d="M179.3 632.94L76.33 674.54A465 465 0 0 1 48.41 475.84L158.85 487.45A354 354 0 0 0 179.3 632.94Z" fill="#00DCCA"/><path d="M161.47 462.59L51.02 450.98A465 465 0 0 1 85.44 326.88L186.09 373.81A354 354 0 0 0 161.47 462.59Z" fill="#2CDDA8"/><path d="M196.65 351.16L96 304.23A465 465 0 0 1 185.84 180.57L261.58 261.79A354 354 0 0 0 196.65 351.16Z" fill="#47E773"/><path d="M279.86 244.74L204.13 163.52A465 465 0 0 1 282.74 107.45L334.88 205.5A354 354 0 0 0 279.86 244.74Z" fill="#A0DC36"/><path d="M356.95 193.76L304.81 95.71A465 465 0 0 1 403.13 59.92L426.22 168.55A354 354 0 0 0 356.95 193.76Z" fill="#FFCD22"/><path d="M450.67 163.35L427.58 54.73A465 465 0 0 1 499.5 47.17L499.5 158.22A354 354 0 0 0 450.67 163.35Z" fill="#FF7B44"/></svg>Cabinet</button>
@@ -1466,7 +1555,7 @@ function show(s){
  const target=panel.querySelector('button:not(.danger)');if(target)target.focus({preventScroll:true});
 }
 panel.addEventListener('close',()=>{if(!panel.open)drives.optionKey=null});
-function dismiss(){drives.optionKey=null;if(syncSession)syncReset();if(panel.open)panel.close()}
+function dismiss(){if(panel.querySelector('.driveOptions'))panel.replaceChildren();drives.optionKey=null;if(syncSession)syncReset();if(panel.open)panel.close()}
 function title(k){return locNames[k]||tail(locs[k]?.[0]||k)}
 function editLocations(){
  show(`<div class="row"><h2 class="grow">Scan locations</h2>${button('close','x','','icon','Close')}</div><p>${genTime?'A new scan replaces current results and keeps review items it finds again.':'Select folders to scan for '+(navs.find(n=>n[0]===afterScan)[1]) +'.'}</p>${locations()}<div class="dialogFoot">${button('close','','Close','line')}${button('start','scan','Start scan','primary')}</div>`);
@@ -3505,6 +3594,7 @@ function demoAppAction(cmd,key){
 }
 function demoAppUndoRow(record){
  if(record.id===-1)return sampleVersionResult(record);
+ if(record.id===-2)return `<div class="row demoAppUndo"><span class="grow">${one(record.paths.length,'cache folder')} in simulated Trash</span>${button('demoApp:undo:-2','undo','Undo','line')}</div>`;
  return `<div class="row demoAppUndo" role="status"><span class="grow">${esc(record.name)} uninstalled in the demo.<span class="sub">${one(record.paths.length,'sample item')} in simulated Trash</span></span>${button('demoApp:undo:'+record.id,'undo','Undo','line')}</div>`;
 }
 function demoAppHistory(){
@@ -4864,6 +4954,8 @@ const spaceSelected=new Set();
 const canClean=r=>r.eligible===true&&!r.partial&&r.bytes>0&&!!r.id;
 const spaceChosen=()=>spaceRows?.items.filter(r=>canClean(r)&&spaceSelected.has(r.id))||[];
 function spaceMeter(){
+ if($('spacePlanSummary')&&document.activeElement?.id!=='spaceGoal')$('spacePlanSummary').innerHTML=spacePlanSummary();
+ if($('spacePlanRows')&&document.activeElement?.id!=='spaceTarget')$('spacePlanRows').innerHTML=spacePlanRows();
  const meter=$('spaceFree');
  if(meter)meter.textContent=Number.isFinite(disk.free)?size(disk.free):'Unavailable';
  const delta=$('spaceDelta');
@@ -4900,13 +4992,14 @@ function spaceRow(r,i,measure){
   <div class="grow"><strong class="path">${esc(title)}</strong>${measure?'':`<div class="path sub">${esc(short(r.path))}</div>`}
   <div class="sub path">${esc(explain)}</div></div>
   <div class="versionSize num">${r.partial?'≥ ':''}${size(r.bytes)}${measure?'':`<span class="sub">${one(r.files,'file')}</span>`}</div>
-  ${button('space:'+(measure?'locate':'reveal')+':'+i,'finder','','icon','Show in Finder')}
+  ${button('space:'+(measure?'locate':'reveal')+':'+i,'finder','','icon','View sample path')}
  </div>`;
 }
 function spacePage(){
- const measure=spaceTab==='usage',m=measure?spaceUsage:spaceRows;
+ const plan=spaceTab==='plan',measure=spaceTab==='usage'||plan,m=measure?spaceUsage:spaceRows;
  const header=`<section class="spacePage"><div class="tabletitle"><h1 class="grow">Free up space</h1>${button('space:copy','copy','Copy folder…','line')}${button('space:'+(measure?'usageScan':'scan'),'reload','','icon','Check again (⌘R)')}</div>
- <div class="spaceTabs row">${[['caches','Local caches'],['usage','Largest items']].map(([v,n])=>`<button data-op="space:${v}" aria-pressed="${spaceTab===v}">${n}</button>`).join('')}</div>`;
+ <div class="spaceTabs row">${[['caches','Local caches'],['usage','Largest items'],['plan','Space plan']].map(([v,n])=>`<button data-op="space:${v}" aria-pressed="${spaceTab===v}">${n}</button>`).join('')}</div>`;
+ if(plan)return header+'<section class="spacePlan"><div id="spacePlanSummary">'+spacePlanSummary()+'</div><div id="spacePlanRows">'+spacePlanRows()+'</div></section></section>';
  if(!measure&&spaceReceipt){
   const d=spaceReceipt;
   return header+`<div class="cleanStats"><div><span class="sub">Free on Mac</span><strong id="spaceFree" class="num">${size(disk.free)}</strong></div>
@@ -4955,16 +5048,14 @@ function spaceAction(op,i){
   if(!spaceRows&&!spaceReceipt)spaceAction('scan');
   return;
  }
- if(op==='copy'){
-  show(`<div class="row"><h2 class="grow">Copy a folder</h2>${closeIcon()}</div>
-  <p>Choose where to save a separate copy, then select your source folder. Cabinet checks the space needed before copying and compares each file byte for byte. Your originals stay in place.</p>
-  <p>Only locally available files are included. Cloud placeholders, links, hidden files and packages such as Logic projects are skipped. Check the report before relying on a copy.</p>
-  <p class="sub">Copying uses storage. For an independent backup choose a healthy external drive. Cabinet reserves 15 GiB on this Mac or 2 GiB on an external drive.</p>
-  <div class="dialogFoot">${button('space:local','desktop','This Mac…','line')}${button('space:external','drive','External drive…','primary')}</div>`);return;
- }
- if(op==='external'||op==='local'){spaceRecovery=null;post('recoveryChoose',{external:op==='external'});return}
- if(op==='begin'&&spaceRecovery?.phase==='preview'&&spaceRecovery.canStart){
-  post('recoveryStart',{token:spaceRecovery.token});return;
+ if(op==='copy'){sampleCopyPicker();return}
+ if(op==='begin'){sampleCopyRun();return}
+ if(op==='trash'){sampleCachesRemove();return}
+ if(op==='usageScan'||op==='scan'){spaceSelected.clear();render();say('Sample storage refreshed.');return}
+ if(op==='locate'||op==='reveal'){
+  const x=(op==='locate'?spaceUsage:spaceRows)?.items[Number(i)];
+  if(x)message('Sample location','<p class="path">'+esc(x.path)+'</p><p>'+size(x.bytes)+' on the sample Mac.</p>');
+  return;
  }
  if(op==='end'){if(spaceRecovery?.canStart)post('recoveryStop',{token:spaceRecovery.token});spaceRecovery=null;dismiss();return}
  if(section!=='space')return;
@@ -4973,24 +5064,14 @@ function spaceAction(op,i){
    <p>Largest items measures common application, development, media and download folders. It shows allocated storage and leaves those files in place. It does not add these sizes to cache estimates or change your saved scan.</p>
    <p>Moving files to Trash leaves them on disk. The estimate is an upper bound. Shared blocks, snapshots and regenerated files can reduce the space you get back. Cabinet never empties Trash.</p>`);return;
  }
- if(op==='caches'||op==='usage'){
+ if(op==='caches'||op==='usage'||op==='plan'){
   spaceTab=op;render(true);
-  if(op==='usage'&&!spaceUsage)spaceAction('usageScan');
+  if(op==='plan'){post('diskNow');if(!drives.loading&&!drives.busy)driveUpdate()}
+  if((op==='usage'||op==='plan')&&!spaceUsage)spaceAction('usageScan');
   if(op==='caches'&&!spaceRows&&!spaceReceipt)spaceAction('scan');
   return;
  }
- if(op==='scan'||op==='usageScan'){
-  const usage=op==='usageScan';
-  if(!usage)spaceSelected.clear();
-  spaceProgress(usage?'usage':'scan','Reading sizes…');
-  post(usage?'usageScan':'spaceScan');return;
- }
  if(op==='clear'){spaceSelected.clear();render();return}
- if(op==='locate'||op==='reveal'){
-  const large=op==='locate',m=large?spaceUsage:spaceRows,row=m?.items[+i];
-  if(row)post(large?'usageReveal':'spaceReveal',{token:m.token,id:row.id});
-  return;
- }
  const rows=spaceChosen();
  if(!rows.length||rows.length>12||spaceTab!=='caches')return;
  if(op==='review'){
@@ -4998,9 +5079,9 @@ function spaceAction(op,i){
   <p>${one(rows.length,'folder')} · ${one(rows.reduce((n,r)=>n+r.files,0),'file')} · ${size(sum(rows))} on disk</p>
   ${rows.map(r=>`<div class="spaceRow row"><span class="path grow">${esc(r.path)}</span><span class="num">${size(r.bytes)}</span></div>`).join('')}
   <p class="sub">This preview uses sample folders. The demo cannot change files on your device.</p>
-  <div class="dialogFoot">${button('close','','Cancel','line')}${button('space:trash','trash','Move to Trash…','danger line')}</div>`);return;
+  <div class="dialogFoot">${button('close','','Cancel','line')}${button('space:trash','trash','Simulate Trash','danger line')}</div>`);return;
  }
- if(op==='trash'&&panel.open&&panel.querySelector('[data-op="space:trash"]'))post('spaceTrash',{token:spaceRows.token,ids:rows.map(r=>r.id)});
+
 }
 function recoveryPanel(d){
  const preview=d.phase==='preview', done=d.phase==='done';
@@ -5014,7 +5095,7 @@ function recoveryPanel(d){
  <p role="status">${esc(d.message)}</p>
  ${preview?`<p class="sub">${size(d.reserve)} reserved at destination · ${one(d.skipped,'item')} skipped. Only file contents are copied. Check any external project dependencies separately.</p>`:''}
  ${details?`<details class="spaceIssues"><summary>Why files were skipped (${d.issues.length} shown)</summary>${details}</details>`:''}
- <div class="dialogFoot">${button('space:end','',can?'Cancel':'Done','line')}${can?button('space:begin','copy','Copy and verify…','primary'):preview?button('space:copy','','Choose again…','primary'):''}</div>`);
+ <div class="dialogFoot">${button('space:end','',can?'Cancel':'Done','line')}${can?button('space:begin','copy','Simulate copy','primary'):preview?button('space:copy','','Choose again…','primary'):''}</div>`);
 }
 function spaceReceive(kind,d){
  if(kind==='spaceUnavailable'){spaceWork='';dismiss();say(d);return}
@@ -5049,6 +5130,59 @@ function spaceReceive(kind,d){
  }
  if(section==='space')render(true);else refreshCapacity();
 }
+
+// Advisory only. The plan never builds a Trash list, submits a path,
+// modifies a project or counts an external copy as freed Mac storage.
+let spaceGoal=100,spaceTarget='';
+function spacePlanData(){
+ const free=Number.isFinite(disk.free)?disk.free:null,need=free==null?null:Math.max(0,spaceGoal*1e9-free);
+ const caches=(spaceRows?.items||[]).filter(canClean).sort((a,b)=>b.bytes-a.bytes).slice(0,12);
+ const volumes=drives.failed||drives.loading||drives.expired?[]:drives.devices.filter(d=>!d.blocked).flatMap(d=>
+  d.volumes.filter(v=>v.local!==false&&!v.readOnly&&v.total>0&&v.free>0&&!/^(?:ntfs|msdos|msdosfs)$/i.test(v.fs)&&
+    !/time machine|backups\.backupdb/i.test(v.name)).map(v=>({...v,label:v.name+' · '+d.bsd,room:Math.max(0,v.free-2*1024**3)}))
+ ).sort((a,b)=>b.room-a.room);
+ const target=volumes.find(v=>v.id===spaceTarget)||volumes[0];
+ const candidates=[];
+ for(const [i,r] of (spaceUsage?.items||[]).entries()){
+  if(!['dir','file'].includes(r.kind)||r.bytes<100e6||r.partial||!r.path.startsWith(home+'/'))continue;
+  const parts=r.path.slice(home.length+1).split('/');
+  if(parts.length!==2||!['Music','Movies','Downloads','Pictures'].includes(parts[0])||
+   /^\.|\.(?:photoslibrary|imovielibrary|musiclibrary|logicx?|band|fcpbundle|app|library|sparsebundle|bundle)$/i.test(parts[1]))continue;
+  candidates.push({...r,index:i,fit:!!target&&r.bytes<=target.room});
+ }
+ candidates.sort((a,b)=>Number(b.fit)-Number(a.fit)||b.bytes-a.bytes);
+ return {free,need,caches,target,volumes,candidates};
+}
+function spacePlanSummary(){
+ const {free,need,caches}=spacePlanData();
+ const h=need==null?'Refresh disk availability':need===0?'Target reached':size(need)+' short of your target';
+ const note=need==null?'':!need?'You already have enough free space.':!spaceRows?'Check local caches first.':
+  caches.length?'Review up to '+size(sum(caches))+' in rebuildable caches. '+(sum(caches)>=need?'This could cover the gap.':'Even at that estimate, '+size(need-sum(caches))+' would remain.'):'No eligible caches. Inspect your largest files below.';
+ return `<div class="row"><div class="grow"><div class="sub num">${free==null?'Unavailable':size(free)+' free on the sample Mac'}</div><h2>${h}</h2></div>
+ <label>Free space goal <select id="spaceGoal">${[10,25,50,100,200].filter(v=>!disk.total||v*1e9<=disk.total||v===spaceGoal).map(v=>`<option ${v===spaceGoal?'selected':''} value="${v}">${v} GB</option>`).join('')}</select></label></div>
+ <div class="row planNote"><p class="grow">${note}</p>${button('space:caches','','Review caches','link')}</div>`;
+}
+function spacePlanRows(){
+ const {candidates,volumes,target}=spacePlanData();
+ const chooser=target?`<select id="spaceTarget" aria-label="Compare available space on a drive">${volumes.map(v=>`<option value="${esc(v.id)}" ${v===target?'selected':''}>${esc(v.label)} · ${size(v.free)} free</option>`).join('')}</select>`:button('nav:drives','drive','Drives','link');
+ const hint=target?`About ${size(target.room)} available for a copy after a 2 GiB reserve. Each item is compared separately using allocated size. Confirm actual space in the copy preview.`:'Connect a writable storage drive to compare capacity. Dedicated backups, FAT and read-only disks are excluded when recognized.';
+ const rows=candidates.slice(0,8).map(r=>`<div class="row spaceRow">${icon(r.kind==='dir'?'folder':'file',17)}
+  <div class="grow"><strong class="path">${esc(short(r.path))}</strong>
+   <div class="sub">${target?r.fit?'Likely fits':'Larger than available space':r.kind==='dir'?'Folder':'File'} · ${r.kind==='dir'?'Review contents and dependencies':'Inspect in Finder'}</div></div>
+  <span class="num">${size(r.bytes)}</span>
+  ${button('space:locate:'+r.index,'finder','','icon','View sample path for '+tail(r.path))}
+ </div>`).join('');
+ return `<div class="row planHeading"><h2 class="grow">Large personal items</h2>${chooser}</div>
+ <p class="sub">${hint}</p>
+ ${spaceUsage?.skipped||spaceUsage?.issues?.length||spaceUsage?.cancelled?'<p class="sub">Partial measurement. See Largest items for scan details.</p>':''}
+ ${rows||`<div class="row spaceHint"><span class="grow">${spaceUsage?'No eligible items over 100 MB in the largest results.':'Measure local folders for suggestions.'}</span>${button('space:usageScan','scan','Measure','link')}</div>`}
+ <div class="row planNote"><p class="grow">Copying keeps originals and frees no space. Verify backups and project dependencies before making any changes. Cabinet skips packages and hidden files during copies.</p>
+ ${button('space:copy','copy','Copy folder…','line')}</div>`;
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='spaceGoal'){spaceGoal=Number(e.target.value);$('spacePlanSummary').innerHTML=spacePlanSummary()}
+ if(e.target.id==='spaceTarget'){spaceTarget=e.target.value;$('spacePlanRows').innerHTML=spacePlanRows()}
+});
 
 
 // Offline reference only. This guide has no bridge to disk operations.
@@ -5106,12 +5240,13 @@ function driveNotice(){
  const name=(a.name||'Drive')+(a.bsd?' ('+a.bsd+')':'');
  const holders=a.holders||[],spot=holders.some(h=>/^(mds|mdworker|mdimport|corespotlight)/i.test(h));
  const status={
+  ambiguous:['Two volumes share the same identity','Disconnect the other copy before saving a catalog.'],
   occupied:['Another task is in progress','Wait for Cabinet to finish, then try again.'],
   wrongFolder:['Choose a folder on '+name,'The selected folder is outside this volume.'],
   unreadable:['Couldn’t read this location','Check the connection and macOS access to removable volumes. If this drive keeps dropping out, stop scanning it.'],
   changed:['The connection changed','The operation stopped. Keep the drive connected. Select it again after checking the list.'],
   stopped:['Scan stopped','No partial results were saved.'],
-  blocked:['Simulated eject blocked · '+name,'Preview has a sample document open. Retry eject to simulate closing it and waiting for indexing to finish.'],
+  blocked:['Simulated eject blocked · '+name,'Retry eject to simulate closing the sample document, leaving its folder and finishing indexing.'],
   uncertain:['Eject not confirmed','Keep '+name+' connected. If eject still fails, shut down your Mac fully before disconnecting.'],
   holders:['Sample processes on '+name,'Finish transfers and close open documents before you eject.'],
   safe:['Simulated eject confirmed · '+name,'No real drive was ejected. Use Reconnect drives to try again.'],
@@ -5122,8 +5257,9 @@ function driveNotice(){
  return `<div class="driveNotice ${safe?'drSafe':neutral?'':'drWarn'}" role="status">
  ${icon(safe?'check':'info',18)}<div class="grow"><strong>${esc(status[0])}</strong><p>${esc(status[1])}</p>
  ${a.text?`<p>${esc(a.text)}</p>`:''}
- ${holders.length?`<p>Processes with open files · ${esc(holders.join(', '))}</p>`:''}
- ${spot?'<p>Spotlight may be indexing files. Give it time to finish before trying again.</p>':''}
+ ${driveHolderReport(a)}
+ ${holders.length&&!a.details?.length?`<p>Processes with open files · ${esc(holders.join(', '))}</p>`:''}
+ ${spot&&!a.details?.length?'<p>Spotlight may be indexing files. Give it time to finish before trying again.</p>':''}
  </div>${button('drive:clear','x','','icon','Dismiss status')}</div>`;
 }
 function driveWorking(){
@@ -5231,12 +5367,13 @@ function driveLibrary(){
    <button class="drivePick grow" data-op="source:${id}" ${a.busy||a.loading?'disabled':''} title="${esc(d.name)}">
     <span class="driveBadge">${icon('drive',24)}</span><span class="grow"><strong class="ellipsis"><bdi>${esc(driveSourceLabel(d))}</bdi></strong><span class="sub ellipsis">${esc(meta)}</span></span>
     <span class="driveSize num">${esc(secondary)}</span>${icon('next',15)}</button>
+   ${d.blocked||!v?'':`<button class="link drSave" data-op="drive:retain:${id}" ${a.busy||a.loading?'disabled':''}>${many?'Save catalog…':v.uuid&&driveIndex.list.some(c=>c.uuid===v.uuid)?'Update catalog':'Save catalog'}</button>`}
    ${d.blocked?'':`<button class="icon" data-op="options:${id}" title="Drive options" aria-label="Options for ${esc(d.name)}" ${a.busy||a.loading?'disabled':''}>${icon('dots',18)}</button>`}
   </div>`;
  }).join('');
- return `<section class="driveShelf"><div class="row driveShelfHead"><h1 class="grow">Drives</h1>${rows?`<span class="sub">${a.devices.length} connected</span>`:''}</div>
- ${driveNotice()}${a.busy?driveWorking():''}${rows||(!a.busy?empty('drive',emptyTitle,helper,a.loading?'':driveDemo?button('sampleDrive:reset','reload','Reconnect drives','line'):button('drive:reload','reload','Check again','line')):'')}
- </section>`;
+ return `<section class="driveShelf"><div class="row driveShelfHead"><h1 class="grow">Drives</h1>${rows&&sampleOffline.size?button('sampleDrive:reset','reload','Reconnect drives','link'):rows?`<span class="sub">${a.devices.length} connected</span>`:''}</div>
+ ${driveNotice()}${a.busy?driveWorking():''}${rows||(!a.busy?driveIndex.list.length?`<div class="row drSkip"><span class="sub grow">${esc(emptyTitle)}</span>${button('sampleDrive:reset','reload','Reconnect drives','line')}</div>`:empty('drive',emptyTitle,helper,a.loading?'':driveDemo?button('sampleDrive:reset','reload','Reconnect drives','line'):button('drive:reload','reload','Check again','line')):'')}
+ ${driveIndexLibrary()}</section>`;
 }
 function driveVolumeMenu(d,v,id='driveVolumePick'){
  return `<select id="${id}" aria-label="Volume on ${esc(d.name)}">${d.volumes.map(vol=>`<option value="${esc(encodeURIComponent(vol.id))}" ${v.id===vol.id?'selected':''}>${esc(vol.name)}</option>`).join('')}</select>`;
@@ -5254,12 +5391,13 @@ function driveMore(d){
  ${d.volumes.length>1?`<label class="row driveChooseVolume"><span class="grow">Volume</span>${driveVolumeMenu(d,v,'driveMoreVolume')}</label>`:''}
  <div class="driveOptionsList">
  ${v?opt('scan','scan',r&&root?'Scan again':'Scan volume')+opt('folder','folder','Choose folder…'):''}
+ ${v?opt('save','archive','Save volume for offline search…'):''}
  ${r?opt('folders','list','Largest folders'):''}
  ${opt('formats','info','Drive formats')}
  ${driveDemo?button('sampleDrive:reset','reload',sampleOffline.size?'Reconnect drives':'Reset sample drives','link driveOpt'):''}
  </div>${!drives.open?`<div class="dialogFoot">${drivePair(d)}</div>`:''}</section>`);
 }
-function driveChoose(key,options=false,vol){
+function driveChoose(key,options=false,vol,save=false){
  const a=drives,d=a.devices.find(x=>encodeURIComponent(x.id)===key);
  if(!d||a.loading||a.expired||spaceWork||panel.open)return;
  if(a.busy){
@@ -5276,6 +5414,7 @@ function driveChoose(key,options=false,vol){
  if(options){if(!d.blocked)driveMore(d);return}
  a.open=true;
  jump('drives','@drive');
+ if(v&&save&&!d.blocked){driveAction('save');return}
  if(v&&!a.report&&!d.blocked){
   if(driveDemo)driveReceive('driveDone',sampleReport(d,v));
   else driveAction('scan');
@@ -5374,6 +5513,7 @@ function driveView(r,v,d){
  <div class="indexPanel"><div class="lensTitle row">${back}${volumePick||`<h1 class="grow ellipsis" title="${esc(at.p)}"><bdi>${esc(heading)}</bdi></h1>`}
  <div class="switch" aria-label="Storage view"><button data-op="layout:ring" title="Radial view" aria-label="Radial view" aria-pressed="${!bar}">${icon('ring',17)}</button><button data-op="layout:bars" title="Compare sizes" aria-label="Compare sizes" aria-pressed="${bar}">${icon('bars',17)}</button></div></div>
  <div class="driveSummary sub num ellipsis">${esc(sub)}${v.readOnly?' · Read only':''}</div>
+ ${whole&&!up?`<button class="link drSaveInline" data-op="drive:save" ${drives.loading?'disabled':''}>${icon('archive',14)}${v.uuid&&driveIndex.list.some(c=>c.uuid===v.uuid)?'Update offline catalog…':'Save for offline search…'}</button>`:''}
  ${r.skipped?`<button class="link driveIncomplete" data-op="drive:help">${r.skipped.toLocaleString()} skipped · Partial scan</button>`:''}
  <div class="entries">${field||'<p class="sub quiet">No measurable items in this folder.</p>'}</div>
  <div class="lensLinks">${up||!whole?button(up?'drive:treeShow:'+at.id:'drive:scan',up?'finder':'drive',up?(driveDemo?'Sample location':'Show in Finder'):'Scan whole volume','link'):button('drive:files','list','Largest files','link')}
@@ -5404,10 +5544,20 @@ function driveAction(cmd,i){
   if(!a.optionKey||a.optionKey!==sourceKey(a.id,a.volume)){dismiss();return}
   dismiss();a.optionKey=null;
  }
+ if(cmd==='retain'){
+  const dev=a.devices.find(x=>encodeURIComponent(x.id)===i);
+  if(dev&&!dev.blocked)driveChoose(i,dev.volumes.length>1,undefined,true);
+  return;
+ }
+ if(cmd==='forget'){
+  const c=driveIndex.list[Number(i)];
+  if(c&&!a.loading&&!a.busy)post('driveForgetIndex',{key:c.id});
+  return;
+ }
  if(cmd==='formats'){if(context)driveFormats(driveDemo,true);else driveFormats(true);return}
  if(cmd==='help'){
   message('Drive storage',`<p>Choose a drive in the sidebar to measure its contents. Select a ring or a folder to explore it, then click the center to go back. More lets you scan just one folder or compare drive formats.</p>
-   <p>Cabinet keeps up to four recent volume scans in memory. Use Scan again for a fresh measurement. Skipped items, snapshots and shared space can make the measured total differ from disk usage. Smaller entries are grouped together.</p>
+   <p>Cabinet keeps up to four recent volume scans in memory. Save for offline search scans the whole volume and stores visible paths, sizes and dates on this Mac. Search and forget saved catalogs under Drives. This demo keeps sample data only until the page reloads. Hidden entries, package interiors, links and unavailable files are excluded. Use Scan again for a fresh measurement. Skipped items, snapshots and shared space can make the measured total differ from disk usage. Smaller entries are grouped together.</p>
    <p>What’s using it? checks for open files. Save your work and finish transfers before ejecting. Eject applies to every volume on the device. Wait for confirmation before unplugging.</p>
    <p>If a drive hangs or keeps disappearing, stop scanning. If macOS cannot eject it, shut down your Mac fully before disconnecting.</p>`);return;
  }
@@ -5422,13 +5572,16 @@ function driveAction(cmd,i){
  if(cmd==='moreRows'&&driveLens){driveLens.limit+=60;render();return}
  if(cmd==='rest'){driveOpen({kind:'rest',name:'Other contents'});return}
  if(['folders','files','top'].includes(cmd)){a.tab=cmd;a.open=true;render(true);return}
- const op={eject:'driveEject',holders:'driveHolders',scan:'driveScan',folder:'driveFolder',show:'driveReveal',treeShow:'driveReveal'}[cmd];
+ const op={save:'driveSave',eject:'driveEject',holders:'driveHolders',scan:'driveScan',folder:'driveFolder',show:'driveReveal',treeShow:'driveReveal'}[cmd];
  if(!op || (!v && cmd!=='eject'))return;
+
  if(cmd==='folder'&&i===undefined){a.optionKey=sourceKey(a.id,a.volume);sampleFolderPicker(v);return}
  if(cmd==='eject'&&i!=='confirmed'){a.optionKey=sourceKey(a.id,a.volume);sampleEjectPrompt(d);return}
+ if(cmd==='save'&&i!=='confirmed'){a.optionKey=sourceKey(a.id,a.volume);sampleCatalogPrompt(v);return}
  const m={id:d.id};
  if(cmd==='folder'){if(!v.sample[i])return;m.folder=Number(i)}
- if(cmd==='scan'||cmd==='folder'||op==='driveReveal')m.volume=v.id;
+
+ if(cmd==='save'||cmd==='scan'||cmd==='folder'||op==='driveReveal')m.volume=v.id;
  if(op==='driveReveal'){
   const group=cmd==='treeShow'?driveLens?.nodes[Number(i)]?.group:a.tab;
   if(!group||a.report?.id!==d.id||a.report?.volume!==v.id||!a.report[group]?.[i])return;
@@ -5440,6 +5593,10 @@ function driveAction(cmd,i){
 }
 function driveReceive(kind,data){
  const a=drives;
+ if(kind==='driveMatches'){
+  if(data.seq===driveIndex.seq){driveIndex.reply=data;if($('drHits'))$('drHits').innerHTML=driveIndexResults()}
+  return;
+ }
  if(kind==='driveListSlow'){a.listSlow=true;if(section==='drives')render();return}
  if(kind==='driveChange'){
   a.expired=true;
@@ -5448,6 +5605,12 @@ function driveReceive(kind,data){
   return;
  }
  if(kind==='driveList'){
+  if(Array.isArray(data.indexes)){
+   driveIndex.list=data.indexes;
+   if(!driveIndex.list.some(c=>c.id===driveIndex.scope))driveIndex.scope='';
+   if(!driveIndex.list.length)driveIndex.query='';
+   driveIndexLookup();
+  }
   const previous=a.id,oldVolume=a.volume;
   a.devices=data.devices||[];a.failed=data.error;a.listSlow=false;a.loading=false;a.expired=false;
   const prior=driveCurrent();
@@ -5475,6 +5638,8 @@ function driveReceive(kind,data){
  else if(kind==='driveDone'){
   a.busy=false;a.job=null;a.slow=false;
   if(data.phase==='result'){
+   if(data.catalogSaved===true)say('Saved '+data.catalogEntries.toLocaleString()+' sample paths. Search them in Drives.');
+   if(data.catalogSaved===false)say('Scan complete. Catalog not saved. Check local space and the 256 MiB catalog limit.');
    if(data.id===a.id&&data.volume===a.volume&&data.token&&!a.expired){
     driveCache(data);a.tab='top';a.notice=null;
    }else if(data.id===a.id&&data.volume===a.volume&&data.token&&a.expired){
@@ -5494,13 +5659,93 @@ function driveReceive(kind,data){
   if(a.pending&&!a.loading){driveUpdate();return}
  }
  if(section==='drives')render(kind==='driveDone');
- else if(kind==='driveList'||kind==='driveDone')nav();
+ else if(kind==='driveList'||kind==='driveDone'){nav();if(section==='space')spaceMeter()}
 }
+
+// Stored paths are inert. A catalog hit never receives an action from the
+// live storage wheel, Finder, Move, Trash or the app removal workflow.
+const driveIndex={list:[],query:'',scope:'',seq:0,timer:null,reply:null};
+function driveIndexStatus(c){
+ if(c.bad)return 'Unreadable';
+ if(!c.uuid||drives.failed||drives.expired||drives.loading)return 'Connection unknown';
+ const matches=drives.devices.flatMap(d=>d.volumes).filter(v=>v.uuid===c.uuid);
+ return matches.length===1?'Connected':matches.length?'Multiple matches':'Offline';
+}
+function driveIndexStamp(c){
+ return c.stamp?new Date(c.stamp*1000).toLocaleString([],{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
+}
+function driveIndexResults(){
+ const a=driveIndex,r=a.reply;
+ if(!a.query.trim())return '';
+ if(!r)return '<p class="sub drSkip">Searching saved paths…</p>';
+ const rows=r.items.map(x=>{
+  const c=a.list.find(o=>o.id===x.id);
+  if(!c)return '';
+  return `<div class="drItem row drHit">${icon(x.kind==='file'?'file':x.kind==='dir'?'folder':'box',17)}
+   <div class="grow"><strong><bdi>${esc(tail(x.path))}</bdi></strong>
+   <span class="sub"><bdi>${esc(c.name)}</bdi> · ${esc(driveIndexStatus(c))} · Saved ${esc(driveIndexStamp(c))}</span>
+   <span class="sub"><bdi>${esc(x.path)}</bdi></span></div><span class="num">${size(x.bytes)}</span></div>`;
+ }).join('');
+ const summary=r.more?'First 100 matches · Refine your search':rows?r.items.length+(r.items.length===1?' match':' matches'):'No matching saved paths';
+ return `<p class="sub drSkip">${summary}${r.partial?' · Some catalogs could not be fully searched.':''}</p>${rows}`;
+}
+function driveIndexLookup(){
+ const a=driveIndex,seq=++a.seq;
+ clearTimeout(a.timer);a.reply=null;
+ if($('drHits'))$('drHits').innerHTML=driveIndexResults();
+ if(!a.list.length||!a.query.trim())return;
+ if(/[\x00-\x1f\x7f-\x9f\u2028-\u202e\u2066-\u2069\u200e\u200f]/.test(a.query)){
+  if($('drHits'))$('drHits').textContent='Remove control characters from the search.';
+  return;
+ }
+ a.timer=setTimeout(()=>post('driveSearch',{seq,query:a.query.trim(),scope:a.scope}),170);
+}
+function driveIndexLibrary(){
+
+ const a=driveIndex;
+ if(!a.list.length)return `<section class="drLibrary"><h2>Offline search</h2><p class="sub">Choose Save catalog on a connected drive to search its filenames and paths after ejecting it.</p></section>`;
+ const catalogs=a.list.map((c,i)=>`<div class="drSaved row">${icon('drive',17)}<div class="grow">
+  <strong class="ellipsis"><bdi>${esc(c.name)}</bdi> · ${esc(driveIndexStatus(c))}</strong>
+  <div class="sub">${c.bad?'':esc([c.model,c.count.toLocaleString()+(c.count===1?' entry':' entries'),driveIndexStamp(c),c.skipped?c.skipped.toLocaleString()+' skipped':''].filter(Boolean).join(' · '))}</div>
+ </div><span class="num sub">${size(c.size)}</span>${c.id==='sample-field-library'&&driveIndexStatus(c)==='Offline'?button('sampleDrive:connect','','Connect','link'):''}<button class="link" data-op="drive:forget:${i}" ${drives.loading||drives.busy?'disabled':''}>Forget…</button></div>`).join('');
+ return `<section class="drLibrary"><h2>Offline search</h2>
+  <div class="drSearch row"><label class="row grow">${icon('search',16)}<input type="search" id="drQuery" aria-label="Search saved drive paths" placeholder="Search saved filenames and paths" spellcheck="false" maxlength="200" value="${esc(a.query)}"></label>
+  ${a.list.length>1?`<select id="drScope" aria-label="Catalog to search"><option value="">All catalogs</option>${a.list.map(c=>`<option value="${esc(c.id)}" ${a.scope===c.id?'selected':''}>${esc(c.name+' · '+driveIndexStamp(c))}</option>`).join('')}</select>`:''}</div>
+  <p class="sub">${a.list.some(c=>c.id==='sample-field-library')?'Try “Dunes” or “Harbor” in the saved Field archive. ':''}Search uses saved sample paths. Reload to reset.</p>
+  <div id="drHits" aria-live="polite">${driveIndexResults()}</div>
+  <div class="drSavedList">${catalogs}</div></section>`;
+}
+document.addEventListener('input',e=>{
+ if(e.target.id!=='drQuery')return;
+ driveIndex.query=e.target.value;driveIndexLookup();
+});
+document.addEventListener('change',e=>{
+ if(e.target.id!=='drScope')return;
+ driveIndex.scope=e.target.value;driveIndexLookup();
+});
+document.addEventListener('keydown',e=>{
+ if(!panel.open&&e.metaKey&&e.key==='f'&&$('drQuery')){e.preventDefault();$('drQuery').focus();$('drQuery').select()}
+});
+function driveHolderReport(a){
+ if(!a.details?.length)return a.limited?'<p>macOS limited this check. Other processes may still be using the drive.</p>':'';
+ return `<div class="drHolders">${a.details.map(h=>{
+  const tip=/^(mds|mdworker|mdimport|corespotlight)/i.test(h.name)?'Wait for Spotlight indexing to finish.':
+   /^(backupd|Time Machine)/i.test(h.name)?'Wait for Time Machine to finish its backup.':
+   h.files.some(f=>f.mode==='cwd')?'Leave this folder in the app or shell. In Terminal, run cd ~ in the affected tab.':
+   /^Finder|quicklook/i.test(h.name)?'Close Finder windows or previews showing this drive.':
+   h.files.some(f=>f.mode==='write')?'Save your work and let writes finish before closing the file.':
+   'Close the document or quit the app normally if you recognize it.';
+  return `<div><strong><bdi>${esc(h.name)}</bdi></strong> · PID ${esc(h.pid)} · <bdi>${esc(h.volume)}</bdi>
+   ${h.files.map(f=>`<p>${f.mode==='cwd'?'Working folder':f.mode==='write'?'Open for writing':'Open'} · <bdi>${esc(f.path)}</bdi></p>`).join('')}
+   <p>${tip}</p></div>`;
+ }).join('')}${a.limited?'<p>Showing a limited sample of visible files and processes.</p>':''}</div>`;
+}
+
 
 // Fictional local fixtures for the simulated drive explorer.
 function sampleVolume(id,name,fs,total,readOnly,sample){
  const used=sample.reduce((s,f)=>s+f[1],0);
- return {id,name,path:'/Volumes/'+name,fs,readOnly,total:total*1e9,free:(total-used)*1e9,sample};
+ return {id,uuid:'sample-'+id,local:true,name,path:'/Volumes/'+name,fs,readOnly,total:total*1e9,free:(total-used)*1e9,sample};
 }
 const sampleDevices=[
  {id:'studio',name:'Studio RAID',model:'Media array',bus:'USB',size:4e12,bsd:'disk4',volumes:[
@@ -5526,7 +5771,7 @@ const sampleDevices=[
  ]},
  {id:'travel',name:'Travel SSD',model:'Portable SSD',bus:'USB',size:1e12,bsd:'disk6',volumes:[
   sampleVolume('travel-data','Travel','exfat',1000,false,[
-   ['Rushes',188,'mov',['Take one','Take two','Interiors','Exteriors','Interviews','Inserts']],
+   ['Rushes',638,'mov',['Take one','Take two','Interiors','Exteriors','Interviews','Inserts']],
    ['Sound',101,'wav',['Interviews','Ambience','Wild tracks','Narration','Foley']],
    ['Stills',82,'dng',['Locations','Portraits','Sketches','Contact prints','Architecture','Panoramas']],
    ['Documents',2,'pdf',['Permits','Schedules','Maps','Call sheets']],
@@ -5585,10 +5830,105 @@ function sampleReport(d,v,folder){
   files:ranked(files).slice(0,12),time:Date.now()/1000};
 }
 
+// The standalone archive demo keeps every catalog inside this page's memory.
+// All paths come from the same generated sample trees used by the wheel.
+const sampleCatalogs=new Map();
+const fieldArchive={id:'field',name:'Field archive',model:'Portable SSD',bus:'USB',size:500e9,bsd:'disk8',volumes:[
+ sampleVolume('field-library','Field archive','apfs',500,false,[
+  ['Field recordings',12,'wav',['Dunes','Harbor','Night wind']],
+  ['Location notes',.11,'pdf',['Shot list','Coast map','Production notes']],
+  ['Film scans',10,'tif',['Coastal survey','Lighthouse','Overlook']]
+ ])
+]};
+function sampleCatalogSave(d,v,report,stamp=Date.now()/1000){
+ const rows=report.tree.map(r=>({id:v.uuid,kind:r.kind,path:r.path.slice(v.path.length+1),bytes:r.bytes}));
+ const meta={id:v.uuid,uuid:v.uuid,name:v.name,model:d.model,stamp,count:rows.length,skipped:0,
+  size:4096*Math.ceil((8192+rows.reduce((n,x)=>n+x.path.length+36,0))/4096)};
+ sampleCatalogs.set(meta.id,{meta,rows});
+}
+sampleCatalogSave(fieldArchive,fieldArchive.volumes[0],sampleReport(fieldArchive,fieldArchive.volumes[0]),Date.now()/1000-3*86400);
+function sampleCatalogSearch(m){
+ const q=normalize(m.query),hits=[];
+ for(const c of driveIndex.list){
+  if(m.scope&&m.scope!==c.id)continue;
+  for(const row of sampleCatalogs.get(c.id)?.rows||[]){
+   if(normalize(row.path).includes(q))hits.push(row);
+   if(hits.length>100)break;
+  }
+  if(hits.length>100)break;
+ }
+ receive('driveMatches',{seq:m.seq,items:hits.slice(0,100),more:hits.length>100,partial:false});
+}
+function sampleCatalogPrompt(v){
+ const update=sampleCatalogs.has(v.uuid);
+ show('<h2>'+(update?'Update':'Save')+' the catalog for '+esc(v.name)+'?</h2><p>Scan this sample volume to search its filenames and paths after a simulated eject. The demo keeps this snapshot in memory until you reload the page.</p>'+
+  '<div class="dialogFoot">'+button('close','','Cancel','line')+button('sampleDrive:save','archive','Scan and Save','primary')+'</div>');
+}
+function sampleCatalogForget(key){
+ const c=sampleCatalogs.get(key);
+ if(!c)return;
+ show('<h2>Forget the catalog for '+esc(c.meta.name)+'?</h2><p>Only the saved sample paths will be removed from this demo.</p>'+
+  '<div class="dialogFoot">'+button('close','','Cancel','line')+button('sampleDrive:forget:'+c.meta.id,'','Forget catalog','primary')+'</div>');
+}
+function sampleHolders(d){
+ const v=driveVolume()||d.volumes[0],r=sampleReport(d,v);
+ const open=r.tree.find(x=>x.kind==='file'&&/\.(pdf|tif|dng)$/.test(x.path))||r.files[0];
+ const details=[
+  {name:'Preview',pid:412,volume:v.name,files:[{path:open.path,mode:'open'}]},
+  {name:'zsh',pid:638,volume:v.name,files:[{path:r.top[0].path,mode:'cwd'}]},
+  {name:'mds_stores',pid:89,volume:v.name,files:[{path:v.path+'/.Spotlight-V100',mode:'write'}]}
+ ];
+ return {holders:details.map(h=>h.name),details};
+}
+let sampleCopyNumber=0;
+function sampleCopyPicker(){
+ const {candidates,volumes,target}=spacePlanData();
+ const folders=candidates.filter(x=>x.kind==='dir');
+ if(!folders.length||!target){
+  message('Copy a sample folder','<p>Reconnect a writable sample drive in Drives to compare destinations.</p>');return;
+ }
+ const option=(value,label,active)=>`<option value="${esc(value)}" ${active?'selected':''}>${esc(label)}</option>`;
+ show(`<div class="row"><h2 class="grow">Copy a sample folder</h2>${closeIcon()}</div><p>Choose a sample folder and destination. No files leave this preview.</p>
+  <label class="sampleCopyControl">Folder<select id="sampleCopySource">${folders.map(x=>option(x.index,tail(x.path)+' · '+size(x.bytes))).join('')}</select></label>
+  <label class="sampleCopyControl">Destination<select id="sampleCopyDest">${volumes.map(v=>option(v.id,v.label+' · '+size(v.free)+' free',v.id===target.id)).join('')}</select></label>
+  <div class="dialogFoot">${button('close','','Cancel','line')}${button('sampleCopy:preview','copy','Review copy','primary')}</div>`);
+}
+function sampleCopyPreview(){
+ const r=spaceUsage.items[Number($('sampleCopySource')?.value)],id=$('sampleCopyDest')?.value;
+ const v=spacePlanData().volumes.find(x=>x.id===id);
+ if(!v||!r)return;
+ const reserve=2*1024**3,canStart=r.bytes+reserve<=v.free;
+ spaceRecovery={phase:'preview',token:'sample',destination:v.path+'/Cabinet Recovery '+(sampleCopyNumber+1),
+  source:r.path,id,needed:r.bytes,files:items.filter(x=>!x.gone&&x.p.startsWith(r.path+'/')&&x.kind==='file').length,
+  available:v.free,reserve,canStart,skipped:0,issues:[],message:canStart?'This simulation will keep the originals on the sample Mac.':'Insufficient space after leaving the 2 GiB reserve. Choose another sample folder or destination.'};
+ recoveryPanel(spaceRecovery);
+}
+function sampleCopyRun(){
+ const r=spaceRecovery;
+ if(!r?.canStart||r.phase!=='preview')return;
+ const d=drives.devices.find(d=>d.volumes.some(v=>v.id===r.id)),v=d?.volumes.find(v=>v.id===r.id);
+ if(!v||v.readOnly||v.free<r.needed+r.reserve){dismiss();say('The sample destination changed.');return}
+ sampleCopyNumber++;
+ v.sample.push([tail(r.destination),r.needed/1e9,r.source.includes('/Music/')?'wav':'mov',[tail(r.source)]]);
+ v.free-=r.needed;drivePurge(d.id);
+ spaceRecovery={...r,phase:'done',canStart:false,skipped:0,copied:r.files,copiedBytes:r.needed,
+  message:'Simulated copy verified. The sample drive now has '+size(v.free)+' free. The original folder remains on the sample Mac.'};
+ spaceMeter();recoveryPanel(spaceRecovery);
+}
+function sampleCachesRemove(){
+ const rows=spaceChosen();
+ if(!panel.open||!rows.length)return;
+ dismiss();
+ const paths=[...(demoRemoved.get(-2)?.paths||[]),...rows.map(r=>r.path)];
+ demoRemoved.set(-2,{id:-2,name:'Cache folders',paths});
+ demoAppUpdate();
+ say('Sample caches moved to simulated Trash. Undo in Undo history.');
+}
+
 const sampleOffline=new Set(),sampleRetry=new Set();
 let sampleDriveTimer;
 function sampleDriveList(){
- receive('driveList',{devices:sampleDevices.filter(d=>!sampleOffline.has(d.id)),error:false});
+ receive('driveList',{devices:sampleDevices.filter(d=>!sampleOffline.has(d.id)),error:false,indexes:[...sampleCatalogs.values()].map(x=>x.meta).sort((a,b)=>b.stamp-a.stamp)});
 }
 function sampleFolderPicker(v){
  const choices=v.sample.map(([name],i)=>button('sampleDrive:folder:'+i,'folder',name,'line')).join('');
@@ -5604,6 +5944,13 @@ function sampleEjectPrompt(d){
   button('sampleDrive:eject','eject',retry?'Retry eject':'Simulate eject','primary')+'</div>');
 }
 function sampleDriveAction(cmd,i){
+ if(cmd==='connect'&&!drives.busy){
+  if(!sampleDevices.includes(fieldArchive))sampleDevices.push(fieldArchive);
+  sampleOffline.delete(fieldArchive.id);sampleRetry.delete(fieldArchive.id);sampleDriveList();return;
+ }
+ if(cmd==='forget'&&panel.open&&!drives.busy){
+  dismiss();sampleCatalogs.delete(i);sampleDriveList();say('Sample catalog removed.');return;
+ }
  if(cmd==='reset'){
   if(panel.open)dismiss();
   drivePurge();drives.open=false;drives.lastVolume?.clear();drives.optionKey=null;
@@ -5617,9 +5964,12 @@ function sampleDriveAction(cmd,i){
  dismiss();
  drives.open=true;
  if(cmd==='folder')driveAction('folder',i);
+ if(cmd==='save')driveAction('save','confirmed');
  if(cmd==='eject')driveAction('eject','confirmed');
 }
 function sampleDrivePost(op,m){
+ if(op==='driveSearch'){sampleCatalogSearch(m);return}
+ if(op==='driveForgetIndex'){sampleCatalogForget(m.key);return}
  const later=(fn,ms)=>{sampleDriveTimer=setTimeout(fn,ms)};
  if(op==='driveList'){later(sampleDriveList,20);return}
  const finish=data=>receive('driveDone',data);
@@ -5632,21 +5982,30 @@ function sampleDrivePost(op,m){
  const v=d.volumes.find(v=>v.id===m.volume);
  const info={id:d.id,bsd:d.bsd,name:d.name};
  const progress=(phase,extra={})=>receive('driveProgress',{...info,phase,...extra});
- const holders=['Preview','mds_stores (Spotlight)'];
- if(op==='driveHolders'){later(()=>finish({...info,phase:'holders',holders}),420);return}
+ const hints=op==='driveEject'||op==='driveHolders'?sampleHolders(d):{};
+ if(op==='driveHolders'){later(()=>finish({...info,phase:'holders',...hints}),420);return}
  if(op==='driveReveal'){
   const row=drives.report?.[m.group]?.[m.index];
   finish({phase:'cancel'});
   if(row)message('Sample location','<p class="path">'+esc(row.path)+'</p><p>Cabinet for Mac can reveal this item in Finder. The demo only shows its fictional path.</p>');
   return;
  }
- if(op==='driveScan'||op==='driveFolder'){
+ if(op==='driveScan'||op==='driveFolder'||op==='driveSave'){
   const result=sampleReport(d,v,m.folder);
   let step=0;
   function tick(){
-   if(++step>10){result.time=Date.now()/1000;finish(result);return}
+   if(++step>10){
+    result.time=Date.now()/1000;
+    if(op==='driveSave'){
+     sampleCatalogSave(d,v,result);
+     result.catalogSaved=true;result.catalogEntries=result.tree.length;
+    }
+    finish(result);
+    if(op==='driveSave')sampleDriveList();
+    return;
+   }
    progress('scanning',{name:tail(result.root),checked:Math.ceil(result.checked*step/10)});
-   later(tick,260);
+   later(tick,op==='driveSave'?115:260);
   }
   later(tick,120);return;
  }
@@ -5657,7 +6016,7 @@ function sampleDrivePost(op,m){
    if(steps.length){progress(steps.shift());later(next,490);return}
    if(!retry){
     sampleRetry.add(d.id);
-    finish({...info,phase:'blocked',holders});
+    finish({...info,phase:'blocked',...hints});
    }else{
     sampleOffline.add(d.id);
     finish({...info,phase:'safe'});
@@ -5674,13 +6033,14 @@ function run(keys){
  dismiss();post('scan',{keys,footprint});
 }
 function handle(action,shift=false){
+ if(action==='sampleCopy:preview'){sampleCopyPreview();return}
  if(action==='cleanup:recover'){demoManagedStart();return}
  if(action.startsWith('managed:')){demoManagedAction(action.split(':')[1]);return}
  if(action.startsWith('uninstall:')){demoAppInspect(Number(action.split(':')[1]));return}
  if(action.startsWith('demoApp:')){demoAppAction(...action.split(':').slice(1));return}
  if(action==='removeApp'&&removalPreview?.token==='demoRemove'){demoAppReview();return}
- if(/^(start|scan|trash|rescan|locations|peek|inspectApp|protect|verify|reveal|revealAll|copy|moveReview|trashAll|addGuard|removeGuard|appData|space:scan|space:usageScan|space:trash|space:preview|space:copy|discard|commit|pick|clearHistory|clearJournal)(:|$)/.test(action)){sampleInfo();return}
- if(action==='aboutDemo'){message('Cabinet demo','<p>Explore a fictional Mac and two sample drives. Choose a ring to open a folder, search by name or add items to Selection with the + button.</p><p>In Applications, compare Orchard’s older copies or try a simulated uninstall and Undo. In iCloud Drive, open Sync help to simulate a stalled upload. </p><p>Select Studio RAID or Travel SSD in the sidebar. Try What’s using it? and Eject, or choose More for folder scans and drive formats. This preview cannot access your files, devices or iCloud account. Reload to reset it.</p>');return}
+ if(/^(start|scan|trash|rescan|locations|peek|inspectApp|protect|verify|reveal|revealAll|copy|moveReview|trashAll|addGuard|removeGuard|appData|space:preview|discard|commit|pick|clearHistory|clearJournal)(:|$)/.test(action)){sampleInfo();return}
+ if(action==='aboutDemo'){message('Cabinet demo','<p>Explore a fictional Mac and sample drives. Choose a ring to open a folder, search by name or add items to Selection with the + button.</p><p>In Applications, compare Orchard’s older copies or try a simulated uninstall and Undo. In iCloud Drive, open Sync help to simulate a stalled upload. </p><p>Open Drives and search for “Dunes” in the offline Field archive, or save a catalog from Travel SSD. Try What’s using it? and Eject to see a blocked eject and retry. Under Free up space, choose Space plan to compare drives. This preview cannot access your files, devices or iCloud account. Reload to reset it.</p>');return}
  if(action==='versions:review'){sampleVersionReview();return}
  if(action==='sampleVersion:confirm'){sampleVersionConfirm();return}
  if(action==='sampleVersion:reset'){sampleVersionReset();return}
@@ -5930,7 +6290,7 @@ document.addEventListener('keydown',e=>{
  if(e.metaKey&&e.key==='f'&&!$('searchBox').hidden){e.preventDefault();q.focus();q.select()}
  if(e.metaKey&&e.key==='r'&&section==='drives'){e.preventDefault();driveAction(drives.open&&driveVolume()?'scan':'reload');return}
  if(e.metaKey&&e.key==='r'){e.preventDefault();sampleInfo();return}
- if(e.metaKey&&e.key==='r'&&section==='space'){e.preventDefault();spaceAction(spaceTab==='usage'?'usageScan':'scan');return}
+ if(e.metaKey&&e.key==='r'&&section==='space'){e.preventDefault();spaceAction(spaceTab!=='caches'?'usageScan':'scan');return}
  if(e.metaKey&&e.key==='r'&&section==='versions'){e.preventDefault();handle('versions:scan');return}
  if(e.metaKey&&e.key==='r'&&section==='leftovers'){e.preventDefault();handle('cleanup:scan');return}
  if(e.metaKey&&e.key==='r'&&section==='cloud'){e.preventDefault();if(deskOpen)deskAction('refresh');else if(cloudResults())cloudAction('refresh');return}

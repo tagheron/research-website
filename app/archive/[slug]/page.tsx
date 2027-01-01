@@ -64,15 +64,16 @@ export default async function ArchiveEntryPage({ params }: Props) {
             />
           </div>
           <figcaption id="archive-demo-note" className="archive-demo-note">
-            {entry.slug === "cabinet" ? (
-              <>Interactive demo · Sample files only. Select a sample drive in the sidebar to explore its storage wheel. In Applications, try Review copies. <a href="/demos/cabinet.html" target="_blank" rel="noopener noreferrer">Open full demo</a></>
+            {entry.slug === "memories" ? (
+              <>Interactive demo · Drag the map or open a photo stack. This sample library resets when you reload.</>
             ) : (
-              entry.slug === "convert" ? (
-                <>Interactive demo · Sample files only. Reorder the files and try Combine to PDF. <a href="/demos/convert.html" target="_blank" rel="noopener noreferrer">Open full demo</a></>
-              ) :
-              <>{entry.slug === "memories"
-              ? "Interactive demo · Drag the map or open a photo stack. This sample library resets when you reload."
-              : "Interactive demo · App launches are simulated."}</>
+              <>Interactive demo · Sample files only. {({
+                cabinet: "Search for Dunes in Drives, then try a blocked eject or compare destinations in Space plan.",
+                perch: "Turn on Context groups, then switch the active app to see its group appear first.",
+                convert: "Click Recording.wav to try Auto Drop and see how much smaller the MP3 is.",
+                shelf: "Click a desktop file, pin an item or try Clear and Undo. Drag the batch to Project, or tap Drag all.",
+              } as Record<string, string>)[entry.slug]}{" "}
+              <a href={entry.demo} target="_blank" rel="noopener noreferrer">Open full demo</a></>
             )}
           </figcaption>
         </figure>
