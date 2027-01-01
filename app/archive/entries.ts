@@ -88,10 +88,11 @@ export function getArchiveEntries(): ArchiveEntry[] {
     category: "Software",
     subcategory: "Productivity",
     summary: "Drop files on the menu bar to convert or compress them in the background.",
-    description: "Click the arrows in the menu bar to open Convert, or drag files onto them for Auto Drop. Right-click to choose a preset, quality and destination. Convert keeps your originals and shows how file sizes change. You can also combine screenshots, photos and documents into a single PDF.",
+    description: "Click the birdhouse in the menu bar to open Convert. Drag files onto it to start Auto Drop. Right-click to choose a preset, quality and destination. Convert keeps your originals and shows how file sizes change. You can also combine screenshots, photos and documents into a single PDF.",
     date: "2026",
     platform: "macOS",
-    version: "3.5.3",
+    // Convert 3.5.4 DMG SHA-256 ae33e806fe52044fa174b59709037a6ecdea19ac760413e1af15fabf66345871
+    version: "3.5.4",
     download: {
       path: "/downloads/" + convertFile,
       filename: convertFile,
