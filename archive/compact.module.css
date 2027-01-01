@@ -32,7 +32,6 @@
 .summary {display:block; margin:5px 0 0; font-size:14px; line-height:1.48; letter-spacing:-.004em; color:var(--secondary); text-wrap:pretty}
 .utilities {margin-top:clamp(36px,5.8vh,66px)}
 .utilities h2 {font-size:18px; font-weight:600; line-height:1.36; letter-spacing:-.023em; margin-bottom:17px; scroll-margin-top:24px}
-.tools {grid-template-columns:repeat(3,minmax(0,1fr))}
 .tool {
   display:flex;
   align-items:flex-start;
@@ -51,7 +50,7 @@
 .tool .summary {margin-top:4px}
 @media (max-width:1019px) {
   .index {width:min(90%,760px); padding-top:44px}
-  .projects {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .projects,.tools {grid-template-columns:repeat(2,minmax(0,1fr))}
   .tool {gap:10px; padding:15px 14px}
   .tool .summary {text-wrap:balance}
 }
@@ -59,7 +58,7 @@
   .index {width:min(90%,650px)}
   .header h1 {font-size:26px}
   .header {margin-bottom:22px}
-  .tools {grid-template-columns:1fr; gap:12px}
+  .tools {gap:12px}
   .tool {gap:11px; padding:15px 16px 16px}
   .tool .summary {margin-top:2px; text-wrap:pretty}
   .utilities h2 {margin-bottom:14px}
@@ -70,7 +69,7 @@
   .header h1 {font-size:clamp(21px,6vw,26px)}
   .header a {font-size:13px}
   .index .jump {display:block; width:fit-content; font-size:13px; color:var(--secondary); margin-bottom:17px}
-  .projects {grid-template-columns:1fr}
+  .projects,.tools {grid-template-columns:1fr}
   .caption {padding:15px 17px 18px}
   .utilities {margin-top:36px}
 }

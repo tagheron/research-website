@@ -54,10 +54,11 @@ export default async function ArchiveEntryPage({ params }: Props) {
       {download?.installation && <p className="archive-entry-meta">{download.installation}</p>}
       {entry.demo ? (
         <figure className="archive-detail-preview">
-          <div className={entry.slug === "memories" ? "archive-demo archive-places" : "archive-demo"}>
+          <div className={entry.slug === "memories" ? "archive-demo archive-places" : entry.slug === "tally" ? "archive-demo archive-tally" : "archive-demo"}>
             <iframe
               {...(entry.slug === "memories" ? { "aria-label": "Memories interactive demo" } : { title: entry.title + " interactive demo" })}
               src={entry.demo}
+              allow={entry.slug === "tally" ? "clipboard-write" : undefined}
               sandbox="allow-scripts"
               referrerPolicy="no-referrer"
               aria-describedby="archive-demo-note"
@@ -66,6 +67,9 @@ export default async function ArchiveEntryPage({ params }: Props) {
           <figcaption id="archive-demo-note" className="archive-demo-note">
             {entry.slug === "memories" ? (
               <>Interactive demo · Drag the map or open a photo stack. This sample library resets when you reload.</>
+            ) : entry.slug === "tally" ? (
+              <>Interactive demo · Change 14.7, select a unit or click ƒx to see the equation.{" "}
+              <a href={entry.demo} target="_blank" rel="noopener noreferrer">Open full demo</a></>
             ) : (
               <>Interactive demo · Sample files only. {({
                 cabinet: "Search for Dunes in Drives, then try a blocked eject or compare destinations in Space plan.",

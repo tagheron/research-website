@@ -229,9 +229,34 @@ export function getArchiveEntries(): ArchiveEntry[] {
     },
     photos: [],
   };
+  // Tally 1.0.0 SHA-256 — demo f2395ed51f8ead662a479510a357f6be9bfb6c8e1bceec48da52fb49667cffef · DMG 678369deb4bf6a09f805b1117b0c755c0d79c31a1b6b597318461391dee6776d
+  const tallyFile = "Tally.dmg";
+  const tallyPackage = statSync(join(process.cwd(), "public", "downloads", tallyFile));
+  if (!tallyPackage.isFile() || !tallyPackage.size) throw new Error("Missing Tally download");
+  const tally: ArchiveEntry = {
+    slug: "tally",
+    title: "Tally",
+    category: "Software",
+    subcategory: "Productivity",
+    summary: "A menu bar calculator and unit converter for Mac.",
+    description: "Convert units and do quick calculations in your Mac menu bar. Search by name or symbol, check the equation with ƒx and copy just the number.",
+    date: "2027",
+    platform: "macOS",
+    version: "1.0.0",
+    download: {
+      path: "/downloads/" + tallyFile,
+      filename: tallyFile,
+      format: "DMG",
+      size: tallyPackage.size,
+      requirements: "Apple silicon and Intel · macOS 13 or later · Not notarized by Apple",
+      installation: "Open Tally.dmg, drag Tally into Applications and launch it. Look for the tally marks in your menu bar. macOS may block the first launch.",
+    },
+    demo: "/demos/tally.html",
+    photos: [],
+  };
   const albums: ArchiveEntry[] = readAlbums("archive").map(album => ({
     ...album, slug: "entry-" + album.id, category: album.category || "Project", url: webUrl(album.url),
   })).filter(entry => entry.url || entry.description || entry.photos.length)
     .sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title));
-  return [dashboard, ...(diskImage?.isFile() && diskImage.size > 0 ? [memories] : []), perch, cabinet, convert, shelf, pad, ...albums];
+  return [dashboard, ...(diskImage?.isFile() && diskImage.size > 0 ? [memories] : []), perch, cabinet, convert, shelf, pad, tally, ...albums];
 }

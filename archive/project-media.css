@@ -49,3 +49,11 @@
     min-height: 0;
   }
 }
+
+/* Tally has its own compact controls. Keep the demo at its native scale. */
+.archive-demo.archive-tally {
+  aspect-ratio: auto;
+  min-height: 0;
+  height: clamp(430px, 61svh, 530px);
+}
+.archive-tally > iframe { width: 100%; height: 100%; transform: none; }
