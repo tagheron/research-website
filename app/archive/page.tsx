@@ -12,9 +12,9 @@ export default function ArchivePage() {
     slug: entry.slug,
     title: entry.title,
     href: "/archive/" + encodeURIComponent(entry.slug),
-    subject: archiveSubjects(entry).join(" · "),
+    subjects: archiveSubjects(entry),
     summary: entry.summary || entry.description?.split("\n")[0],
-    platform: [entry.platform, entry.version && "v" + entry.version].filter(Boolean).join(" · "),
+    platform: entry.platform,
     date: entry.date,
     version: entry.version,
     demo: entry.demo,
@@ -23,11 +23,10 @@ export default function ArchivePage() {
   }));
 
   return (
-    <main className={styles.index} data-archive-layout="cards-perch-v1">
+    <main className={styles.index} data-archive-layout="archive-filters-v2">
       <header className={styles.header}>
         <h1>Project Archive</h1>
         <Link href="/">← Theo Heron</Link>
-        <a className={styles.jump} href="#toolsTitle">More menu bar tools ↓</a>
       </header>
       <ArchiveList entries={entries} />
     </main>

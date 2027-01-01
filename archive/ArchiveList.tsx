@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import s from "./compact.module.css";
 
@@ -7,9 +10,9 @@ type Project = {
   slug: string;
   title: string;
   href: string;
-  subject: string;
+  subjects: string[];
   summary?: string;
-  platform: string;
+  platform?: string;
   date?: string;
   version?: string;
   demo?: string;
@@ -44,49 +47,102 @@ const captions: Record<string, string> = {
   perch: "Open a group of apps with one click in the menu bar.",
 };
 
+const orders = [
+  { value: "default", label: "Original order", short: "Sort" },
+  { value: "asc", label: "Name A–Z", short: "A–Z" },
+  { value: "desc", label: "Name Z–A", short: "Z–A" },
+];
+
 export default function ArchiveList({ entries }: { entries: Project[] }) {
+  const [filter, setFilter] = useState("");
+  const [order, setOrder] = useState("default");
+  const subjects = Array.from(new Set(entries.flatMap(entry => entry.subjects)));
+  const visible = entries.filter(entry => !filter || entry.subjects.includes(filter));
   const tools = utilities.flatMap(tool => {
-    const entry = entries.find(item => item.slug === tool.slug);
+    const entry = visible.find(item => item.slug === tool.slug);
     return entry ? [{ ...entry, ...tool }] : [];
   });
-  const main = featured.flatMap(slug => entries.filter(item => item.slug === slug));
-  const rest = entries.filter(entry =>
+  const main = featured.flatMap(slug => visible.filter(item => item.slug === slug));
+  const rest = visible.filter(entry =>
     !featured.includes(entry.slug) && !tools.some(tool => tool.slug === entry.slug)
   );
+  const projects = [...main, ...rest];
+  if (order !== "default") {
+    const compare = (a: Project, b: Project) =>
+      a.title.localeCompare(b.title, "en", { numeric: true }) * (order === "asc" ? 1 : -1);
+    projects.sort(compare);
+    tools.sort(compare);
+  }
   return (
     <div className={s.collection}>
-      <ul className={s.projects} aria-label="Projects">
-        {[...main, ...rest].map(project => (
-          <li key={project.slug} data-project={project.slug}>
-            <Link href={project.href} className={s.card} prefetch={false}
-              aria-label={project.title} aria-describedby={"about-" + project.slug}>
-              {project.image && (
-                <span className={s.art}>
-                  <img src={project.image.src} alt="" srcSet={project.srcSet}
-                    sizes={project.srcSet ? "(max-width: 579px) 89vw, (max-width: 1019px) 43vw, (max-width: 1240px) 22vw, 273px" : undefined} />
-                </span>
-              )}
-              <div className={s.caption}>
-                <h2 className={s.name}>{project.title}</h2>
-                <span className={s.summary} id={"about-" + project.slug}>
-                  {captions[project.slug] ?? project.summary ?? project.subject}
-                </span>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className={s.controls}>
+        <div className={s.subjects} role="group" aria-label="Filter projects by category">
+          {["", ...subjects].map(subject => (
+            <button key={subject} type="button" aria-pressed={subject === filter}
+              data-filter={subject} onClick={() => setFilter(subject)}>
+              {subject || "All"}
+            </button>
+          ))}
+        </div>
+        <label className={s.sort} title="Sort projects">
+          <span aria-hidden="true" data-order="">{orders.find(item => item.value === order)?.short}</span>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M4.5 13V3L1.7 5.8M4.5 3l2.8 2.8M11.5 3v10l-2.8-2.8m2.8 2.8 2.8-2.8"
+              stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <select aria-label="Sort projects" value={order} onChange={event => setOrder(event.target.value)}>
+            {orders.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}
+          </select>
+        </label>
+      </div>
+      <span className={s.notice} role="status" data-status="">
+        {visible.length} {visible.length === 1 ? "project" : "projects"}{filter && " in " + filter}
+      </span>
+      {tools.length > 0 && <a className={s.jump} href="#toolsTitle">More menu bar tools ↓</a>}
+      {projects.length > 0 && (
+        <ul className={s.projects} aria-label="Projects">
+          {projects.map(project => (
+            <li key={project.slug} data-project={project.slug} data-topics={project.subjects.join("|")}>
+              <Link href={project.href} className={s.card} prefetch={false}
+                aria-label={project.title} aria-describedby={"about-" + project.slug}>
+                {project.image && (
+                  <span className={s.art}>
+                    <img src={project.image.src} alt="" srcSet={project.srcSet}
+                      sizes={project.srcSet ? "(max-width: 579px) 89vw, (max-width: 1019px) 43vw, (max-width: 1240px) 22vw, 273px" : undefined} />
+                  </span>
+                )}
+                <div className={s.caption} id={"about-" + project.slug}>
+                  <span className={s.category}>{project.subjects.join(" · ")}</span>
+                  <h2 className={s.name}>{project.title}</h2>
+                  <span className={s.summary}>
+                    {captions[project.slug] ?? project.summary ?? project.subjects.join(" · ")}
+                  </span>
+                  {(project.platform || project.version || project.date) && (
+                    <span className={s.meta}>
+                      <span>{[project.platform, project.version && "v" + project.version].filter(Boolean).join(" · ")}</span>
+                      {project.date && <span>{project.date}</span>}
+                    </span>
+                  )}
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
       {tools.length > 0 && (
         <section className={s.utilities} aria-labelledby="toolsTitle">
           <h2 id="toolsTitle">More menu bar tools</h2>
           <ul className={s.tools} data-menu-tools="cards" data-menu-style="minimal">
             {tools.map(tool => (
-              <li key={tool.slug} data-tool={tool.slug}>
+              <li key={tool.slug} data-tool={tool.slug} data-topics={tool.subjects.join("|")}>
                 <Link href={tool.href} className={s.tool} prefetch={false}
                   aria-label={tool.title} aria-describedby={"about-" + tool.slug}>
-                  <img className={s.icon} src={tool.icon} alt="" width="23" height="23" />
+                  <img className={s.icon} src={tool.icon} alt="" width="22" height="22" />
                   <div className={s.text}>
-                    <h3 className={s.name}>{tool.title}</h3>
+                    <div className={s.toolHeader}>
+                      <h3 className={s.name}>{tool.title}</h3>
+                      {tool.version && <span className={s.version}>v{tool.version}</span>}
+                    </div>
                     <span className={s.summary} id={"about-" + tool.slug}>{tool.description}</span>
                   </div>
                 </Link>

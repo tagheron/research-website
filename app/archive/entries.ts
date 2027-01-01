@@ -88,11 +88,11 @@ export function getArchiveEntries(): ArchiveEntry[] {
     category: "Software",
     subcategory: "Productivity",
     summary: "Convert files and combine images, screenshots and documents into PDFs.",
-    description: "Click the birdhouse in the menu bar to open Convert. Drag files into the window, choose an output format for each one and compare file sizes. Switch to Combine to PDF to arrange screenshots, images and documents in a single PDF. Your originals stay intact.",
+    description: "Click the birdhouse in the menu bar to open Convert. Close the window and the birdhouse stays in the menu bar. Drag files into the window, choose an output format for each one and compare file sizes. Switch to Combine to PDF to arrange screenshots, images and documents in a single PDF. Your originals stay intact.",
     date: "2026",
     platform: "macOS",
-    // Convert 3.5.5 DMG SHA-256 8d02f642778031449e2e841f00de44b229b36da6e11e533ba09ee3c7227390c2
-    version: "3.5.5",
+    // Convert 3.5.6 DMG SHA-256 27b4cdd467fd06877e4300cd9d5e6a1140d75295f2b191df509253501f651d6a
+    version: "3.5.6",
     download: {
       path: "/downloads/" + convertFile,
       filename: convertFile,
@@ -176,11 +176,12 @@ export function getArchiveEntries(): ArchiveEntry[] {
     title: "Shelf",
     category: "Software",
     subcategory: "Productivity",
-    summary: "Keep project summaries and reusable prompts in your Mac menu bar.",
-    description: "Save chat summaries in project folders and copy them into your next conversation. Keep reusable prompts in Formats. Shelf stores your text locally on your Mac.",
+    summary: "Keep project summaries and reusable chat formats in your Mac menu bar.",
+    description: "Save chat summaries in project folders and copy them into your next conversation. Save templates in Formats. Shelf stores your text locally on your Mac.",
     date: "2026",
     platform: "macOS",
-    version: "2.0.3",
+    // Shelf 2.0.4 DMG SHA-256 ed7bf4f3b333b1be4c6f238630cc560c590abd0ceaa021683c08b49a0f5109d8
+    version: "2.0.4",
     download: {
       path: "/downloads/" + shelfFile,
       filename: shelfFile,

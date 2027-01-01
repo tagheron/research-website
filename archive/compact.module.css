@@ -14,7 +14,7 @@
 .index ul {margin:0; padding:0; list-style:none}
 .index a {color:inherit; text-decoration:none; cursor:pointer}
 .index a:focus-visible {outline:2px solid var(--accent); outline-offset:5px; border-radius:6px}
-.header {display:flex; align-items:baseline; justify-content:space-between; gap:14px; margin-bottom:30px}
+.header {display:flex; align-items:baseline; justify-content:space-between; gap:14px; margin-bottom:22px}
 .header h1 {font-size:30px; font-weight:600; letter-spacing:-.041em; line-height:1.22}
 .header a {font-size:14px; color:var(--secondary); letter-spacing:-.008em; white-space:nowrap}
 .header a:hover,.card:is(:hover,:focus-visible) .name,.tool:is(:hover,:focus-visible) .name {color:var(--accent)}
@@ -27,7 +27,7 @@
 .art::after {content:""; position:absolute; inset:auto 0 0; height:1px; background:#0c142624}
 .art img {width:100%; height:100%; display:block; object-fit:cover}
 .projects [data-project="perch"] img {transform:scale(1.085); transform-origin:94% 4%}
-.caption {padding:16px 17px 20px}
+.caption {display:flex; flex-direction:column; flex:1; padding:14px 16px 16px}
 .name {font-size:17px; line-height:1.32; font-weight:600; letter-spacing:-.024em}
 .summary {display:block; margin:5px 0 0; font-size:14px; line-height:1.48; letter-spacing:-.004em; color:var(--secondary); text-wrap:pretty}
 .utilities {margin-top:clamp(36px,5.8vh,66px)}
@@ -35,7 +35,7 @@
 .tools {grid-template-columns:repeat(3,minmax(0,1fr))}
 .tools li {border-top:1px solid var(--edge)}
 .tool {display:flex; gap:13px; align-items:flex-start; height:100%; padding:19px 0 14px}
-.icon {display:block; flex:none; width:23px; height:23px; object-fit:contain; opacity:.84}
+.icon {display:block; flex:none; width:22px; height:22px; object-fit:contain; opacity:.84}
 .text {min-width:0}
 .tool .name {font-size:16px; line-height:1.4; letter-spacing:-.018em}
 .tool .summary {margin-top:4px}
@@ -60,8 +60,46 @@
   .header {display:grid; grid-template-columns:1fr auto; gap:12px 3px}
   .header h1 {font-size:clamp(21px,6vw,26px)}
   .header a {font-size:13px}
-  .jump {display:block; grid-column:1/-1; justify-self:start}
+  .index .jump {display:block; width:fit-content; font-size:13px; color:var(--secondary); margin-bottom:17px}
   .projects {grid-template-columns:1fr}
   .caption {padding:15px 17px 18px}
   .utilities {margin-top:36px}
+}
+.controls {display:flex; justify-content:space-between; align-items:flex-end; gap:12px; border-bottom:1px solid var(--edge); margin:0 0 24px}
+.subjects {display:flex; gap:clamp(18px,2vw,28px); flex-wrap:wrap}
+.subjects button,.sort {appearance:none; display:inline-flex; align-items:center; border:0; background:transparent; font:inherit; font-size:14px; letter-spacing:-.006em; color:var(--secondary); padding:9px 0 12px; cursor:pointer; position:relative}
+.subjects button[aria-pressed="true"],.subjects button:hover,.sort:hover,.sort:focus-within {color:var(--ink)}
+.subjects button[aria-pressed="true"] {font-weight:600}
+.subjects button[aria-pressed="true"]::after {position:absolute; content:""; height:2px; inset:auto 0 -1px; background:currentColor}
+.sort {gap:7px; justify-content:flex-end; white-space:nowrap}
+.sort select {opacity:0; position:absolute; inset:0; width:100%; height:100%; cursor:pointer; font-size:16px}
+.sort:focus-within,.subjects button:focus-visible {outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
+.notice {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap}
+.index [hidden] {display:none}
+.category,.meta,.version {font-size:12px; color:#69706d; letter-spacing:.005em; line-height:1.45}
+.category {display:block; margin-bottom:5px}
+.meta {display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-top:auto; padding-top:16px; font-variant-numeric:tabular-nums}
+.toolHeader {display:flex; align-items:baseline; gap:9px}
+.tools [data-tool="shelf"] .icon {transform:scale(.89)}
+@media (max-width:640px) {
+  .header {margin-bottom:15px}
+  .controls {margin-bottom:18px}
+  .subjects {gap:0 16px}
+  .subjects button,.sort {font-size:13px}
+}
+@media (max-width:525px) {
+  .collection {position:relative}
+  .controls {align-items:stretch; flex-direction:column; gap:0; border-bottom:0; margin:0 0 16px}
+  .subjects {justify-content:space-between; gap:0 8px; border-bottom:1px solid var(--edge)}
+  .subjects button {font-size:clamp(11px,3.2vw,13px); letter-spacing:-.01em}
+  .sort {align-self:flex-end; padding:12px 0 0; font-size:13px}
+  .controls:has(~ .jump) {margin-bottom:0}
+  .index .jump {margin:-20px 0 17px; width:fit-content}
+}
+@media (max-width:370px) {
+  .subjects {gap:0 11px; justify-content:flex-start}
+}
+@media (scripting:none) {
+  .controls {display:none}
+  .index .jump {margin-top:0}
 }

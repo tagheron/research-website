@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Shelf · Interactive demo</title>
+<title>Shelf 2.0.4 · Interactive demo</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#1d1f24;--quiet:#626670;--rule:rgba(32,41,52,.135);--bar:28px;--gap:13px;--size:282px;--height:310px;--blue:#087ef5;--pos:50%;font:13px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -30,7 +30,7 @@ svg{display:block;flex:none;width:16px;height:16px;fill:none;stroke:currentColor
 .right .battery{width:25px;height:14px;margin-left:0}
 #time{font-variant-numeric:tabular-nums}
 #tray{height:calc(100% - 2px);border-radius:6px;width:35px;margin-right:-6px;transition:background .12s}
-#tray svg{width:20px;height:18px;stroke-width:1.8}
+#tray svg{width:18px;height:16px;fill:currentColor;stroke:none}
 #tray[aria-expanded=true]{background:rgba(24,32,49,.15)}
 #tray:hover{background:rgba(24,32,49,.1)}
 #tray:active{background:rgba(24,32,49,.2)}
@@ -237,7 +237,7 @@ dialog button{margin-left:auto}
    <path d="M1.3 11.6h10c1.1 0 1.58-.23 2.45-.97l.85-.75c.53-.49 1-.68 1.73-.68h6.8" stroke="#fff" stroke-opacity=".42" stroke-width=".8" fill="none"/>
   </g>
  </symbol>
- <symbol id="i-shelf" viewBox="0 0 20 18"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4.45 3.65Q4.45 1.8 6.3 1.8h7.4q1.85 0 1.85 1.85v12.1q0 .65-.56.27L10 12.6l-4.99 3.42q-.56.38-.56-.27Z"/></symbol>
+ <symbol id="i-shelf" viewBox="0 0 20 18"><path fill="currentColor" stroke="none" d="M4 3.2Q4 1 6.2 1h7.6Q16 1 16 3.2v12.65c0 .95-.88 1.36-1.61.85l-3.94-2.83q-.45-.32-.9 0L5.61 16.7c-.73.51-1.61.10-1.61-.85Z"/></symbol>
  <symbol id="i-reveal" viewBox="0 0 24 24"><path d="M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M14 3h7v7m0-7L10 14" stroke-width="1.95"/></symbol>
  <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9ZM13 2v7h7M8 14h8M8 17.5h5"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.3 15.3 6 6"/></symbol>
