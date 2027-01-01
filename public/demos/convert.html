@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>Convert 3.5.1 · Interactive demo</title>
+<title>Convert 3.5.3 · Interactive demo</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;font:13px/1.25 -apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;color:#212123;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;--sub:#69696e;--line:#d5d5d8;--blue:#0876eb}
@@ -216,7 +216,11 @@ main.zoomed{width:min(calc(100% - 36px),890px)}
 #contents .field select{margin-left:auto;min-width:129px}
 #contents .field{margin:10px 0}
 .results div{cursor:default}.results small.failed{color:#bf2727}
-#autoMenu .spin{animation:rotate 1.5s linear infinite}
+#autoMenu svg,#auto svg,#autoDrop>svg{stroke-width:1.9}
+#auto svg{width:15px;height:14px}
+#autoDrop>svg{width:28px;height:26px}
+#autoMenu .marker{display:grid;place-content:center;border-radius:50%;height:11px;min-width:11px;line-height:1;font-size:9px;font-weight:650;color:white;background:#237444}
+#autoMenu .marker.error{background:#b83824}
 @media(max-width:880px){
  #workspace{padding:11px 0;align-content:center;gap:13px}
  #desktop{position:relative;inset:auto;flex-direction:row;gap:2px;justify-content:center;align-items:end;max-width:100%}
@@ -313,7 +317,7 @@ main.zoomed{width:min(calc(100% - 36px),890px)}
 </style>
 </head>
 <body>
-<div class="mac-menu"><div><svg class="brand" width="15" height="18" viewBox="0 0 27 32" style="fill:currentColor;stroke:none"><path d="M22 17a7 7 0 0 1 4-6c-4-6-10-3-12-2-2.7-.1-3.6-2-7-1C-4 11 .3 24 5 30c3 4 5 0 9 0s6 4 9-1a19 19 0 0 0 3.3-6A7 7 0 0 1 22 17M21 0c-4 0-7 3-7 7 4 0 7-3 7-7"/></svg><button id="appMenu"><strong>Convert</strong></button><button id="fileMenu">File</button><button id="editMenu">Edit</button><button class="window-name" id="windowMenu">Window</button><button class="help" id="helpMenu">Help</button></div><div class="mac-status"><button title="Auto Drop" id="autoMenu" aria-label="Auto Drop menu" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M4 21h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><svg style="stroke-width:1" width="23" height="15" viewBox="0 0 26 14" fill="none" stroke="currentColor"><rect x=".6" y=".8" width="22" height="12" rx="3" opacity=".8"/><rect x="2.6" y="2.8" width="17" height="8" rx="1.45" fill="currentColor" stroke="none"/><path d="M24 5q3 2 0 4" fill="currentColor" stroke="none"/></svg>
+<div class="mac-menu"><div><svg class="brand" width="15" height="18" viewBox="0 0 27 32" style="fill:currentColor;stroke:none"><path d="M22 17a7 7 0 0 1 4-6c-4-6-10-3-12-2-2.7-.1-3.6-2-7-1C-4 11 .3 24 5 30c3 4 5 0 9 0s6 4 9-1a19 19 0 0 0 3.3-6A7 7 0 0 1 22 17M21 0c-4 0-7 3-7 7 4 0 7-3 7-7"/></svg><button id="appMenu"><strong>Convert</strong></button><button id="fileMenu">File</button><button id="editMenu">Edit</button><button class="window-name" id="windowMenu">Window</button><button class="help" id="helpMenu">Help</button></div><div class="mac-status"><button title="Open Convert" id="autoMenu" aria-label="Open Convert" aria-expanded="false"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5H17.5L14 2M18 12.5H2.5L6 16"/></svg></button><svg style="stroke-width:1" width="23" height="15" viewBox="0 0 26 14" fill="none" stroke="currentColor"><rect x=".6" y=".8" width="22" height="12" rx="3" opacity=".8"/><rect x="2.6" y="2.8" width="17" height="8" rx="1.45" fill="currentColor" stroke="none"/><path d="M24 5q3 2 0 4" fill="currentColor" stroke="none"/></svg>
 <svg style="stroke-width:2.5" width="17" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 5Q9-2 17 5M4 8.6Q9 4.2 14 8.6M6.7 12Q9 10 11.3 12"/><path d="m7 12 2 2.5L11 12" fill="currentColor" stroke="none"/></svg>
 <svg style="stroke-width:2" width="16" height="16" viewBox="0 0 18 18" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="7.5" cy="7" r="5.4"/><path d="m11.8 11.5 4.6 4.6"/></svg>
 <svg style="stroke-width:1.5" width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.4" y="1.5" width="15.2" height="5" rx="2.5"/><circle cx="4.2" cy="4" r="1.6" stroke="none" fill="currentColor"/><rect x="1.4" y="9.5" width="15.2" height="5" rx="2.5" fill="currentColor"/><circle cx="13.6" cy="12" r="1.65" stroke="none" fill="#61738a"/></svg><span><span class="when">Mon Dec 28&#160;&#160;</span><span id="time">9:41 AM</span></span></div></div>
@@ -323,7 +327,7 @@ main.zoomed{width:min(calc(100% - 36px),890px)}
 <section class="window" id="window">
 <header id="titlebar"><span class="lights"><button id="close" title="Close" aria-label="Close window"></button><button id="min" title="Minimize" aria-label="Minimize window"></button><button id="zoom" title="Zoom" aria-label="Zoom window"></button></span><span id="title">Convert</span></header>
 <div class="toolbar"><div class="mode" role="group" aria-label="Task"><button id="convert" aria-pressed="false">Convert</button><button id="combine" aria-pressed="true">Combine to PDF</button></div>
-<button id="auto" class="control" title="Open Auto Drop"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M4 21h16" stroke-width="2"/></svg>Auto Drop…</button></div>
+<button id="auto" class="control" title="Open Auto Drop"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5H17.5L14 2M18 12.5H2.5L6 16"/></svg>Auto Drop…</button></div>
 <div class="drop" id="normalDrop">
 <svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><path d="M7 2h10l7 7v16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Z M17 2v5a2 2 0 0 0 2 2h5M14 12v11m-4.5-4.5L14 23l4.5-4.5"/></svg>
 <div><strong>Drop files here</strong><small id="hint">PDFs, screenshots, images &amp; documents</small></div>
@@ -341,8 +345,8 @@ main.zoomed{width:min(calc(100% - 36px),890px)}
  <small id="presetHint"></small>
 </div>
 <div id="autoDrop" class="drop" hidden>
- <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M4 21h16" stroke-width="1.5"/></svg>
- <div><strong>Drop here or on Convert in the menu bar</strong><small>Starts immediately. Select a result for details.</small></div>
+ <svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5H17.5L14 2M18 12.5H2.5L6 16"/></svg>
+ <div><strong>Drop here or on the menu bar arrows</strong><small>Starts immediately. Select a result for details.</small></div>
  <button id="choose" class="control">Choose files…</button>
 </div>
 <div class="queue" id="autoQueue" hidden>
@@ -356,7 +360,7 @@ main.zoomed{width:min(calc(100% - 36px),890px)}
 </section>
 <div class="notice"><span id="noticeText">Sample files only</span><span aria-hidden="true">·</span><button id="reset" aria-label="Reset demo" title="Reset demo"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6a6 6 0 1 1 .6 5M2 2v4h4"/></svg>Reset demo</button></div>
 </main>
-<aside id="desktop" aria-label="Sample desktop files. Click a file for Auto Drop or drag it to the window or menu bar.">
+<aside id="desktop" aria-label="Sample files. Tap a file to convert it, or drag it to the window or the two arrows in the menu bar.">
  <button draggable="true" class="fileIcon" data-id="5" title="Try Auto Drop with Yosemite.png">
  <span class="art landscape"></span><span>Yosemite.png</span></button>
  <button draggable="true" class="fileIcon" data-id="8" title="Try Auto Drop with Recording.wav">
@@ -616,8 +620,9 @@ function statusSummary(){
 }
 function feedback(){
  const pending=pendingJobs(),failed=historyRows.some(f=>f.status==='failed'),ok=latest();
- $('autoMenu').innerHTML=pending?'<svg class="spin" width="16" height="16" viewBox="0 0 24 24"><path d="M5 6A9 9 0 0 1 21 12M3 12A9 9 0 0 0 19 18M21 6v6h-6M3 18v-6h6" stroke-width="2"/></svg>'+pending:failed?'<svg width="17" height="17" viewBox="0 0 24 24"><path d="M12 2 1 21h22ZM12 9v5m0 3v.5" stroke-width="2"/></svg>':ok?'<svg width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3.5 3.5L17 9" stroke-width="2"/></svg>':menuIcon;
- $('autoMenu').title='Auto Drop · '+presets[activePreset]+' · '+statusSummary();
+ $('autoMenu').innerHTML=menuIcon+(pending?String(pending):failed?'<span class="marker error" aria-hidden="true">!</span>':ok?'<span class="marker" aria-hidden="true">✓</span>':'');
+ $('autoMenu').title='Open Convert · '+presets[activePreset]+' · '+statusSummary()+'\nDrop files here to start. Right-click or Control-click for options.';
+ $('autoMenu').setAttribute('aria-label','Open Convert · '+statusSummary());
  $('autoStatus').textContent=statusSummary();
  $('showLatest').disabled=!ok;
  $('clearFinished').disabled=historyRows.length===pending;
@@ -752,7 +757,7 @@ function popup(button,items){
  pop.style.top=rect.bottom+2+'px';
 }
 function help(){
- openSheet('Convert 3.5.1','<p>Click a desktop file or drag it to the arrow in the menu bar. Change the preset in Auto Drop to compress media or make ZIP archives.</p><p>Use Combine to PDF to arrange samples. In Convert, choose a format for each row.</p><p>This demo uses only its own samples. It never reads files or clipboard contents.</p>',[['Reset demo',reset,'left'],['Done',null,'primary']]);
+ openSheet('Convert 3.5.3','<p>Click the arrows to open Convert. Choose Auto Drop in the window. Drop a sample on the arrows to start a conversion. Right-click or Control-click for quick options. Change the preset in Auto Drop to compress media or make ZIP archives.</p><p>Use Combine to PDF to arrange samples. In Convert, choose a format for each row.</p><p>This demo uses only its own samples. It never reads files or clipboard contents.</p>',[['Reset demo',reset,'left'],['Done',null,'primary']]);
 }
 const tasks=()=>[['Convert',()=>task('convert'),'⌘1'],['Combine to PDF',()=>task('combine')],['Auto Drop…',()=>task('auto'),'⌘2']];
 $('appMenu').onclick=()=>popup($('appMenu'),[['About Convert',help],null,['Reset demo',reset],[app.hidden?'Show Convert':'Hide Convert',app.hidden?openApp:hideWindow]]);
@@ -760,12 +765,21 @@ $('fileMenu').onclick=()=>popup($('fileMenu'),[['Add sample files…',()=>{openA
 $('editMenu').onclick=()=>popup($('editMenu'),[['Paste sample screenshot',()=>{openApp();pasteSample()},'⌘V'],['Reset demo',reset]]);
 $('windowMenu').onclick=()=>popup($('windowMenu'),[['Minimize',app.hidden?null:hideWindow],['Zoom',()=>{openApp();zoom()}],null,...tasks()]);
 $('helpMenu').onclick=help;
-$('autoMenu').onclick=()=>popup($('autoMenu'),[
+$('autoMenu').onclick=e=>{
+ if(e.ctrlKey){autoOptions(e);return}
+ hidePopup();task(combine?'combine':'convert');
+};
+$('autoMenu').oncontextmenu=autoOptions;
+function autoOptions(e){
+ e.preventDefault();
+ if(popupButton===$('autoMenu'))return;
+ popup($('autoMenu'),[
  'Auto Drop · '+statusSummary(),['Show Auto Drop…',()=>task('auto')],['Reveal latest in Finder',latest()?()=>showItem(latest()):null],...(pendingJobs()>1?[['Cancel waiting',cancelWaiting]]:[]),null,
  ...Object.entries(presets).map(([k,v])=>[v,()=>setPreset(k),'',k===activePreset]),
  ...(activePreset==='convert'?[['Output formats…',setFormats]]:[]),['Save to…',changeDestination],null,
  ['Try three files',()=>enqueue([5,8,7])],['Open Convert & Combine…',()=>task(combine?'combine':'convert')]
 ]);
+}
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#popup,.mac-menu button'))hidePopup()});
 let move;
 $('titlebar').onpointerdown=e=>{
@@ -789,13 +803,49 @@ function targetFor(e){
  if(held===null||$('sheet').open)return;
  return e.target.closest('#autoMenu,.drop,.queue');
 }
+function sampleInto(el,id){
+ if(el.id==='autoMenu'||auto)enqueue([id],el.id!=='autoMenu');
+ else if(available().includes(id)){list().push(file(id));saved='';render();$('rows').scrollTop=$('rows').scrollHeight}
+ else $('summary').textContent=list().some(f=>f.id===id)?'Already in list':'Try Convert or Auto Drop';
+}
 document.querySelectorAll('.fileIcon').forEach(el=>{
- el.onclick=()=>enqueue([+el.dataset.id]);
- el.ondragstart=e=>{
-  held=+el.dataset.id;e.dataTransfer.effectAllowed='copy';e.dataTransfer.setData('text/plain','Sample '+held);
-  el.classList.add('grabbed');$('autoMenu').classList.add('lure');
+ const id=Number(el.dataset.id);
+ el.draggable=false;
+ el.style.cssText+=';touch-action:none;-webkit-user-drag:none;user-select:none';
+ el.ondragstart=e=>e.preventDefault();
+ let press,ghost,skipClick=false;
+ function resetPointer(){press=null;ghost?.remove();ghost=null;endSampleDrag()}
+ function hit(e){
+  const found=document.elementFromPoint(e.clientX,e.clientY)?.closest('#autoMenu,.drop,.queue');
+  if(found)return found;
+  const r=$('autoMenu').getBoundingClientRect();
+  if(e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=0&&e.clientY<=r.bottom+6)return $('autoMenu');
+ }
+ el.onclick=e=>{if(!skipClick||e.detail===0)enqueue([id]);skipClick=false};
+ el.onpointerdown=e=>{
+  if(e.button!==0||!e.isPrimary||$('sheet').open)return;
+  skipClick=false;press={id:e.pointerId,x:e.clientX,y:e.clientY};
+  el.setPointerCapture(e.pointerId);
  };
- el.ondragend=endSampleDrag;
+ el.onpointermove=e=>{
+  if(!press||e.pointerId!==press.id)return;
+  if(!ghost){
+   if(Math.hypot(e.clientX-press.x,e.clientY-press.y)<4)return;
+   skipClick=true;
+   ghost=el.cloneNode(true);ghost.removeAttribute('id');ghost.setAttribute('aria-hidden','true');
+   ghost.style.cssText='position:fixed;pointer-events:none;opacity:.83;z-index:9999;transform:scale(.8);transform-origin:top left';
+   document.body.append(ghost);el.classList.add('grabbed');$('autoMenu').classList.add('lure');
+  }
+  ghost.style.left=(e.clientX+5)+'px';ghost.style.top=(e.clientY+8)+'px';
+  document.querySelectorAll('.accept').forEach(n=>n.classList.remove('accept'));hit(e)?.classList.add('accept');
+ };
+ el.onpointerup=e=>{
+  if(!press||press.id!==e.pointerId)return;
+  const isDrag=ghost||Math.hypot(e.clientX-press.x,e.clientY-press.y)>=4;
+  const dest=isDrag&&hit(e);skipClick=!!isDrag;resetPointer();
+  if(dest)sampleInto(dest,id);
+ };
+ el.onlostpointercapture=el.onpointercancel=()=>{if(press)resetPointer()};
 });
 window.addEventListener('dragover',e=>{
  e.preventDefault();unmark();
