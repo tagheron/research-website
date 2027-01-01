@@ -87,12 +87,12 @@ export function getArchiveEntries(): ArchiveEntry[] {
     title: "Convert",
     category: "Software",
     subcategory: "Productivity",
-    summary: "Drop files on the menu bar to convert or compress them in the background.",
-    description: "Click the birdhouse in the menu bar to open Convert. Drag files onto it to start Auto Drop. Right-click to choose a preset, quality and destination. Convert keeps your originals and shows how file sizes change. You can also combine screenshots, photos and documents into a single PDF.",
+    summary: "Convert files and combine images, screenshots and documents into PDFs.",
+    description: "Click the birdhouse in the menu bar to open Convert. Drag files into the window, choose an output format for each one and compare file sizes. Switch to Combine to PDF to arrange screenshots, images and documents in a single PDF. Your originals stay intact.",
     date: "2026",
     platform: "macOS",
-    // Convert 3.5.4 DMG SHA-256 ae33e806fe52044fa174b59709037a6ecdea19ac760413e1af15fabf66345871
-    version: "3.5.4",
+    // Convert 3.5.5 DMG SHA-256 8d02f642778031449e2e841f00de44b229b36da6e11e533ba09ee3c7227390c2
+    version: "3.5.5",
     download: {
       path: "/downloads/" + convertFile,
       filename: convertFile,
@@ -105,7 +105,7 @@ export function getArchiveEntries(): ArchiveEntry[] {
     preview: {
       src: "/archive-previews/convert.webp",
       cardSrcSet: "/archive-previews/convert-480.webp 480w, /archive-previews/convert-960.webp 960w, /archive-previews/convert.webp 2400w",
-      alt: "Convert’s PDF combiner with sample files on the desktop",
+      alt: "Convert’s file conversion window with sample files on the desktop",
       width: 2400, height: 1600,
     },
     photos: [],

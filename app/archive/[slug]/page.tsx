@@ -70,7 +70,7 @@ export default async function ArchiveEntryPage({ params }: Props) {
               <>Interactive demo · Sample files only. {({
                 cabinet: "Search for Dunes in Drives, then try a blocked eject or compare destinations in Space plan.",
                 perch: "Turn on Context groups, then switch the active app to see its group appear first.",
-                convert: "Click Recording.wav to try Auto Drop and see how much smaller the MP3 is.",
+                convert: "Click Recording.wav and choose Convert, or try reordering files in Combine to PDF.",
                 shelf: "Click the outlined bookmark. Open Transit atlas and read Station labels, or try Session handoff in Formats.",
                 pad: "Click the couch icon to open Pad. Drag a sample file into the tray, then drag the group into Project.",
               } as Record<string, string>)[entry.slug]}{" "}

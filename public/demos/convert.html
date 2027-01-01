@@ -22,7 +22,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
-<title>Convert 3.5.4 · Interactive demo</title>
+<title>Convert 3.5.5 · Interactive demo</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;font:13px/1.25 -apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;color:#212123;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;--sub:#69696e;--line:#d5d5d8;--blue:#0876eb}
@@ -145,10 +145,9 @@ body{padding-top:8px;padding-bottom:8px}
 
 .mac-menu{position:relative;z-index:10}
 .mac-menu,.mac-dock{box-sizing:border-box}
-#autoMenu,.mac-dock button{pointer-events:auto;cursor:pointer;display:grid;place-items:center;padding:0;border:none;background:none;color:inherit}
-#autoMenu{height:100%;min-height:24px;min-width:31px;border-radius:6px;margin-right:-6px;display:flex;justify-content:center;gap:3px}
-#autoMenu:hover,#autoMenu[aria-expanded=true]{background:#20293322}
-#autoMenu.accept{color:white;background:#007aff}
+#birdhouse,.mac-dock button{pointer-events:auto;cursor:pointer;display:grid;place-items:center;padding:0;border:none;background:none;color:inherit}
+#birdhouse{height:100%;min-height:24px;min-width:31px;border-radius:6px;margin-right:-6px;display:flex;justify-content:center;gap:3px}
+#birdhouse:hover,#birdhouse[aria-expanded=true]{background:#20293322}
 .mac-dock button:hover{transform:translateY(-3px) scale(1.07)}
 @media(max-width:380px){.mac-menu .mac-status>svg:first-of-type{display:none}.mac-menu{padding:0 9px}.mac-menu>div,.mac-menu .mac-status{gap:7px}}
 @media(max-height:470px){.mac-dock{display:none}}
@@ -158,9 +157,7 @@ body{grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);paddin
 .mac-menu>div:first-child button:hover:before,.mac-menu>div:first-child button[aria-expanded=true]:before{content:'';position:absolute;z-index:-1;inset:-1px -8px;background:#09244023;border-radius:6px}
 #workspace{width:100%;height:100%;min-width:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:16px 0}
 main{position:relative;width:min(calc(100% - 28px),570px);margin:0;z-index:2;transform:translate(var(--x,0px),var(--y,0px))}
-main.auto{width:min(calc(100% - 28px),625px)}
 .window{height:clamp(335px,calc(100svh - 170px),404px);background:linear-gradient(178deg,#f9f9fbe8,#ededf0f8),#eeeff3;border-radius:16px;box-shadow:0 0 0 1px #0003,0 24px 58px -9px #020b1e67,0 4px 12px #020b1e23,inset 0 1px 0 #fff;grid-template-rows:31px 26px 76px minmax(0,1fr) 32px}
-.auto .window{height:clamp(354px,calc(100svh - 170px),454px);grid-template-rows:31px 26px auto 72px minmax(0,1fr) 29px}
 main.zoomed{width:min(calc(100% - 36px),890px)}
 .zoomed .window{height:clamp(345px,calc(100svh - 172px),680px)}
 #titlebar{touch-action:none}
@@ -169,36 +166,9 @@ main.zoomed{width:min(calc(100% - 36px),890px)}
 .lights button:nth-child(3){background:#28c840}
 .lights:hover #close:before{content:'×'}.lights:hover #min:before{content:'−'}.lights:hover #zoom:before{content:'↗';font-size:9px}
 .toolbar{display:flex;justify-content:center;align-items:stretch;gap:13px}
-#auto{display:flex;gap:5px;align-items:center}
-#auto[aria-pressed=true]{background:#087afa;color:white}
-.auto .mode button{background:none;box-shadow:none}
-.auto #normalDrop,.auto .queue:not(#autoQueue),.auto footer:not(#autoFooter){display:none}
 .drop{cursor:pointer}
 .drop:hover{border-color:#afb2b7}
 .window .accept,.drop.accept,.queue.accept{box-shadow:0 0 0 2px #1080fb,inset 0 0 0 2px #1080fb}
-.bar{display:flex;gap:8px;align-items:center}
-#folder{margin-left:auto;overflow:hidden;text-overflow:ellipsis}
-.bar select{width:auto;max-width:100%;padding-right:25px}
-#presetHint{margin:7px 0 0 2px;font-size:11px;letter-spacing:-.008em}
-#autoDrop strong{font-size:14px}
-#autoQueue .heading,#autoRows>div{display:grid;grid-template-columns:minmax(0,1fr) 88px minmax(125px,.56fr);gap:8px;padding:0 15px;align-items:center}
-#autoQueue .heading span{width:auto}
-#autoRows{flex:1;overflow:auto;scrollbar-width:thin}
-#autoRows>div{min-height:39px;font-size:12px}
-#autoRows>div+div{border-top:1px solid #ededee}
-#autoRows>div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#autoRows>div button{text-align:left;overflow:hidden;text-overflow:ellipsis;color:var(--sub);white-space:nowrap}
-#autoRows>div button.saved{color:#1f7f3a}
-#autoRows>div button.failed{color:#bd252f}
-#autoRows>div button:disabled{opacity:1}
-#autoRows>div button:not(:disabled):hover{text-decoration:underline}
-#autoRows .kind{color:var(--sub);font-size:11px}
-#autoRows .working:before{width:9px;height:9px;display:inline-block;border-radius:50%;border:1.5px solid #007aff42;border-top-color:#007aff;vertical-align:middle;margin-right:6px;content:"";animation:rotate .75s linear infinite}
-@keyframes rotate{to{transform:rotate(360deg)}}
-#autoFooter{gap:8px}
-#autoStatus{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#autoQueue #autoRows .empty{display:grid;grid-template-columns:1fr;place-content:center}
-#autoRows .empty button{color:#0873e7;justify-self:center}
 .notice{margin-top:13px;gap:8px;font-size:11.5px;color:white;text-shadow:0 1px 2px #000d,0 0 6px #000b,0 0 12px #0017}
 #desktop{display:flex;position:absolute;right:clamp(8px,1.7vw,27px);top:19px;z-index:1;flex-direction:column;align-items:center;gap:20px}
 .fileIcon{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:5px;color:white;min-height:72px;width:104px;cursor:grab;-webkit-user-drag:element}
@@ -228,16 +198,12 @@ main.zoomed{width:min(calc(100% - 36px),890px)}
 #popup button:hover:not(:disabled),#popup button:focus-visible{background:#0879ed;color:white;outline:none}
 #popup button:hover:not(:disabled) span{color:white}
 #popup hr{border:none;border-top:1px solid #14141921;margin:4px 7px}
-#autoMenu,.mac-menu>div:first-child button{touch-action:manipulation}
-#autoMenu.lure{background:#0979f1;color:white}
+#birdhouse,.mac-menu>div:first-child button{touch-action:manipulation}
 #restore{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 4px 18px #0004;background:#ffffffda;padding:9px 16px;z-index:1}
 #contents .field select{margin-left:auto;min-width:129px}
 #contents .field{margin:10px 0}
 .results div{cursor:default}.results small.failed{color:#bf2727}
-#autoMenu svg,#auto svg,#autoDrop>svg{fill:currentColor;stroke:none;width:20px;height:18px;pointer-events:none}
-#auto svg{width:15px;height:14px}
-#autoMenu .marker{display:grid;place-content:center;border-radius:50%;height:11px;min-width:11px;line-height:1;font-size:9px;font-weight:650;color:white;background:#237444}
-#autoMenu .marker.error{background:#b83824}
+#birdhouse svg{fill:currentColor;stroke:none;width:20px;height:18px;pointer-events:none}
 @media(max-width:880px){
  #workspace{padding:11px 0;align-content:center;gap:13px}
  #desktop{position:relative;inset:auto;flex-direction:row;gap:2px;justify-content:center;align-items:end;max-width:100%}
@@ -249,7 +215,6 @@ main.zoomed{width:min(calc(100% - 36px),890px)}
  .music:before{width:8px;height:8px}
  .art b{font-size:6px}
  .window{height:clamp(316px,calc(100svh - 209px),402px)}
- .auto .window{height:clamp(340px,calc(100svh - 209px),440px)}
  .zoomed .window{height:clamp(330px,calc(100svh - 204px),650px)}
  body.closed #desktop{position:absolute;bottom:40px;inset:auto auto 40px}
 }
@@ -258,52 +223,26 @@ main.zoomed{width:min(calc(100% - 36px),890px)}
  .notice{margin-top:8px}
  .window,.zoomed .window{height:clamp(300px,calc(100svh - 137px),399px);gap:7px;padding-bottom:9px;grid-template-rows:26px 26px 61px minmax(0,1fr) 30px}
  .row{min-height:43px}
- .auto .window{height:clamp(318px,calc(100svh - 137px),436px);grid-template-rows:26px 26px auto 60px minmax(0,1fr) 27px}
  #desktop{gap:9px;top:10px}
- .bar{gap:6px}
 }
 @media(max-width:880px) and (max-height:595px){
  #desktop{gap:1px;top:auto}
  .window,.zoomed .window{height:clamp(295px,calc(100svh - 178px),392px)}
- .auto .window{height:clamp(305px,calc(100svh - 178px),414px)}
 }
 @media(max-width:580px){
- main,main.auto,main.zoomed{width:calc(100% - 20px)}
+ main,main.zoomed{width:calc(100% - 20px)}
  .toolbar{gap:7px}
  .mode button{padding:0 9px}
- .auto .window{gap:8px;padding:0 10px 10px;grid-template-rows:29px 27px auto 64px minmax(0,1fr) 30px}
- #autoDrop strong{font-size:13px;display:block;line-height:1.2}
- #autoDrop small{font-size:10px}
- #autoDrop>svg{display:none}
  .drop{gap:6px;padding:0 9px}
  .drop strong{font-size:14px}
  .lights{gap:6px}
  .lights button{height:10px;width:10px}
- .bar{gap:7px;display:grid;grid-template-columns:1fr 1fr}
- .bar select{width:100%}
- #folder{margin-left:0}
- #presetHint{font-size:10px;line-height:1.23;margin:7px 1px 0;text-wrap:balance}
- #autoQueue .heading,#autoRows>div{grid-template-columns:minmax(0,1fr) 61px minmax(85px,.82fr);padding:0 8px;gap:5px}
- #autoRows>div,#autoRows .kind{font-size:11px}
- #autoFooter{gap:5px}
- #autoFooter button{font-size:11px;padding:3px 6px}
- #autoStatus{font-size:10px}
- #autoFooter:has(#cancelWaiting:not([hidden])) #autoStatus{display:none}
  .notice{font-size:11px;gap:5px}
  .fileIcon span:last-child{font-size:10px}
 }
-@media(max-width:580px) and (max-height:635px){
- .auto .window{gap:5px;grid-template-rows:24px 24px auto 54px minmax(0,1fr) 24px}
- #autoDrop small{display:none}
- #autoQueue .heading{min-height:18px}
- #autoRows>div{min-height:29px}
- .bar{gap:4px}
- #presetHint{font-size:9px;margin-top:5px}
-}
 @media(max-width:355px){
  .toolbar{gap:5px}
- .mode button,#auto{font-size:11px;padding:0 6px}
- .bar select{font-size:11px}
+ .mode button{font-size:11px;padding:0 6px}
  .fileIcon span:last-child{font-size:9px}
  .notice{font-size:10px}
  footer button{padding:3px 6px!important;font-size:11px!important}
@@ -313,28 +252,22 @@ main.zoomed{width:min(calc(100% - 36px),890px)}
  body{grid-template-rows:auto 1fr}
  #workspace{gap:6px}
  .window,.zoomed .window{min-height:251px;height:calc(100svh - 139px)}
- .auto .window{min-height:288px;height:calc(100svh - 133px)}
  .mac-menu{height:23px}
  #desktop{gap:4px}
- .auto #autoQueue .empty{font-size:11px;gap:4px}
 }
-@media(max-height:419px) and (max-width:880px){#desktop{display:none}.window,.auto .window,.zoomed .window{height:calc(100svh - 68px);min-height:264px}}
+@media(max-height:419px) and (max-width:880px){#desktop{display:none}.window,.zoomed .window{height:calc(100svh - 68px);min-height:264px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .measured{padding:7px 0}.measured strong{font-size:11px;font-weight:500;color:#55565a}
 .results div.measured small{white-space:normal;word-break:normal;overflow-wrap:normal;margin-top:2px}
-#autoQueue .heading,#autoRows>div{grid-template-columns:minmax(0,1fr) 82px minmax(222px,1.22fr)}
-#autoRows>div button.saved{color:#226840;font-size:11.5px;white-space:normal;line-height:1.23}
 @media(max-width:580px){
- #autoQueue .heading,#autoRows>div{grid-template-columns:minmax(0,1fr) 56px minmax(104px,.92fr)}
- #autoRows>div button.saved{font-size:10.5px;text-wrap:balance}
  .batch .row{padding-top:4px;padding-bottom:4px}
  .batch .done{display:none}
 }
 </style>
 </head>
 <body>
-<div class="mac-menu"><div><svg class="brand" width="15" height="18" viewBox="0 0 27 32" style="fill:currentColor;stroke:none"><path d="M22 17a7 7 0 0 1 4-6c-4-6-10-3-12-2-2.7-.1-3.6-2-7-1C-4 11 .3 24 5 30c3 4 5 0 9 0s6 4 9-1a19 19 0 0 0 3.3-6A7 7 0 0 1 22 17M21 0c-4 0-7 3-7 7 4 0 7-3 7-7"/></svg><button id="appMenu"><strong>Convert</strong></button><button id="fileMenu">File</button><button id="editMenu">Edit</button><button class="window-name" id="windowMenu">Window</button><button class="help" id="helpMenu">Help</button></div><div class="mac-status"><button title="Open Convert" id="autoMenu" aria-label="Open Convert" aria-expanded="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M18.185 17h1.815a1 1 0 1 1 0 2h-7v3a1 1 0 1 1-2 0v-3h-7a1 1 0 1 1 0-2h1.815l-1.365-8h-1.45a1 1 0 0 1-.583-1.812l7.834-5.625a3 3 0 0 1 3.498 0l7.834 5.625a1 1 0 0 1-.583 1.812h-1.45zM9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0z"/></svg></button><svg style="stroke-width:1" width="23" height="15" viewBox="0 0 26 14" fill="none" stroke="currentColor"><rect x=".6" y=".8" width="22" height="12" rx="3" opacity=".8"/><rect x="2.6" y="2.8" width="17" height="8" rx="1.45" fill="currentColor" stroke="none"/><path d="M24 5q3 2 0 4" fill="currentColor" stroke="none"/></svg>
+<div class="mac-menu"><div><svg class="brand" width="15" height="18" viewBox="0 0 27 32" style="fill:currentColor;stroke:none"><path d="M22 17a7 7 0 0 1 4-6c-4-6-10-3-12-2-2.7-.1-3.6-2-7-1C-4 11 .3 24 5 30c3 4 5 0 9 0s6 4 9-1a19 19 0 0 0 3.3-6A7 7 0 0 1 22 17M21 0c-4 0-7 3-7 7 4 0 7-3 7-7"/></svg><button id="appMenu"><strong>Convert</strong></button><button id="fileMenu">File</button><button id="editMenu">Edit</button><button class="window-name" id="windowMenu">Window</button><button class="help" id="helpMenu">Help</button></div><div class="mac-status"><button title="Open Convert" id="birdhouse" aria-label="Open Convert" aria-expanded="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M18.185 17h1.815a1 1 0 1 1 0 2h-7v3a1 1 0 1 1-2 0v-3h-7a1 1 0 1 1 0-2h1.815l-1.365-8h-1.45a1 1 0 0 1-.583-1.812l7.834-5.625a3 3 0 0 1 3.498 0l7.834 5.625a1 1 0 0 1-.583 1.812h-1.45zM9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0z"/></svg></button><svg style="stroke-width:1" width="23" height="15" viewBox="0 0 26 14" fill="none" stroke="currentColor"><rect x=".6" y=".8" width="22" height="12" rx="3" opacity=".8"/><rect x="2.6" y="2.8" width="17" height="8" rx="1.45" fill="currentColor" stroke="none"/><path d="M24 5q3 2 0 4" fill="currentColor" stroke="none"/></svg>
 <svg style="stroke-width:2.5" width="17" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 5Q9-2 17 5M4 8.6Q9 4.2 14 8.6M6.7 12Q9 10 11.3 12"/><path d="m7 12 2 2.5L11 12" fill="currentColor" stroke="none"/></svg>
 <svg style="stroke-width:2" width="16" height="16" viewBox="0 0 18 18" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="7.5" cy="7" r="5.4"/><path d="m11.8 11.5 4.6 4.6"/></svg>
 <svg style="stroke-width:1.5" width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.4" y="1.5" width="15.2" height="5" rx="2.5"/><circle cx="4.2" cy="4" r="1.6" stroke="none" fill="currentColor"/><rect x="1.4" y="9.5" width="15.2" height="5" rx="2.5" fill="currentColor"/><circle cx="13.6" cy="12" r="1.65" stroke="none" fill="#61738a"/></svg><span><span class="when">Mon Dec 28&#160;&#160;</span><span id="time">9:41 AM</span></span></div></div>
@@ -343,50 +276,28 @@ main.zoomed{width:min(calc(100% - 36px),890px)}
 <main aria-label="Convert interactive demo">
 <section class="window" id="window">
 <header id="titlebar"><span class="lights"><button id="close" title="Close" aria-label="Close window"></button><button id="min" title="Minimize" aria-label="Minimize window"></button><button id="zoom" title="Zoom" aria-label="Zoom window"></button></span><span id="title">Convert</span></header>
-<div class="toolbar"><div class="mode" role="group" aria-label="Task"><button id="convert" aria-pressed="false">Convert</button><button id="combine" aria-pressed="true">Combine to PDF</button></div>
-<button id="auto" class="control" title="Open Auto Drop"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M18.185 17h1.815a1 1 0 1 1 0 2h-7v3a1 1 0 1 1-2 0v-3h-7a1 1 0 1 1 0-2h1.815l-1.365-8h-1.45a1 1 0 0 1-.583-1.812l7.834-5.625a3 3 0 0 1 3.498 0l7.834 5.625a1 1 0 0 1-.583 1.812h-1.45zM9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0z"/></svg>Auto Drop…</button></div>
+<div class="toolbar"><div class="mode" role="group" aria-label="Task"><button id="convert" aria-pressed="true">Convert</button><button id="combine" aria-pressed="false">Combine to PDF</button></div>
+</div>
 <div class="drop" id="normalDrop">
 <svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><path d="M7 2h10l7 7v16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Z M17 2v5a2 2 0 0 0 2 2h5M14 12v11m-4.5-4.5L14 23l4.5-4.5"/></svg>
-<div><strong>Drop files here</strong><small id="hint">PDFs, screenshots, images &amp; documents</small></div>
+<div><strong>Drop files here</strong><small id="hint">Audio, images, video &amp; documents</small></div>
 <button class="control" id="add">Add files…</button>
 </div>
-<div class="queue"><div class="heading" aria-hidden="true"><span>File</span><span id="actionLabel">Order</span></div><div id="rows" role="list" aria-label="Sample files"></div></div>
-<footer><button id="aux" class="control">Clear</button><span class="sub" id="summary" role="status"></span><button class="control" id="results" hidden>Results</button><button class="control primary" id="go">Combine…</button></footer>
-<div id="preferences" hidden>
- <div class="bar">
- <label class="select"><select id="preset" aria-label="Auto Drop preset"><option value="convert">Convert</option><option value="compress">Compress media</option><option value="zip">ZIP each file</option></select></label>
- <label class="select"><select id="autoQuality" aria-label="Auto Drop quality"><option>Compact</option><option>High</option><option>Maximum</option></select></label>
- <button id="formats" class="control">Formats…</button>
- <button id="folder" class="control">Save to…</button>
- </div>
- <small id="presetHint"></small>
-</div>
-<div id="autoDrop" class="drop" hidden>
- <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M18.185 17h1.815a1 1 0 1 1 0 2h-7v3a1 1 0 1 1-2 0v-3h-7a1 1 0 1 1 0-2h1.815l-1.365-8h-1.45a1 1 0 0 1-.583-1.812l7.834-5.625a3 3 0 0 1 3.498 0l7.834 5.625a1 1 0 0 1-.583 1.812h-1.45zM9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0z"/></svg>
- <div><strong>Drop here or on the birdhouse</strong><small>Starts immediately. Select a result for details.</small></div>
- <button id="choose" class="control">Choose files…</button>
-</div>
-<div class="queue" id="autoQueue" hidden>
- <div class="heading"><span>File</span><span>Action</span><span>Result</span></div>
- <div id="autoRows" role="list" aria-label="Auto Drop files"></div>
-</div>
-<footer id="autoFooter" hidden>
- <button id="clearFinished" class="control">Clear finished</button><span id="autoStatus" role="status" class="sub"></span>
- <button id="cancelWaiting" class="control" hidden>Cancel waiting</button><button id="showLatest" class="control">Show latest</button>
-</footer>
+<div class="queue"><div class="heading" aria-hidden="true"><span>File</span><span id="actionLabel">Convert to</span></div><div id="rows" role="list" aria-label="Sample files"></div></div>
+<footer><button id="aux" class="control">Options…</button><span class="sub" id="summary" role="status"></span><button class="control" id="results" hidden>Results</button><button class="control primary" id="go">Convert</button></footer>
 </section>
 <div class="notice"><span id="noticeText">Sample files only</span><span aria-hidden="true">·</span><button id="reset" aria-label="Reset demo" title="Reset demo"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6a6 6 0 1 1 .6 5M2 2v4h4"/></svg>Reset demo</button></div>
 </main>
-<aside id="desktop" aria-label="Sample files. Tap a file to convert it, or drag it to the window or the birdhouse in the menu bar.">
- <button draggable="true" class="fileIcon" data-id="5" title="Try Auto Drop with Yosemite.png">
+<aside id="desktop" aria-label="Sample files. Click a file or drag it into the window to add it.">
+ <button draggable="true" class="fileIcon" data-id="5" title="Add Yosemite.png">
  <span class="art landscape"></span><span>Yosemite.png</span></button>
- <button draggable="true" class="fileIcon" data-id="8" title="Try Auto Drop with Recording.wav">
+ <button draggable="true" class="fileIcon" data-id="8" title="Add Recording.wav">
  <span class="art paper music">
  <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="wave"><stop stop-color="#fa4556"/><stop offset="1" stop-color="#ec2282"/></linearGradient></defs><path stroke="url(#wave)" stroke-width="2.15" d="M2 14v4m3-8v12m3-10v8m3-16v24m3-20v16m3-12v8m3-11v14m3-11v8m3-5v2m3-4v6"/></svg>
  <b>WAV</b></span><span>Recording.wav</span></button>
- <button draggable="true" class="fileIcon" data-id="4" title="Try Auto Drop with Appendix.pdf">
+ <button draggable="true" class="fileIcon" data-id="4" title="Add Appendix.pdf">
  <span class="art paper print"><i></i><b>PDF</b></span><span>Appendix.pdf</span></button>
- <button draggable="true" class="fileIcon" data-id="7" title="Try Auto Drop with Studio visit.mov">
+ <button draggable="true" class="fileIcon" data-id="7" title="Add Studio visit.mov">
  <span class="art movie"><i></i></span><span>Studio visit.mov</span></button>
 </aside>
 <button class="control" id="restore" hidden>Open Convert</button>
@@ -436,16 +347,18 @@ const count = (n,unit) => n+' '+unit+(n===1?'':'s');
 const available = () => samples.map((s,i)=>i).filter(id=>(!combine || samples[id][2]) && !list().some(f=>f.id===id));
 const pages = () => pdfs.reduce((n,f)=>n+f.pages,0);
 function reset(){
-  resetAuto();combine=true; pdfs=[0,1,2].map(file); batch=[8,2,7].map(file); saved=''; quality='High';
+  centerWindow();app.classList.remove('zoomed');openApp();hidePopup();
+  combine=false; pdfs=[0,1,2].map(file); batch=[6,2,3].map(file); saved=''; quality='High';
   render();
 }
 function control(type,label,disabled){
   return '<button data-action="'+type+'" aria-label="'+label+'" title="'+label+'"'+(disabled?' disabled':'')+'>'+svg(type,16)+'</button>';
 }
 function render(){
-  renderAuto(); const files=list(), n=files.length, pending=files.filter(f=>!f.done).length;
-  $('combine').setAttribute('aria-pressed',!auto && combine);
-  $('convert').setAttribute('aria-pressed',!auto && !combine);
+  $('noticeText').textContent=innerHeight<420&&innerWidth<=880?'Sample files only':innerWidth<490?'Tap a file to add it':'Click a sample file or drag it into the window';
+  const files=list(), n=files.length, pending=files.filter(f=>!f.done).length;
+  $('combine').setAttribute('aria-pressed',combine);
+  $('convert').setAttribute('aria-pressed',!combine);
   $('hint').textContent=combine?'PDFs, screenshots, images & documents':'Audio, images, video & documents';
   $('add').disabled=!available().length;
   document.querySelector('.queue').classList.toggle('batch',!combine);
@@ -529,7 +442,7 @@ function showResult(){
 function start(){
   if(!combine){
     batch.filter(f=>!f.done).forEach(f=>{
-      f.measurement=measure({...f,out:f.format,mode:'convert',quality});f.done=true;
+      f.measurement=measure({...f,out:f.format,quality});f.done=true;
     });
     render();showResult();return;
   }
@@ -580,29 +493,18 @@ function destination(e){
   return {row,i};
 }
 const app=document.querySelector('main');
-const desktopIds=[5,8,4,7];
-const presets={convert:'Convert',compress:'Compress media',zip:'ZIP each file'};
 const levels=['Compact','High','Maximum'];
-const categories=['image','audio','video','pdf','document'];
-const names=['Images','Audio','Video','PDF pages','Documents'];
-const menuIcon=$('autoMenu').innerHTML;
-let auto=false, activePreset, levelsByPreset, formatsByType, target, historyRows, timer=0, held=null, popupButton=null;
-let savedNames=new Set();
-const checkedIDs=()=>[...$('contents').querySelectorAll('input:checked')].map(input=>+input.value);
-const latest=()=>[...historyRows].reverse().find(row=>row.status==='saved');
-const live=row=>row.status==='working'||row.status==='waiting';
-const pendingJobs=()=>historyRows.filter(live).length;
+let popupButton=null;
 // Sizes in this demo are simulated. Calculate the change from bytes before rounding labels.
 function measure(r){
  const q=levels.indexOf(r.quality);
- const compact={audio:[.08,.14,.19],image:[.26,.46,.76],video:[.32,.52,.83]};
- let factor=r.mode==='compress'?compact[r.kind][q]:r.mode==='zip'?({txt:.45,pdf:.96,wav:.89})[r.ext]||.995:[.39,.64,.88][q];
- if(r.mode==='convert'&&r.ext==='wav'&&['mp3','m4a','ogg','aac','opus'].includes(r.out))factor=[.09,.14,.23][q];
- if(r.mode==='convert'&&['wav','bmp','tiff','aiff'].includes(r.out))factor=3.2;
- if(r.mode==='convert'&&r.kind==='video'&&['mp3','m4a'].includes(r.out))factor=[.03,.05,.09][q];
- if(r.mode==='convert'&&r.ext==='jpg'&&r.out==='png')factor=1.65;
- if(r.mode==='convert'&&r.ext==='wav'&&r.out==='aiff')factor=1;
- if(r.mode==='convert'&&r.ext==='txt'&&r.out==='pdf')factor=4;
+ let factor=[.39,.64,.88][q];
+ if(r.ext==='wav'&&['mp3','m4a','ogg','aac','opus'].includes(r.out))factor=[.09,.14,.23][q];
+ if(['wav','bmp','tiff','aiff'].includes(r.out))factor=3.2;
+ if(r.kind==='video'&&['mp3','m4a'].includes(r.out))factor=[.03,.05,.09][q];
+ if(r.ext==='jpg'&&r.out==='png')factor=1.65;
+ if(r.ext==='wav'&&r.out==='aiff')factor=1;
+ if(r.ext==='txt'&&r.out==='pdf')factor=4;
  const inputBytes=Math.round(parseFloat(r.size)*(r.size.endsWith('MB')?1e6:1e3));
  const outputBytes=Math.round(inputBytes*factor);
  const delta=outputBytes-inputBytes,percent=Math.abs(delta)*100/inputBytes;
@@ -610,141 +512,20 @@ function measure(r){
  const direction=delta===0?'Same size':(percent<1?percent.toFixed(1):Math.round(percent))+'% '+(delta<0?'smaller':'larger');
  return {inputBytes,outputBytes,size,direction,summary:r.size+' → '+size+' · '+direction};
 }
-function resetAuto(){
- clearTimeout(timer);timer=0;historyRows=[];savedNames.clear();auto=false;activePreset='convert';
- levelsByPreset={convert:'High',compress:'Compact',zip:'High'};
- formatsByType={image:'jpg',audio:'mp3',video:'mp4',pdf:'png',document:'pdf'};target='Original folder';
- centerWindow();app.classList.remove('zoomed');openApp();hidePopup();
-}
 function task(dest){
- auto=dest==='auto';
- if(!auto)combine=dest==='combine';
+ combine=dest==='combine';
  openApp();render();
 }
 function openApp(){document.body.classList.remove('closed');$('restore').hidden=true;app.hidden=false}
 function hideWindow(){document.body.classList.add('closed');app.hidden=true;$('restore').hidden=false}
 function centerWindow(){app.style.removeProperty('--x');app.style.removeProperty('--y')}
 function zoom(){centerWindow();app.classList.toggle('zoomed')}
-function detailsForPreset(){
- if(activePreset==='convert')return categories.map((k,i)=>names[i]+' → '+formatsByType[k].toUpperCase()).join('   ·   ');
- if(activePreset==='zip')return 'One lossless ZIP per file, including PDFs and documents.';
- return 'Images up to '+[1600,2560,4096][levels.indexOf(levelsByPreset.compress)]+' px   ·   Audio → M4A   ·   Video → MP4   ·   Only smaller copies are saved.';
-}
-function statusSummary(){
- if(!historyRows.length)return 'Ready · Originals are kept';
- if(pendingJobs())return pendingJobs()+' left';
- return [['saved','saved'],['skipped','skipped'],['failed','failed'],['cancelled','cancelled']].map(([state,label])=>{const n=historyRows.filter(f=>f.status===state).length;return n?n+' '+label:''}).filter(Boolean).join(' · ');
-}
-function feedback(){
- const pending=pendingJobs(),failed=historyRows.some(f=>f.status==='failed'),ok=latest();
- $('autoMenu').innerHTML=menuIcon+(pending?String(pending):failed?'<span class="marker error" aria-hidden="true">!</span>':ok?'<span class="marker" aria-hidden="true">✓</span>':'');
- $('autoMenu').title='Open Convert · '+presets[activePreset]+' · '+statusSummary()+'\nDrop files here to start. Right-click or Control-click for options.';
- $('autoMenu').setAttribute('aria-label','Open Convert · '+statusSummary());
- $('autoStatus').textContent=statusSummary();
- $('showLatest').disabled=!ok;
- $('clearFinished').disabled=historyRows.length===pending;
- $('cancelWaiting').hidden=pending<2;
- $('autoRows').innerHTML=historyRows.length?historyRows.map((r,i)=>
-  '<div role="listitem" data-row="'+i+'"><span title="'+r.name+'">'+r.name+'</span><span class="kind">'+r.action+'</span><button class="'+r.status+'" '+(live(r)?'disabled':'')+' title="'+r.text+'">'+r.text+'</button></div>'
- ).join(''):'<div class="empty"><span>Choose sample files or tap a desktop icon to begin.</span><button id="runBatch">Try three files</button></div>';
- if($('runBatch'))$('runBatch').onclick=()=>enqueue([5,8,7]);
-}
-function renderAuto(){
- app.classList.toggle('auto',auto);
- ['preferences','autoDrop','autoQueue','autoFooter'].forEach(id=>$(id).hidden=!auto);
- $('title').textContent=auto?'Convert  ·  Auto Drop':'Convert';
- $('auto').setAttribute('aria-pressed',auto);
- $('preset').value=activePreset;
- $('autoQuality').value=levelsByPreset[activePreset];
- $('autoQuality').disabled=activePreset==='zip';
- $('formats').disabled=activePreset!=='convert';
- $('folder').textContent='Save to · '+target;
- $('presetHint').textContent=detailsForPreset();
- document.querySelectorAll('.bar label.select').forEach(el=>{if(!el.querySelector('svg'))el.insertAdjacentHTML('beforeend',svg('select',17))});
- $('noticeText').textContent=innerHeight<420&&innerWidth<=880?'Sample files only':innerWidth<490?'Tap a file for Auto Drop':'Click a desktop file to try Auto Drop';
- feedback();
-}
-function unique(base,ext,folder){
- let candidate=base+'.'+ext,n=2;
- while(savedNames.has(folder+'/'+candidate))candidate=base+' ('+(n++)+').'+ext;
- savedNames.add(folder+'/'+candidate);return candidate;
-}
-function complete(r){
- r.status='saved';r.outputs=[];
- if(r.mode==='compress'&&!['audio','video','image'].includes(r.kind)){
-  r.status='failed';r.text='Failed · Use ZIP';r.explanation='Choose ZIP each file to preserve documents and PDFs.';return;
- }
- if(r.mode==='convert'&&r.ext===r.out){
-  r.status='skipped';r.text='Already '+r.out.toUpperCase();r.explanation='The file already has the selected format. No copy was made.';return;
- }
- const pages=r.mode==='convert'&&r.kind==='pdf'?r.pages:1;
- const base=r.mode==='zip'?r.name:r.name.slice(0,-r.ext.length-1)+(r.mode==='compress'?' - compact':'');
- for(let i=1;i<=pages;i++)r.outputs.push(unique(base+(pages>1?'-page-'+String(i).padStart(3,'0'):''),r.out,r.folder));
- r.measurement=measure(r);r.outputSize=r.measurement.size;
- r.text=r.measurement.summary;
-}
-function pump(){
- if(timer){feedback();return;}
- const next=historyRows.find(f=>f.status==='waiting');
- if(!next){feedback();return;}
- next.status='working';next.text='Working…';feedback();
- timer=setTimeout(()=>{timer=0;complete(next);pump()},700);
-}
-function enqueue(ids,show=true,destination=target){
- if(!ids.length)return;
- if(show)task('auto');
- for(const id of ids){
-  const f=file(id);
-  const out=activePreset==='convert'?formatsByType[f.kind]:activePreset==='zip'?'zip':({image:'jpg',audio:'m4a',video:'mp4'})[f.kind];
-  historyRows.push({...f,mode:activePreset,quality:levelsByPreset[activePreset],folder:destination,out,action:activePreset==='compress'?'Compress':out.toUpperCase(),status:'waiting',text:'Waiting'});
- }
- pump();
- $('autoRows').scrollTop=$('autoRows').scrollHeight;
-}
-function showItem(r){
- if(!r||live(r))return;
- const output=(r.outputs||[]).map(name=>'<div>'+svg(r.kind,16)+'<span>'+name+'</span><small>'+r.out.toUpperCase()+'</small></div>').join('');
- openSheet(r.name,'<p>'+r.text+'</p>'+(output?'<div class="results">'+output+'</div><p>'+r.folder+' · '+count(r.outputs.length,'file')+' saved'+'</p>':'<p>'+r.explanation+'</p>')+'<p>Simulated results. No files were saved.</p>',[['Done',null,'primary']]);
-}
-function chooseAuto(){
- openSheet('Choose sample files','<p>'+presets[activePreset]+' · '+target+'</p><div class="samples">'+samples.map((s,i)=>'<label><input type="checkbox" value="'+i+'"'+([5,8,7].includes(i)?' checked':'')+'><span>'+s[0]+'</span></label>').join('')+'</div>',[
-  ['Cancel'],['Run',()=>enqueue(checkedIDs()),'primary']
- ]);
- $('contents').onchange=()=>{$('actions').lastChild.disabled=!checkedIDs().length};
-}
-function setFormats(){
- openSheet('Output formats','<p>Choose a format for each type of file.</p>'+categories.map((kind,i)=>'<label class="field">'+names[i]+'<select data-kind="'+kind+'">'+groups[kind].map(f=>'<option value="'+f+'" '+(formatsByType[kind]===f?'selected':'')+'>'+f.toUpperCase()+'</option>').join('')+'</select></label>').join(''),[
-  ['Cancel'],['Done',()=>{$('contents').querySelectorAll('select').forEach(s=>formatsByType[s.dataset.kind]=s.value);renderAuto()},'primary']
- ]);
-}
-function changeDestination(){
- openSheet('Save to','<label class="field">Sample location<select id="location">'+['Original folder','Desktop','Downloads','Documents'].map(s=>'<option '+(s===target?'selected':'')+'>'+s+'</option>').join('')+'</select></label><p>This preview uses virtual folders.</p>',[
-  ['Cancel'],['Choose',()=>{target=$('location').value;renderAuto()},'primary']
- ]);
-}
-function setPreset(value){activePreset=value;renderAuto()}
-function cancelWaiting(){
- historyRows.filter(r=>r.status==='waiting').forEach(r=>{r.status='cancelled';r.text='Cancelled';r.explanation='The queued file was cancelled before processing.'});
- feedback();
-}
 function pasteSample(){
- const idx=auto?1:available().find(id=>samples[id][0].startsWith('Screenshot'));
- if(auto){enqueue([idx],true,target==='Original folder'?'Downloads':target);return;}
+ const idx=available().find(id=>samples[id][0].startsWith('Screenshot'));
  if(idx===undefined){$('summary').textContent='All sample screenshots added';return;}
  list().push(file(idx));saved='';render();$('rows').scrollTop=$('rows').scrollHeight;
 }
-$('autoRows').onclick=e=>{const row=e.target.closest('[data-row]');if(row)showItem(historyRows[+row.dataset.row])};
-$('auto').onclick=()=>task('auto');
-$('preset').onchange=e=>setPreset(e.target.value);
-$('autoQuality').onchange=e=>{levelsByPreset[activePreset]=e.target.value;renderAuto()};
-$('formats').onclick=setFormats;
-$('folder').onclick=changeDestination;
-$('clearFinished').onclick=()=>{historyRows=historyRows.filter(live);feedback()};
-$('showLatest').onclick=()=>showItem(latest());
-$('cancelWaiting').onclick=cancelWaiting;
-$('choose').onclick=chooseAuto;
 $('normalDrop').onclick=e=>{if(!e.target.closest('button'))add()};
-$('autoDrop').onclick=e=>{if(!e.target.closest('button'))chooseAuto()};
 $('close').onclick=$('min').onclick=hideWindow;
 $('restore').onclick=$('dockButton').onclick=openApp;
 $('zoom').onclick=zoom;$('titlebar').ondblclick=e=>{if(!e.target.closest('button'))zoom()};
@@ -774,29 +555,23 @@ function popup(button,items){
  pop.style.top=rect.bottom+2+'px';
 }
 function help(){
- openSheet('Convert 3.5.4','<p>Click the birdhouse in the menu bar to open Convert. Choose Auto Drop in the window or drag a sample file onto the birdhouse to start a conversion. Right-click or Control-click for quick options. Change the preset in Auto Drop to compress media or make ZIP archives.</p><p>Use Combine to PDF to arrange samples. In Convert, choose a format for each row.</p><p>This demo uses only its own samples. It never reads files or clipboard contents.</p>',[['Reset demo',reset,'left'],['Done',null,'primary']]);
+ openSheet('Convert 3.5.5','<p>Click the birdhouse in the menu bar to open Convert. Click a sample file or drag it into the window. Choose a format for each file, then click Convert to compare file sizes.</p><p>Choose Combine to PDF to arrange PDFs, images and documents. Drag rows to change the page order.</p><p>This demo uses sample files only. It never reads your files or clipboard.</p>',[['Reset demo',reset,'left'],['Done',null,'primary']]);
 }
-const tasks=()=>[['Convert',()=>task('convert'),'⌘1'],['Combine to PDF',()=>task('combine')],['Auto Drop…',()=>task('auto'),'⌘2']];
+const tasks=()=>[['Convert',()=>task('convert'),'⌘1',!combine],['Combine to PDF',()=>task('combine'),'⌘2',combine]];
 $('appMenu').onclick=()=>popup($('appMenu'),[['About Convert',help],null,['Reset demo',reset],[app.hidden?'Show Convert':'Hide Convert',app.hidden?openApp:hideWindow]]);
-$('fileMenu').onclick=()=>popup($('fileMenu'),[['Add sample files…',()=>{openApp();auto?chooseAuto():add()},'⌘O'],null,...tasks(),null,['Close window',app.hidden?null:hideWindow]]);
+$('fileMenu').onclick=()=>popup($('fileMenu'),[['Add sample files…',()=>{openApp();add()},'⌘O'],null,...tasks(),null,['Close window',app.hidden?null:hideWindow,'⌘W']]);
 $('editMenu').onclick=()=>popup($('editMenu'),[['Paste sample screenshot',()=>{openApp();pasteSample()},'⌘V'],['Reset demo',reset]]);
 $('windowMenu').onclick=()=>popup($('windowMenu'),[['Minimize',app.hidden?null:hideWindow],['Zoom',()=>{openApp();zoom()}],null,...tasks()]);
 $('helpMenu').onclick=help;
-$('autoMenu').onclick=e=>{
- if(e.ctrlKey){autoOptions(e);return}
- hidePopup();task(combine?'combine':'convert');
-};
-$('autoMenu').oncontextmenu=autoOptions;
-function autoOptions(e){
+function birdhouseOptions(e){
  e.preventDefault();
- if(popupButton===$('autoMenu'))return;
- popup($('autoMenu'),[
- 'Auto Drop · '+statusSummary(),['Show Auto Drop…',()=>task('auto')],['Reveal latest in Finder',latest()?()=>showItem(latest()):null],...(pendingJobs()>1?[['Cancel waiting',cancelWaiting]]:[]),null,
- ...Object.entries(presets).map(([k,v])=>[v,()=>setPreset(k),'',k===activePreset]),
- ...(activePreset==='convert'?[['Output formats…',setFormats]]:[]),['Save to…',changeDestination],null,
- ['Try three files',()=>enqueue([5,8,7])],['Open Convert & Combine…',()=>task(combine?'combine':'convert')]
-]);
+ popup($('birdhouse'),[['Open Convert',openApp],null,['Quit Convert',hideWindow]]);
 }
+$('birdhouse').onclick=e=>{
+ if(e.ctrlKey){birdhouseOptions(e);return}
+ hidePopup();openApp();
+};
+$('birdhouse').oncontextmenu=birdhouseOptions;
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#popup,.mac-menu button'))hidePopup()});
 let move;
 $('titlebar').onpointerdown=e=>{
@@ -813,17 +588,14 @@ $('titlebar').onpointermove=e=>{
 };
 $('titlebar').onlostpointercapture=()=>{move=null};
 function endSampleDrag(){
- held=null;
- document.querySelectorAll('.grabbed,.lure,.accept').forEach(el=>el.classList.remove('grabbed','lure','accept'));
+ document.querySelectorAll('.grabbed,.accept').forEach(el=>el.classList.remove('grabbed','accept'));
 }
-function targetFor(e){
- if(held===null||$('sheet').open)return;
- return e.target.closest('#autoMenu,.drop,.queue');
-}
-function sampleInto(el,id){
- if(el.id==='autoMenu'||auto)enqueue([id],el.id!=='autoMenu');
- else if(available().includes(id)){list().push(file(id));saved='';render();$('rows').scrollTop=$('rows').scrollHeight}
- else $('summary').textContent=list().some(f=>f.id===id)?'Already in list':'Try Convert or Auto Drop';
+function addSample(id){
+ hidePopup();openApp();
+ if(combine&&!samples[id][2]){ $('summary').textContent='Choose Convert for audio or video';return; }
+ if(!available().includes(id)){ $('summary').textContent='Already in list';return; }
+ list().push(file(id));if(combine)saved='';
+ render();$('rows').scrollTop=$('rows').scrollHeight;
 }
 document.querySelectorAll('.fileIcon').forEach(el=>{
  const id=Number(el.dataset.id);
@@ -833,12 +605,9 @@ document.querySelectorAll('.fileIcon').forEach(el=>{
  let press,ghost,skipClick=false;
  function resetPointer(){press=null;ghost?.remove();ghost=null;endSampleDrag()}
  function hit(e){
-  const found=document.elementFromPoint(e.clientX,e.clientY)?.closest('#autoMenu,.drop,.queue');
-  if(found)return found;
-  const r=$('autoMenu').getBoundingClientRect();
-  if(e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=0&&e.clientY<=r.bottom+6)return $('autoMenu');
+  return document.elementFromPoint(e.clientX,e.clientY)?.closest('.drop,.queue');
  }
- el.onclick=e=>{if(!skipClick||e.detail===0)enqueue([id]);skipClick=false};
+ el.onclick=e=>{if(!skipClick||e.detail===0)addSample(id);skipClick=false};
  el.onpointerdown=e=>{
   if(e.button!==0||!e.isPrimary||$('sheet').open)return;
   skipClick=false;press={id:e.pointerId,x:e.clientX,y:e.clientY};
@@ -851,7 +620,7 @@ document.querySelectorAll('.fileIcon').forEach(el=>{
    skipClick=true;
    ghost=el.cloneNode(true);ghost.removeAttribute('id');ghost.setAttribute('aria-hidden','true');
    ghost.style.cssText='position:fixed;pointer-events:none;opacity:.83;z-index:9999;transform:scale(.8);transform-origin:top left';
-   document.body.append(ghost);el.classList.add('grabbed');$('autoMenu').classList.add('lure');
+   document.body.append(ghost);el.classList.add('grabbed');
   }
   ghost.style.left=(e.clientX+5)+'px';ghost.style.top=(e.clientY+8)+'px';
   document.querySelectorAll('.accept').forEach(n=>n.classList.remove('accept'));hit(e)?.classList.add('accept');
@@ -860,28 +629,22 @@ document.querySelectorAll('.fileIcon').forEach(el=>{
   if(!press||press.id!==e.pointerId)return;
   const isDrag=ghost||Math.hypot(e.clientX-press.x,e.clientY-press.y)>=4;
   const dest=isDrag&&hit(e);skipClick=!!isDrag;resetPointer();
-  if(dest)sampleInto(dest,id);
+  if(dest)addSample(id);
  };
  el.onlostpointercapture=el.onpointercancel=()=>{if(press)resetPointer()};
 });
 window.addEventListener('dragover',e=>{
  e.preventDefault();unmark();
- const dest=destination(e),el=targetFor(e);
- document.querySelectorAll('.accept').forEach(n=>n.classList.remove('accept'));
- if(el)el.classList.add('accept');
+ const dest=destination(e);
  if(dest)dest.row.classList.add(dest.i<dragged?'before':'after');
- e.dataTransfer.dropEffect=el?'copy':dest?'move':'none';
+ e.dataTransfer.dropEffect=dest?'move':'none';
 });
 window.addEventListener('drop',e=>{
  e.preventDefault();
- const dest=destination(e),el=targetFor(e);
- if(el){
-  if(el.id==='autoMenu'||auto)enqueue([held],el.id!=='autoMenu');
-  else if(available().includes(held)){list().push(file(held));saved='';render();$('rows').scrollTop=$('rows').scrollHeight}
-  else $('summary').textContent=list().some(f=>f.id===held)?'Already in list':'Try Convert or Auto Drop';
- }else if(dest){
+ const dest=destination(e);
+ if(dest){
   pdfs.splice(dest.i,0,pdfs.splice(dragged,1)[0]);saved='';render();
- }else if(held===null&&dragged===null&&!$('sheet').open)help();
+ }else if(dragged===null&&!$('sheet').open&&e.target.closest('.drop,.queue'))help();
  finishDrag();endSampleDrag();
 });
 window.addEventListener('keydown',e=>{
@@ -893,18 +656,20 @@ window.addEventListener('keydown',e=>{
  }
  if(!(e.metaKey||e.ctrlKey))return;
  const key=e.key.toLowerCase();
- if(!['v','1','2','o'].includes(key))return;
- e.preventDefault();openApp();hidePopup();
+ if(!['v','1','2','o','w'].includes(key))return;
+ e.preventDefault();hidePopup();
+ if(key==='w'){hideWindow();return}
+ openApp();
  if(key==='v')pasteSample();
- else if(key==='o')auto?chooseAuto():add();
- else task(key==='1'?'convert':'auto');
+ else if(key==='o')add();
+ else task(key==='1'?'convert':'combine');
 });
 function clock(){
  const d=new Date();
  document.querySelector('.when').textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}).replace(',','')+'\u00a0\u00a0';
  $('time').textContent=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 }
-window.addEventListener('resize',()=>{centerWindow();hidePopup();renderAuto()});
+window.addEventListener('resize',()=>{centerWindow();hidePopup();render()});
 reset();clock();setInterval(clock,30000);
 
 </script></body></html>

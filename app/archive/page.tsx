@@ -23,11 +23,11 @@ export default function ArchivePage() {
   }));
 
   return (
-    <main className={styles.index} data-archive-layout="compact-cards-v1">
+    <main className={styles.index} data-archive-layout="cards-perch-v1">
       <header className={styles.header}>
         <h1>Project Archive</h1>
         <Link href="/">← Theo Heron</Link>
-        <a className={styles.jump} href="#toolsTitle">Menu bar tools ↓</a>
+        <a className={styles.jump} href="#toolsTitle">More menu bar tools ↓</a>
       </header>
       <ArchiveList entries={entries} />
     </main>
